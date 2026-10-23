@@ -4,29 +4,46 @@ import sys
 
 import matplotlib
 matplotlib.use('Agg')
+matplotlib.rcParams['pdf.fonttype'] = 42  # TrueType instead of Type 3 fonts (PDF compliance checkers)
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 from screenocr import datasets as D  # noqa: E402
 
+# (sample id, image, title); 'raw' = camera photo, 'crop' = upper-left quarter of the rectified screen,
+# 'rect' = whole rectified screen
 PANELS = [
-    ('persp_0010', 'raw', '(a) Perspective, 30° tilt (dark theme)'),
-    ('blur_0007', 'rect', '(b) Camera shake, 13 px'),
-    ('glare_0010', 'full', '(c) Window reflection'),
+    ('persp_0010', 'raw', '(a) Perspective, 30° tilt level'),
+    ('blur_0007', 'crop', '(b) Camera shake, 13 px'),
+    ('glare_0010', 'rect', '(c) Window reflection'),
 ]
 
-fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.0))
+
+def to_aspect(img, aspect=1.5):
+    """Centre-crop to a common aspect ratio so that the three panels and their titles line up."""
+    h, w = img.shape[:2]
+    if w / h > aspect:
+        nw = int(round(h * aspect))
+        x0 = (w - nw) // 2
+        return img[:, x0:x0 + nw]
+    nh = int(round(w / aspect))
+    y0 = (h - nh) // 2
+    return img[y0:y0 + nh]
+
+
+# sized for a full-width (7 in) figure in the two-column ICASSP layout, so text stays >= 9 pt
+fig, axes = plt.subplots(1, 3, figsize=(7.0, 1.85))
 for ax, (sid, mode, title) in zip(axes, PANELS):
     rec = D.load(sid)
-    img = rec['photo'] if mode == 'raw' else D.oracle_rectified(rec)  # 'full'/'rect': screen only
-    if mode == 'rect':  # zoom on the upper-left text so the artifact is visible at print size
+    img = rec['photo'] if mode == 'raw' else D.oracle_rectified(rec)
+    if mode == 'crop':  # zoom on the upper-left text so the artifact is visible at print size
         h, w = img.shape[:2]
         img = img[: h // 2, : w // 2]
-    ax.imshow(img)
-    ax.set_title(title, fontsize=10)
+    ax.imshow(to_aspect(img))
+    ax.set_title(title, fontsize=9.5)
     ax.axis('off')
-plt.tight_layout(pad=0.6)
+plt.tight_layout(pad=0.3, w_pad=0.4)
 out = os.path.join(os.path.dirname(__file__), 'figs', 'teaser.pdf')
-plt.savefig(out, dpi=200)
-plt.savefig(out.replace('.pdf', '.png'), dpi=110)
+plt.savefig(out, dpi=200, bbox_inches='tight', pad_inches=0.02)
+plt.savefig(out.replace('.pdf', '.png'), dpi=110, bbox_inches='tight', pad_inches=0.02)
 print(out)

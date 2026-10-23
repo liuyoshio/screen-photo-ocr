@@ -17,7 +17,7 @@ Last updated: 2026-10-23. Update this file whenever you finish a piece of work.
 ## Deadlines (course handout)
 | Date | What |
 |---|---|
-| Nov 3, 11:59pm | Project proposal (draft ready: `report/proposal/proposal.pdf`) |
+| Nov 3, 11:59pm | Project proposal on Canvas (draft ready: `report/proposal/proposal.pdf`; handout #3 format: 4 pages, double column, ICASSP 2027 template) |
 | Nov 10 | Sign-up deadline for the update presentation |
 | Nov 18-20, 7-10pm (Zoom) | Update presentation; upload slides by Nov 20, 11:59pm |
 | Nov 24 | Sign-up deadline for the final presentation |
@@ -49,8 +49,11 @@ gives 100 and 66.67 points, so an even split gives everyone the full project gra
 - **Three single-artifact studies**, each implemented, evaluated, independently audited and
   fixed. Full write-ups are in `results/{persp,blur,glare}/NOTES.md`; figures are in
   `report/figs/`.
-- **Proposal** in LaTeX (`report/proposal/`). Its numbers, references and method descriptions
-  were checked by independent agents.
+- **Proposal** in LaTeX (`report/proposal/`), in the handout #3 format: ICASSP 2027 template
+  (`spconf.sty`, `IEEEbib.bst` from the official paper kit; the original files are in
+  `report/proposal/icassp_template/`), the required sections, a body of 4 pages and the references
+  on page 5 (ICASSP allows a references-only 5th page; confirm with the instructor). Its format,
+  numbers, references and method descriptions were checked by independent agents.
 
 ### Headline results (Tesseract CER, synthetic test sets, lower is better; † = post hoc)
 | Study | none | unadapted conventional | screen-adapted | learned | oracle / reference |
