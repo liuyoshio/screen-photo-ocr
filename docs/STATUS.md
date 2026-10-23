@@ -1,0 +1,179 @@
+# Project status
+
+Last updated: 2026-10-23. Update this file whenever you finish a piece of work.
+
+## Team and repository (to fill in)
+| Member | Artifact | Name / contact |
+|---|---|---|
+| A | perspective | _TBD_ |
+| B | blur | _TBD_ |
+| C | reflections / illumination | _TBD_ |
+
+- Git remote: _TBD_. The working copy is not a git repo yet; `.gitignore` is ready.
+- Shared storage for `data/` (synthetic sets, and above all the real photos `data/real/`): _TBD_.
+- The proposal still has placeholders `\memberA`, `\memberB`, `\memberC` at the top of
+  `report/proposal/proposal.tex`.
+
+## Deadlines (course handout)
+| Date | What |
+|---|---|
+| Nov 3, 11:59pm | Project proposal (draft ready: `report/proposal/proposal.pdf`) |
+| Nov 10 | Sign-up deadline for the update presentation |
+| Nov 18-20, 7-10pm (Zoom) | Update presentation; upload slides by Nov 20, 11:59pm |
+| Nov 24 | Sign-up deadline for the final presentation |
+| Dec 5-7, 7-10pm (Zoom) | Final presentation; upload slides by Dec 7, 11:59pm |
+| Dec 11, 11:59pm | Final report |
+
+The handout requires this final report structure:
+1. title and members;
+2. introduction and motivation;
+3. review of previous methods (pros and cons);
+4. proposed approach (methods, datasets);
+5. simulation and comparisons (results, comparison to other methods, discussion);
+6. conclusion and future work;
+7. contribution of each member **in percent**.
+
+Grades are scaled relative to the largest contribution. In the handout's example a 60/40 split
+gives 100 and 66.67 points, so an even split gives everyone the full project grade.
+
+## Done
+- **Shared infrastructure** (`screenocr/`): page renderer (7 themes, exact GT text), phone-photo
+  simulator, datasets (train/dev/test), OCR wrappers (Tesseract 5, EasyOCR), metrics, and an
+  evaluation harness with paired statistics.
+- **Synthetic data** (`data/synth/`):
+  - test sets: persp 120, blur 180, glare 180, combo 60;
+  - train sets: persp 2000, blur 1200, glare 1200;
+  - dev sets (train distribution): persp 120, glare 72, combo 120.
+- **Existing dataset**: SmartDoc-QA subset in `data/smartdoc_qa/` (150 Samsung photos, documents
+  D1-D10, plus GT text). Each study evaluated its methods on the relevant images.
+- **Three single-artifact studies**, each implemented, evaluated, independently audited and
+  fixed. Full write-ups are in `results/{persp,blur,glare}/NOTES.md`; figures are in
+  `report/figs/`.
+- **Proposal** in LaTeX (`report/proposal/`). Its numbers, references and method descriptions
+  were checked by independent agents.
+
+### Headline results (Tesseract CER, synthetic test sets, lower is better; † = post hoc)
+| Study | none | unadapted conventional | screen-adapted | learned | oracle / reference |
+|---|---|---|---|---|---|
+| A perspective (120) | 0.630 | 0.430 (contour, 46% success) | **0.110** (99% success) | 0.151 (CNN); 0.081 (CNN inset †) | 0.082 (GT corners) |
+| B blur (180) | 0.356 | 0.462 / 0.385 (cepstrum + Wiener / RL), 0.401 (Pan L0) | 0.313; 0.257 (+ OCR fallback †) | 0.305 (NAFNet-style) | 0.178 (non-blind L0, true PSF) |
+| C glare (180) | 0.231 | 0.253 CLAHE, 0.370 bg-division, 0.426 Sauvola, 0.137 homomorphic | 0.083 (`screen_adapted`); **0.062** (`screen_adapted_full`) | 0.135 (v1); 0.128 (v2 †) | 0.056 (clean capture) |
+
+### Methods to use in the combined pipeline and on real photos
+| Role | A perspective | B blur | C glare |
+|---|---|---|---|
+| unadapted | `baseline_contour` | `text_l0` (or `blind_cep_rl`) | `homomorphic` (best unadapted) |
+| adapted | `screen_adapted`, `hybrid` (best on combo dev) | `text_l0_adapted` | `screen_adapted_full` |
+| learned | `ai_cornernet` | `ai_deblur` | `ai_deglare_v1` (protocol-clean) |
+
+All of these live in `screenocr.methods.{perspective,deblur,illumination}`. Post-hoc variants
+(`ai_cornernet_inset`, `text_l0_adapted_ocrsel`, `ai_deglare` v2, `*_kd04`) may appear only as
+extra, labelled rows, never in a headline pipeline. The blur NOTES recommends `_ocrsel` for the
+synthetic, Tesseract-scored pipeline. Run it as an extra row next to `text_l0_adapted`.
+
+## Next tasks (in priority order)
+
+### 1. Real-photo capture kit and real data (required: "must collect your own data")
+Not started.
+
+**Decisions the team must make first:**
+- which monitors and phones to use;
+- page resolution and display scale;
+- how to split the real photos into a tuning subset and an evaluation subset (for example by
+  page id);
+- where the master copy of the photos is stored.
+
+**Deliverables:**
+- `capture_kit/make_pages.py` renders N (default 12) test pages, covering all themes.
+  - API: `img, meta = render.render_page(seed, 'test', theme=t, res=(W, H))`. `img` is HxWx3 uint8
+    RGB; `meta` has theme, res, seed, split, font, font_size, lines [{text, bbox}], text.
+  - Use one of `render.RESOLUTIONS`. The fonts are 13-44 px absolute, chosen for 1440-1600 px wide
+    pages, so do not render at Retina or 4K native resolution. Display the page scaled to full
+    screen instead.
+  - Save `capture_kit/pages/<page_id>.png` and a `.json` with `meta` plus the display scale.
+  - Use page seeds that differ from the synthetic test seeds.
+- `capture_kit/viewer.html` is a self-contained full-screen viewer: arrow keys or click to change
+  page, F for full screen, cursor hidden, the page id shown briefly.
+- `capture_kit/PROTOCOL.md` is the shooting matrix per member:
+  - A: 0/15/30/45 degrees;
+  - B: tap-to-focus off the screen for defocus, hand-held shake in a dim room;
+  - C: window behind the photographer, desk lamp, ceiling light, low/high brightness, matte vs
+    glossy;
+  - combined conditions;
+  - 2-3 screens, 2 phones, at least 20 photos per condition level, about 150 photos per member;
+  - tripod reference shots for B and C;
+  - file names `<member>_<condition>_<level>_<page_id>_<n>.jpg`, exported as JPEG, not HEIC.
+- `capture_kit/annotate.py` lets you click 4 corners per photo (cv2 mouse callbacks) and saves a
+  `.json`. Use it on a subset to measure corner error on real photos.
+- `experiments/run_real.py`:
+  - Parses `data/real/**/*.jpg` and loads the GT from `capture_kit/pages`.
+  - Resizes the photos to the simulator's 2400x1800 camera scale before detection. The detectors
+    and the metric aspect assume roughly hfov 66 deg; record the phone's real field of view.
+  - Runs none / unadapted / adapted / learned pipelines with blind detection, using GT corners only
+    where photos were annotated.
+  - Writes one CSV per pipeline, `results/real/<pipeline>.csv`, with columns id, member, condition,
+    level, page_id, phone, screen, method, method_time, `tesseract_cer/wer/wf1` (and
+    `corner_err` where annotated). This keeps `evalkit.paired_compare` working.
+  - Also writes `results/real/NOTES.md`.
+  - Good templates for a resumable, OCR-only loop: `run_persp.run_smartdoc` and
+    `run_glare.run_smartdoc`.
+- Test the kit end to end before real photos exist. Create fake "real" photos from the kit's own
+  pages with `_, p, _ = datasets.sample('combo', i, 'train')` and
+  `photo, m, _ = simulate.simulate(page_img, p, seed)`, in `scratch/`, and delete them afterwards.
+- `data/real/` is git-ignored and **cannot be regenerated**. Keep the master copy on the team's
+  shared storage and record its location above.
+- Keep the real tuning subset disjoint from the real evaluation set. The handout requires adapting
+  methods to your own data.
+
+### 2. Combined pipeline and order ablation (all members)
+Not started.
+- Write `experiments/run_combo.py` for `data/synth/test/combo` (60 photos). Start from the raw
+  photo; use GT only for oracle references.
+- Pipelines: none; geometry only; full pipelines with the unadapted / adapted / learned methods
+  from the table above; and a best mix of protocol-clean methods.
+- Order ablation: rectify -> remove reflections -> deblur, vs. rectify -> deblur -> remove
+  reflections, vs. deblur before rectification.
+- Write `results/combo/<pipeline>.csv` with the same columns as evalkit, and
+  `results/combo/NOTES.md`.
+- `evalkit.evaluate` does not chain methods. Write a small runner that reuses `ocr.tesseract`,
+  `metrics.text_scores` and `evalkit.rectify_from`.
+- Tune pipeline choices on `data/synth/dev/combo` (120), never on the combo test set.
+
+### 3. Sim-to-real adaptation
+Run every method on the real photos, analyse the failures, and re-tune or modify the methods on the
+real tuning subset. Report the sim-to-real gap honestly, especially for the learned models.
+
+### 4. Presentations and final report
+- Update presentation (Nov 18-20): synthetic results plus the first real results.
+- Final report (Dec 11): LaTeX. Reuse the style of `report/proposal/` and its `refs.bib`. The
+  content comes from the NOTES.md files, `results/combo` and `results/real`. State contribution
+  percentages that add up to 100.
+
+## Open issues and known limitations (details in each NOTES.md, "Limitations")
+- **All results are synthetic so far.** The simulator implements assumptions that some
+  adaptations exploit: additive reflections and the auto-exposure rule (C), and a perfectly uniform
+  bezel and the exact field of view (A). Real photos are the decisive test.
+- **Post-hoc variants** are labelled with † in `results/{persp,blur,glare}/NOTES.md` and in the
+  proposal:
+  - `ai_cornernet_inset` (A);
+  - `text_l0_adapted_ocrsel` (B);
+  - `ai_deglare` v2 and `screen_adapted_*_kd04` (C).
+
+  The protocol-clean counterparts are `ai_cornernet`, `text_l0_adapted`, `ai_deglare_v1` and
+  `screen_adapted(_full)`.
+- **Reference exposure mismatch** (in the shared `datasets.make_sample`). `rec['ref']` is metered
+  without blur, so blurred dark-mode photos are about 20% brighter than their references (fitted
+  gain 0.82; see the blur NOTES). Raw PSNR on dark pages is therefore partly an exposure measure,
+  and gain-compensated PSNR is reported. Fixing this requires regenerating data and re-running
+  everything, so it has not been fixed.
+- **Text sources**: train and test text is disjoint only for prose and code. Spreadsheet and
+  terminal pages use the same generators in both splits.
+- **Under-trained models**: all three networks were trained for 15-20 minutes on a shared machine.
+  The corner CNN has a known flip-augmentation label offset of about 1 px. It is fixed in
+  `train_corner.py`, but the model was not retrained.
+- **Tesseract noise**: CER differences of about 0.01-0.03 are not interpretable. Use wF1 and the
+  "w/o sheet" numbers as well.
+- **Kernel memo**: `DEBLUR_KCACHE` (`data/cache/blur_kernels/<version>/`) is keyed by a hash of the
+  kernel-stage source code (`deblur.kernel_stage_version()`). If you add a helper to the kernel
+  stage, add it to `deblur._KSTAGE_FUNCS`.
+- `capture_kit/`, `results/combo/` and `results/real/` do not exist yet (tasks 1 and 2).

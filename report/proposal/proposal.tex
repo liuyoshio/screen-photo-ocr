@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
+
+\setlist{nosep, leftmargin=*}
+\setlength{\parskip}{3pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt plus 1pt}
+
+% team members: replace with "First Last (PID)"
+\newcommand{\memberA}{Member~A}
+\newcommand{\memberB}{Member~B}
+\newcommand{\memberC}{Member~C}
+
+\title{\textbf{Enhancement and Recognition of On-Screen Text in Smartphone Photos:\\
+Perspective Distortion, Blur, and Screen Reflections}\\[4pt]
+\large ECE 253 Digital Image Processing --- Project Proposal}
+\author{\memberA{} \and \memberB{} \and \memberC{}}
+\date{November 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+People routinely photograph computer screens with their phones to capture code, error messages,
+slides or dashboards, but optical character recognition (OCR) on such photos is unreliable. We will
+study three artifacts of screen photography, one per team member: perspective distortion (\memberA),
+defocus and camera-shake blur (\memberB), and reflections on the cover glass together with
+non-uniform backlight (\memberC). For each artifact we compare a conventional, unadapted method from
+the document-capture or image-restoration literature, a version of that method that we modify for
+the properties of screens, and a learned method. All of them are used as preprocessing for
+off-the-shelf OCR (Tesseract and EasyOCR). We evaluate on synthetic data from our own physically
+motivated simulator, which has exact ground truth, on real phone photos of real monitors that we
+will collect, and on the existing SmartDoc-QA dataset. Preliminary synthetic results show that the
+unadapted methods often fail on screens, especially on dark-mode content. For perspective and
+reflections, the screen-specific modifications close most of the gap to an oracle; for blur they
+close only part of it.
+\end{abstract}
+
+% =====================================================================================
+\section{Introduction and Motivation}
+
+Photographing a monitor is often the only quick way to capture its content when the screen belongs
+to someone else, such as a lecture slide, a colleague's terminal, a kiosk or a lab instrument.
+Recognising the text in these photos is harder than it looks. Most camera-based document pipelines
+were designed for \emph{paper}, and a screen differs from paper in ways that break their
+assumptions:
+\begin{itemize}
+  \item \textbf{Geometry.} The active area is bounded by a bezel, which adds a second, outer
+        boundary (the monitor outline). With dark-mode content the content/bezel boundary can have
+        almost no contrast. The content itself is made of rectangles (windows, title bars, panes),
+        and the background may contain more (posters, papers).
+  \item \textbf{Photometry.} A screen \emph{emits} light. Reflections of windows, lamps and the
+        photographer on the glossy cover glass are \emph{added} to the image
+        ($I = E\cdot B + R$), while paper shading is \emph{multiplicative} ($I = \rho\cdot L$).
+        Backlight fall-off and IPS glow (the corner glow of in-plane-switching panels) add further
+        low-frequency non-uniformity.
+  \item \textbf{Blur.} Phones can focus on the bezel or on a reflection instead of the pixels, and
+        in dim rooms longer exposures cause camera shake. Rendered glyphs are thin and
+        anti-aliased, and dark-mode text inverts the usual ``dark text on bright paper'' statistics
+        that text-specific priors rely on.
+\end{itemize}
+Figure~\ref{fig:teaser} shows the three artifacts. The project guidelines give a similar example
+for photos of paper documents (motion blur, shadows, perspective). Every one of these artifacts
+behaves differently on an emissive screen, and that is what our modifications target. Our goal is
+to measure how much each artifact hurts OCR, how well existing methods cope, and whether
+screen-aware modifications help. Each member owns one artifact, and all three members study the
+combination, as in the examples of the guidelines.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/teaser.pdf}
+  \caption{Simulated smartphone photos of screens from our test sets (Sec.~\ref{sec:data}).
+  (a) A view of a dark-theme code editor from the 30$^\circ$ tilt level; the document-scanner
+  baseline misses the screen in this photo (corner error 51\% of the diagonal), and a bright
+  rectangle in the background acts as a distractor. (b) Camera shake (13~px) on a light page,
+  rectified and cropped. (c) A window reflected in the cover glass (rectified), which lowers the
+  contrast over a large part of the page.}
+  \label{fig:teaser}
+\end{figure}
+
+% =====================================================================================
+\section{Review of Previous Methods}
+
+\paragraph{OCR.} Tesseract~\citep{smith2007tesseract, tesseract5} uses a classical layout analysis
+and, by default, a global Otsu binarisation~\citep{otsu1979}; version~4 added an LSTM line
+recogniser, which version~5 keeps. It is accurate on clean pages but fragile under low contrast and
+non-uniform illumination. EasyOCR~\citep{easyocr} combines the CRAFT detector~\citep{baek2019craft}
+with a CRNN recogniser~\citep{shi2017crnn}. In our preliminary runs it was more robust to clutter
+but much slower, and less accurate on long, dense text. We use both as fixed downstream engines.
+
+\paragraph{Perspective (A).} The standard ``document scanner'' detects edges~\citep{canny1986},
+finds the largest convex quadrilateral contour and rectifies it with a
+homography~\citep{hartley2004mvg}. It is fast and has few parameters, but it assumes a
+high-contrast page boundary and picks the largest rectangle. On screens that is often the monitor
+outline or a bright rectangle inside the screen. Zhang and He~\citep{zhang2007whiteboard} estimate
+the true aspect ratio of a rectangle from its projection, which the simple recipe ignores.
+Line-segment detectors~\citep{vongioi2010lsd} are more robust to broken boundaries. Learned
+approaches regress the page corners~\citep{javed2017doclocalization} or dense unwarping fields of
+curved paper~\citep{ma2018docunet, feng2021doctr}. They are robust but need training data and can
+be imprecise at the pixel level.
+
+\paragraph{Blur (B).} Classical non-blind deconvolution (Wiener~\citep{gonzalez2018dip},
+Richardson--Lucy~\citep{richardson1972, lucy1974}) needs the point spread function (PSF). Blind
+methods estimate it first. Cepstral analysis~\citep{cannon1976} assumes a parametric PSF (a defocus
+disk or linear motion), so it cannot represent the curved, random trajectories of hand
+shake~\citep{boracchi2012motion}. Natural-image priors~\citep{fergus2006shake, levin2009understanding}
+are slow and not designed for text. Pan et al.~\citep{pan2014text} use an $L_0$ prior on
+intensities and gradients that suits two-tone text images. Their intensity term counts non-zero
+pixels, so it is anchored at black and assumes that one of the two tones is close to zero; on
+photographed screens neither tone usually is. CNNs deblur text directly~\citep{hradis2015text} or
+with general restoration networks such as NAFNet~\citep{chen2022nafnet}. They are fast at test time
+but limited by their training distribution.
+
+\paragraph{Reflections and illumination (C).} Methods used for uneven illumination in document
+images include CLAHE~\citep{zuiderveld1994clahe}, Retinex~\citep{jobson1997msr}, homomorphic
+filtering~\citep{oppenheim1968}, background estimation and division for shadow
+removal~\citep{bako2016shadow}, local binarisation~\citep{sauvola2000}, and learned shadow
+removal~\citep{lin2020bedsr}. The classical ones model illumination as multiplicative, and all of
+them were developed for dark text on a bright page. Specular-highlight removal~\citep{leong2024shdocs}
+treats highlights as additive, but on paper in a glossy sleeve. General single-image reflection
+removal separates $I = T + R$ using the relative smoothness of the reflection
+layer~\citep{li2014layer} or learned priors~\citep{zhang2018reflection}, but it targets natural
+scenes, not text. On an emissive screen behind reflective glass, reflections add light to the
+content, and dark-mode pages invert the text polarity. Work on photos of screens has mostly
+addressed moir\'e patterns~\citep{sun2018moire}, not reflections.
+
+% =====================================================================================
+\section{Proposed Approach}
+
+Each artifact gets (i) an \textbf{unadapted conventional baseline} with its published or commonly
+used default parameters (generic parameters, such as a Wiener noise-to-signal ratio, are tuned on
+the training split), (ii) a \textbf{screen-adapted conventional method} whose modifications we
+justify and ablate, and (iii) a \textbf{learned method} trained only on the training split. An
+\textbf{oracle} or reference that uses ground truth (true corners, true PSF or the clean capture)
+helps interpret the results. All methods are used as preprocessing for OCR
+(Fig.~\ref{fig:pipeline}). The modifications were first developed on simulated data. Each member
+will re-check them on their collected photos and, where needed, re-tune or extend them on a tuning
+subset of those photos that is kept disjoint from the real-photo evaluation set.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[node distance=4mm and 3mm, font=\footnotesize,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt},
+      arr/.style={-{Stealth[length=2mm]}, thick}]
+    \node[box, fill=gray!10]  (in)  {Phone photo\\of a screen};
+    \node[box, fill=blue!8, right=of in]  (a) {\textbf{A}: screen detection\\+ rectification};
+    \node[box, fill=green!8, right=of a]  (c) {\textbf{C}: reflection /\\illumination norm.};
+    \node[box, fill=orange!10, right=of c] (b) {\textbf{B}: blind\\deblurring};
+    \node[box, fill=gray!10, right=of b]  (ocr) {OCR (Tesseract,\\EasyOCR)};
+    \node[box, fill=gray!10, right=of ocr] (m) {CER / WER\\vs.\ ground truth};
+    \draw[arr] (in) -- (a); \draw[arr] (a) -- (c); \draw[arr] (c) -- (b);
+    \draw[arr] (b) -- (ocr); \draw[arr] (ocr) -- (m);
+  \end{tikzpicture}
+  \caption{Processing pipeline. Each block is first evaluated on its own single-artifact test set
+  (for B and C on photos rectified with the ground-truth corners), then in combination, including
+  an ablation of the order of the blocks.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{\memberA: perspective distortion}
+\begin{itemize}
+  \item \textbf{Baseline}: the widely used open-source document-scanner recipe (Canny, contours,
+        polygon approximation, largest convex quadrilateral; aspect ratio from the side lengths).
+  \item \textbf{Screen-adapted}:
+        \begin{itemize}
+          \item edge evidence on the logarithm of linear luminance, a contrast-ratio measure under
+                which a dim dark-mode boundary counts as much as a bright one, plus CIELAB chroma
+                (coloured content next to a grey bezel);
+          \item LSD line segments~\citep{vongioi2010lsd} merged into long lines and combined into
+                2+2 quadrilateral hypotheses, with corners at line intersections;
+          \item a candidate score built on a \emph{bezel model} (the ring just outside the active
+                area is one uniform material on all four sides), edge support and contrast
+                consistency;
+          \item sub-pixel, polarity-aware line refinement;
+          \item metric aspect-ratio estimation from the homography~\citep{zhang2007whiteboard}.
+        \end{itemize}
+        Each component is ablated, re-tuning the remaining weights for a fair comparison.
+  \item \textbf{Learned}: a small U-Net~\citep{ronneberger2015unet} (0.95M parameters) that
+        predicts four corner heatmaps with a differentiable soft-argmax~\citep{nibali2018dsnt},
+        plus a hybrid that uses the CNN corners as a prior over the adapted line hypotheses.
+  \item \textbf{Metrics}: corner error (\% of the diagonal), detection success (mean corner error
+        $<2\%$ of the diagonal), aspect-ratio error, OCR after rectification.
+\end{itemize}
+
+\subsection{\memberB: defocus and camera-shake blur}
+\begin{itemize}
+  \item \textbf{Baselines}: unsharp masking; blind PSF identification from the
+        cepstrum~\citep{cannon1976} followed by Wiener or Richardson--Lucy deconvolution; the $L_0$
+        text deblurring of Pan et al.~\citep{pan2014text} with its published parameters.
+  \item \textbf{Screen-adapted $L_0$}:
+        \begin{itemize}
+          \item blind estimation of the page polarity and background level;
+          \item for dark-mode pages, kernel estimation in linear light with the background mapped
+                to zero (light pages keep the published domain);
+          \item clipped pixels excluded from the kernel data term;
+          \item a final non-blind step with an $L_0$ intensity and gradient prior in a
+                background-referenced, contrast-normalised domain for both polarities;
+          \item a mild-blur gate that returns the input when the estimated kernel is small.
+        \end{itemize}
+        A re-tuned but unadapted control (the published pipeline with re-tuned weights and the
+        same gate) separates generic re-tuning from the screen-specific changes.
+  \item \textbf{Post-hoc variant}: an OCR-confidence fallback that keeps the input when
+        Tesseract's mean word confidence is higher on it than on the deblurred page. It uses no
+        ground truth, but it puts the evaluation engine in the selection loop, and the idea came
+        after the first test run. We therefore report it separately and confirm it with EasyOCR.
+  \item \textbf{Learned}: a compact NAFNet-style network~\citep{chen2022nafnet} (1.7M parameters)
+        trained on simulated pairs.
+  \item \textbf{Non-blind references}: Wiener, Richardson--Lucy and $L_0$ deconvolution with the
+        true PSF. These are references, not upper bounds.
+  \item \textbf{Metrics}: OCR, plus PSNR/SSIM against the sharp capture.
+\end{itemize}
+
+\subsection{\memberC: reflections and non-uniform illumination}
+\begin{itemize}
+  \item \textbf{Baselines} (paper model): CLAHE, background estimation and division, homomorphic
+        filtering and Sauvola binarisation.
+  \item \textbf{Screen-adapted}: we model the photo in linear light as $I = E\cdot B + R$, with
+        content $E$, a multiplicative backlight $B$ and an additive reflection $R\ge 0$.
+        \begin{itemize}
+          \item Estimate the background envelope with a grey closing (light mode) or opening (dark
+                mode), sized by the measured text-line pitch.
+          \item Decide the page polarity; in dark mode the \emph{text} is the upper envelope.
+          \item Estimate the local dynamic range from the text contrast against that envelope, and
+                fill it in smoothly.
+          \item Subtract the black level (the additive term) and divide by the dynamic range.
+          \item Keep saturated highlights, where no information is left, out of all estimates.
+          \item A slope limit stops sharp dark content bands from being taken for illumination.
+          \item Noise coring suppresses the shot noise of the subtracted reflection.
+        \end{itemize}
+        Ablations remove the additive term, the multiplicative term, linearisation, the
+        pitch-tied scale and the saturation handling.
+  \item \textbf{Learned}: a U-Net (1.4M parameters) that predicts a physically structured
+        correction instead of the output image: an additive field $A$ and a gain $G$, applied as
+        $(I-A)\,G$ in linear light. The protocol-clean version leaves $A$ and $G$ free. A
+        constrained version ($A\ge0$, spatially smooth $G$) was designed after we inspected a test
+        image and is reported as post hoc.
+  \item \textbf{Metrics}: OCR and PSNR/SSIM against the reflection-free capture.
+\end{itemize}
+
+\subsection{All members: combined artifacts}
+On photos with all three artifacts we will evaluate full pipelines (unadapted, adapted, learned and
+best mix), the order of the blocks (e.g.\ rectify$\rightarrow$remove reflections$\rightarrow$deblur
+versus deblurring before rectification) and robustness on real photos.
+
+% =====================================================================================
+\section{Datasets}\label{sec:data}
+
+\paragraph{Synthetic data: our physically motivated simulator.} We render screen content in seven
+themes (document, web page, light and dark code editors, terminal, slides, spreadsheet) with exact
+text ground truth. Prose and code come from Python standard-library docstrings and source code, with
+disjoint modules for train and test. Spreadsheet and terminal pages use generated tables and log
+lines (the same generator for both splits). Train and test also use partly disjoint fonts.
+
+A camera model then produces the phone photo:
+\begin{itemize}
+  \item display emission: black level, viewing-angle contrast loss, backlight non-uniformity;
+  \item an additive reflection layer: window, lamp, ceiling tubes, haze with the photographer's
+        silhouette;
+  \item a perspective projection of screen and bezel over a cluttered background;
+  \item a lens PSF: defocus disk or random shake trajectory~\citep{boracchi2012motion};
+  \item auto-exposure with clipping and Poisson--Gaussian noise;
+  \item a phone image signal processor (ISP): white balance, gamma, sharpening, JPEG.
+\end{itemize}
+Because every stage can be switched off, we get paired references: ground-truth (GT) corners, the
+true PSF and clean captures (re-rendered with their own auto-exposure).
+
+Test sets contain:
+\begin{itemize}
+  \item 120 photos for perspective (tilt levels 0/15/30/45$^\circ$);
+  \item 180 for blur (20 sharp controls; defocus radius 1.5--4.5~px and shake length 5--17~px,
+        20 per level);
+  \item 180 for reflections and backlight non-uniformity (window, lamp, ceiling tubes, haze,
+        backlight; 3 strengths);
+  \item 60 with combined artifacts.
+\end{itemize}
+Training sets contain 1200--2000 photos per artifact. Development sets for tuning are drawn from the
+training distribution.
+
+\paragraph{Own collected data: real phone photos of real screens.} We will display our rendered test
+pages full-screen, so the text ground truth is exact, and photograph them following a fixed
+protocol: 2--3 monitors (laptop LCD, external IPS, a glossy panel), at least 2 phones, and $\ge$20
+photos per condition level. The conditions are:
+\begin{itemize}
+  \item \memberA: angles of 0/15/30/45$^\circ$;
+  \item \memberB: deliberate defocus and hand-held shake in dim light;
+  \item \memberC: a window behind the photographer, a desk lamp, ceiling lights and low/high
+        screen brightness;
+  \item combinations of the above.
+\end{itemize}
+Each member targets about 150 photos.
+
+Real photos have no GT corners, so geometry is evaluated through OCR and, for a subset, with four
+manually clicked corners. For B and C we also take a tripod-mounted reference shot of each page
+(in focus, with the reflecting light source switched off or blocked). After registration this gives
+an approximate clean capture for PSNR/SSIM.
+
+\paragraph{Existing data: SmartDoc-QA~\citep{nayef2015smartdocqa}.} The dataset contains smartphone
+photos of paper documents under five lighting conditions, with motion blur, defocus and slightly
+oblique views (up to about $10^\circ$), and text transcriptions. We use a 150-image subset (Samsung
+phone, documents D1--D10): 40 multi-distortion photos with oblique views and 110 frontal
+single-distortion photos (lighting L1--L5; motion blur and defocus). Because this is the domain the
+unadapted methods were designed for, it tests whether our screen adaptations transfer to paper or
+hurt there. Other candidates are the Brno Mobile OCR dataset~\citep{kiss2019bmod} and
+SHDocs~\citep{leong2024shdocs}.
+
+% =====================================================================================
+\section{Evaluation Plan}
+\begin{itemize}
+  \item \textbf{Recognition}: character and word error rates (CER, WER) on whitespace-normalised
+        page text, plus an order-independent bag-of-words F1, which separates recognition errors
+        from reading-order errors. Engines: Tesseract~5 (all runs) and EasyOCR (subsets).
+  \item \textbf{Image quality}: PSNR/SSIM against the clean capture, raw and after a per-image
+        gain/offset fit (B, C); corner and aspect-ratio error (A).
+  \item \textbf{Comparisons}: as required by the guidelines, with vs.\ without preprocessing and
+        unadapted vs.\ adapted methods; in addition, conventional vs.\ learned. All on synthetic,
+        real and SmartDoc-QA data. Differences are tested with paired Wilcoxon signed-rank tests
+        (exact McNemar tests for detection success), with Holm or Benjamini--Hochberg correction for
+        families of comparisons.
+  \item \textbf{Protocol}: all tuning and training use only the training split or development sets
+        drawn from the training distribution; test photos are never used to choose parameters.
+        Variants whose idea came from looking at test results are marked as post hoc and reported
+        next to the protocol-clean methods.
+\end{itemize}
+
+% =====================================================================================
+\section{Preliminary Results (synthetic test sets)}
+
+We have implemented the simulator, the evaluation harness and all three single-artifact studies.
+Table~\ref{tab:prelim} gives the Tesseract CER on the synthetic test sets. These numbers are not yet
+validated on real photos.
+
+\paragraph{Perspective.} The unadapted scanner succeeds on only 46\% of the photos, and on 5 of 49
+dark-content photos. The adapted detector succeeds on 99\%, and its CER is close to that of the GT
+corners.
+
+\paragraph{Reflections and illumination.} Averaged over all pages, CLAHE is no better than no
+processing ($p=0.47$), background division and Sauvola binarisation are significantly worse, and
+only homomorphic filtering helps. The average hides a polarity effect. On light pages (without
+spreadsheets) plain background division already reaches CER 0.021 (clean capture 0.012), about as
+good as the adapted method (0.017--0.023). The gains of the additive screen model come from
+dark-mode pages: CER 0.060--0.076, versus 0.726 for background division and 0.144 for homomorphic
+filtering. Its full-range output brings the overall CER to within 0.006 of the clean capture.
+
+\paragraph{Blur.} This is the hardest artifact, and the unadapted blind methods do not beat doing
+nothing. The adapted $L_0$ method beats the published one (0.313 vs.\ 0.401) and a re-tuned but
+unadapted control (0.374). Its gain over no processing comes entirely from dark-mode pages: on
+blurred pages CER falls from 0.445 to 0.269, while light pages stay at the input level (0.374).
+Overall, the gain is not significant after Holm correction. The best blind variants still leave a
+clear gap to non-blind deconvolution with the true PSF.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Preliminary Tesseract CER (lower is better) on the synthetic test sets. ``None'' means
+  OCR without preprocessing. For blur and reflections the input is already rectified with the GT
+  corners, so that only the studied artifact is present. $^\dagger$Post hoc: the idea came after
+  looking at test results (Sec.~3).}
+  \label{tab:prelim}
+  \begin{tabular}{@{}llp{7.6cm}r@{}}
+    \toprule
+    Artifact (test photos) & Category & Method & CER \\
+    \midrule
+    \multirow{5}{*}{\shortstack[l]{A: Perspective\\(120)}}
+      & none        & no rectification                                        & 0.630 \\
+      & unadapted   & document-scanner contour (46\% success)                 & 0.430 \\
+      & adapted     & screen-adapted lines + bezel model (99\% success)       & 0.110 \\
+      & learned     & corner-heatmap CNN (100\% success)                      & 0.151 \\
+      & oracle      & GT corners                                              & 0.082 \\
+    \midrule
+    \multirow{9}{*}{\shortstack[l]{B: Blur\\(180)}}
+      & none        & no deblurring                                           & 0.356 \\
+      & unadapted   & cepstrum + Wiener                                       & 0.462 \\
+      & unadapted   & cepstrum + Richardson--Lucy                             & 0.385 \\
+      & unadapted   & Pan et al.\ $L_0$ (published)                           & 0.401 \\
+      & control     & Pan et al.\ $L_0$, re-tuned                             & 0.374 \\
+      & adapted     & screen-adapted $L_0$                                    & 0.313 \\
+      & adapted$^\dagger$ & \quad + OCR-confidence fallback (Tesseract in the loop) & 0.257 \\
+      & learned     & NAFNet-style network                                    & 0.305 \\
+      & reference   & non-blind $L_0$ with the true PSF                       & 0.178 \\
+    \midrule
+    \multirow{9}{*}{\shortstack[l]{C: Reflections /\\illumination\\(180)}}
+      & none        & no correction                                           & 0.231 \\
+      & unadapted   & CLAHE                                                   & 0.253 \\
+      & unadapted   & background division                                     & 0.370 \\
+      & unadapted   & Sauvola binarisation                                    & 0.426 \\
+      & unadapted   & homomorphic filtering                                   & 0.137 \\
+      & adapted     & additive--multiplicative screen model (full-range output) & 0.062 \\
+      & learned     & U-Net predicting $(A, G)$ fields                        & 0.135 \\
+      & learned$^\dagger$ & \quad constrained ($A\ge0$, smooth $G$)           & 0.128 \\
+      & oracle      & clean capture (no reflections)                          & 0.056 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================================
+\section{Timeline, Division of Work and Risks}
+
+\begin{center}\small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Date & Milestone \\
+    \midrule
+    Nov 3          & Proposal (this document) \\
+    Nov 4--12      & Capture kit and protocol; first real photos (each member, own artifact) \\
+    Nov 10         & Sign up for the update presentation \\
+    Nov 13--17     & All methods evaluated on the real photos; error analysis \\
+    Nov 18--20     & Update presentation: synthetic + first real results \\
+    Nov 21--Dec 4  & Adapt methods to real data (sim-to-real), combined pipeline, order ablation \\
+    Nov 24         & Sign up for the final presentation \\
+    Dec 5--7       & Final presentation \\
+    Dec 11         & Final report \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\paragraph{Division of work.} \memberA{} owns perspective, \memberB{} owns blur and \memberC{} owns
+reflections and illumination: methods, data collection for their conditions, evaluation (including
+the SmartDoc-QA images relevant to their artifact) and the corresponding report sections. The
+shared simulator, the evaluation harness and the combined pipeline are joint work. We plan an equal
+split (one third each) and will report the actual percentages in the final report.
+
+\paragraph{Risks.}
+\begin{enumerate}
+  \item \emph{Sim-to-real gap.} Methods tuned and models trained on simulated photos may degrade on
+        real photos. We will report this honestly, add simulator randomisation~\citep{tobin2017domain}
+        and, if needed, fine-tune with a small set of real photos kept separate from evaluation.
+  \item \emph{Model-matched simulator.} The simulator implements assumptions that some adaptations
+        exploit: an additive reflection layer and the same auto-exposure rule for C, and a perfectly
+        uniform bezel ring and the exact assumed field of view for A. Synthetic gains may therefore
+        be optimistic, and the real photos are the decisive test.
+  \item \emph{OCR noise.} Tesseract's layout analysis is unstable: shifting the GT corners by
+        0.25~px moves the oracle CER from 0.082 to 0.111. We therefore also report the
+        order-independent F1 and CER without spreadsheets, and use EasyOCR as a second engine.
+  \item \emph{Blur may remain hard.} Even non-blind deconvolution with the true PSF leaves a CER of
+        0.28--0.47 at the largest blur sizes (0.04 on sharp pages), and blind kernel estimation is
+        the main bottleneck. A negative or partial result, with its analysis, is an acceptable
+        outcome.
+\end{enumerate}
+
+\bibliographystyle{IEEEtranN}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,26 @@
+# generated / downloaded data (see docs/SETUP.md)
+data/
+# example output images of the evaluations (about 200 MB). persp: `run_persp.py eval --force`;
+# glare (needed by `run_glare.py figs`): SD_SAVE=1 run_glare.py smartdoc with smartdoc_lighting.csv moved aside
+results/*/images/
+# run logs and throw-away files -- but keep the perspective dev-set results cited by results/persp/NOTES.md
+logs/*
+!logs/persp_dev/
+logs/persp_dev/*.pkl
+logs/persp_dev/*.log
+!logs/persp_old/
+scratch/
+# python
+__pycache__/
+*.pyc
+# LaTeX build products
+report/**/*.aux
+report/**/*.bbl
+report/**/*.blg
+report/**/*.fdb_latexmk
+report/**/*.fls
+report/**/*.log
+report/**/*.out
+report/**/*.synctex.gz
+report/**/build.log
+.DS_Store
