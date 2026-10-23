@@ -9,7 +9,7 @@ Last updated: 2026-10-23. Update this file whenever you finish a piece of work.
 | B | blur | _TBD_ |
 | C | reflections / illumination | _TBD_ |
 
-- Git remote: _TBD_. The working copy is not a git repo yet; `.gitignore` is ready.
+- Git remote: https://github.com/liuyoshio/screen-photo-ocr (private). `data/`, `logs/` and `scratch/` are not tracked; see docs/SETUP.md.
 - Shared storage for `data/` (synthetic sets, and above all the real photos `data/real/`): _TBD_.
 - The proposal still has placeholders `\memberA`, `\memberB`, `\memberC` at the top of
   `report/proposal/proposal.tex`.
