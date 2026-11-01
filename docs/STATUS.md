@@ -77,7 +77,13 @@ synthetic, Tesseract-scored pipeline. Run it as an extra row next to `text_l0_ad
 ## Next tasks (in priority order)
 
 ### 1. Real-photo capture kit and real data (required: "must collect your own data")
-Not started.
+**Spot check in place (2026-10-31):** `capture_kit/make_pages.py` renders two text pages (P1 doc_light,
+P2 code_dark; test-split text) for each screen of the development Mac (`mbp` 1512x982, `dell` 1600x900)
+into `capture_kit/pages/<screen>/`. Show one full-screen, photograph it, and score the photo with
+`python experiments/eval_photo.py <photo> [--screen mbp]`. The page is identified by OCR; the script
+runs none / four detectors / illumination / deblurring and writes `results/real/spot_check.csv` and
+images in `scratch/real_check/`. It was tested on simulated JPEG and HEIC photos. The full kit below
+is still not started.
 
 **Decisions the team must make first:**
 - which monitors and phones to use;
@@ -179,4 +185,6 @@ real tuning subset. Report the sim-to-real gap honestly, especially for the lear
 - **Kernel memo**: `DEBLUR_KCACHE` (`data/cache/blur_kernels/<version>/`) is keyed by a hash of the
   kernel-stage source code (`deblur.kernel_stage_version()`). If you add a helper to the kernel
   stage, add it to `deblur._KSTAGE_FUNCS`.
-- `capture_kit/`, `results/combo/` and `results/real/` do not exist yet (tasks 1 and 2).
+- `results/combo/` does not exist yet (task 2); `capture_kit/` holds only the spot-check pages (task 1).
+- `corpus._clean` strips newlines before words are re-joined, so some docstring words appear glued
+  ("abytes"). The GT text is glued in the same way, so the scores are unaffected; fixing it would change all data.
