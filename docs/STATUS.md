@@ -98,6 +98,13 @@ is still not started.
 - The macOS menu bar was visible (Preview was not in true full screen), so the detected screen
   includes it.
 - Not yet tested: the dark page P2, which is where the baseline detector failed in simulation.
+- The blurry close-up, examined in detail (rectified page, re-saved as JPEG, so the CERs differ by
+  about 0.05 from the table above; Tesseract noise). CER: input 0.282; text_l0_adapted 0.174, which
+  visibly sharpens the left half but rings on the right half; published text_l0 0.457; ai_deblur 0.333,
+  which leaves the image almost unchanged; homomorphic 0.161, contrast only. The blur grows from
+  left to right because the close-up is tilted in depth, so one global kernel cannot fit it: real
+  evidence for patch-wise kernels (task 3). L0 estimates a compact blob of about 7-9 px; the cepstrum
+  estimates a 13 px disk.
 
 **Decisions the team must make first:**
 - which monitors and phones to use;
