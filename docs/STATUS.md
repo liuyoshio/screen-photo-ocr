@@ -85,6 +85,20 @@ runs none / four detectors / illumination / deblurring and writes `results/real/
 images in `scratch/real_check/`. It was tested on simulated JPEG and HEIC photos. The full kit below
 is still not started.
 
+**First real photos (2026-10-31, iPhone 16 Pro, MacBook screen, page mbp/P1 only;
+`results/real/spot_check.csv`).** Tesseract CER:
+- IMG_8375, about 25° oblique: none 0.418; baseline_contour 0.008, ai_cornernet 0.009,
+  screen_adapted 0.073. The adapted detector's quad is fine; Tesseract dropped the title line there,
+  which is OCR layout noise.
+- IMG_8376, near frontal: none 0.144; all detectors 0.006-0.008.
+- img_20261031_224210, close-up with defocus, a lamp glare spot and low contrast: none 0.915;
+  screen_adapted 0.342; then homomorphic 0.157, screen_adapted_full 0.181, text_l0_adapted 0.229,
+  ai_deblur 0.397 (worse than no deblurring: a sim-to-real gap). Chaining illumination with L0 did
+  not help (0.247 / 0.499).
+- The macOS menu bar was visible (Preview was not in true full screen), so the detected screen
+  includes it.
+- Not yet tested: the dark page P2, which is where the baseline detector failed in simulation.
+
 **Decisions the team must make first:**
 - which monitors and phones to use;
 - page resolution and display scale;
