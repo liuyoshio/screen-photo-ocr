@@ -41,7 +41,7 @@ method, a screen-adapted version of it, a learned method and an oracle, as OCR p
   changes the generated photos, which invalidates **all** datasets and results. Do not do it
   casually. If it is necessary, regenerate the data, re-run every study and record it in
   docs/STATUS.md. Bug fixes in `metrics.py`/`evalkit.py` also require re-scoring.
-- **Ownership** (names: see docs/STATUS.md; they are not filled in yet):
+- **Ownership** (A: Zhuohan Zhou, B: Yibo Xu, C: Jiawei Liu; see docs/STATUS.md):
 
   | Member | Artifact | Owns |
   |---|---|---|

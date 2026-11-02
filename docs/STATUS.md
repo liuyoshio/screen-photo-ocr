@@ -2,17 +2,17 @@
 
 Last updated: 2026-10-23. Update this file whenever you finish a piece of work.
 
-## Team and repository (to fill in)
-| Member | Artifact | Name / contact |
+## Team and repository
+| Member | Artifact | Name |
 |---|---|---|
-| A | perspective | _TBD_ |
-| B | blur | _TBD_ |
-| C | reflections / illumination | _TBD_ |
+| A | perspective | Zhuohan Zhou |
+| B | blur | Yibo Xu |
+| C | reflections / illumination | Jiawei Liu |
 
 - Git remote: https://github.com/liuyoshio/screen-photo-ocr (private). `data/`, `logs/` and `scratch/` are not tracked; see docs/SETUP.md.
 - Shared storage for `data/` (synthetic sets, and above all the real photos `data/real/`): _TBD_.
-- The proposal still has placeholders `\memberA`, `\memberB`, `\memberC` at the top of
-  `report/proposal/proposal.tex`.
+- The names are set in `\memberA`, `\memberB`, `\memberC` at the top of
+  `report/proposal/proposal.tex`; the title block shows only the names (no course/university line).
 
 ## Deadlines (course handout)
 | Date | What |
