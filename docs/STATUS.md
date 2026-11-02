@@ -17,7 +17,7 @@ Last updated: 2026-10-23. Update this file whenever you finish a piece of work.
 ## Deadlines (course handout)
 | Date | What |
 |---|---|
-| Nov 3, 11:59pm | Project proposal on Canvas (draft ready: `report/proposal/proposal.pdf`; handout #3 asks for 4 pages, double column, ICASSP 2027 template; the team chose single column, `\icassptrue` switches back) |
+| Nov 3, 11:59pm | Project proposal on Canvas (ready: `report/proposal/proposal.pdf`, 4 pages, double column, ICASSP 2027 template as handout #3 asks) |
 | Nov 10 | Sign-up deadline for the update presentation |
 | Nov 18-20, 7-10pm (Zoom) | Update presentation; upload slides by Nov 20, 11:59pm |
 | Nov 24 | Sign-up deadline for the final presentation |
@@ -51,18 +51,19 @@ gives 100 and 66.67 points, so an even split gives everyone the full project gra
   `report/figs/`.
 - **Proposal** in LaTeX (`report/proposal/`), with the handout #3 sections. On Nov 1 it was
   rewritten at the team's request as a plain essay: continuous paragraphs in simple English (the
-  team are non-native speakers), no bullet lists, no bold run-in headings, no abstract. Layout:
-  single column by default (11pt Times, 8 pages incl. references). References were cut to 19: the
-  methods we use or compare against plus one or two per artifact for the literature review,
-  always the original source (no textbook citations; unused entries stay in `refs.bib`). Setting `\icassptrue` at the
-  top of `proposal.tex` restores the handout's two-column ICASSP 2027 template (`spconf.sty`,
-  `IEEEbib.bst`; originals in `report/proposal/icassp_template/`): body on 4 pages, references
-  finishing on page 5. Method names: A1/B1/C1 = original classical (contour + homography, Pan L0,
-  background division), "modified" = our screen versions, A2/B2/C2 = learned. Table 1 has 3 rows
-  (none / classical / modified / learned / true info). The data collection plan in it is about 50
-  photos per member (8-12 per condition, at least one glossy screen) plus some combined photos,
-  with clicked corners and no tripod reference shots. Its numbers and method descriptions were
-  fact-checked against the CSVs, NOTES and code by an independent reviewer (Nov 1).
+  team are non-native speakers), no bullet lists, no bold run-in headings, no abstract. Layout: the
+  handout's format, ICASSP 2027 template, two columns, exactly 4 pages including the references
+  (`spconf.sty`, `IEEEbib.bst`; originals in `report/proposal/icassp_template/`). `\icasspfalse` at
+  the top of `proposal.tex` gives a single-column draft (7 pages). Keep it at 4 pages: any added
+  text must be offset by cuts. References: 19, only the methods we use or compare against plus one
+  or two per artifact for the literature review, always the original source (no textbook
+  citations; venue names abbreviated in `refs.bib`; unused entries stay there). Method names:
+  A1/B1/C1 = original classical (contour + homography, Pan L0, background division), "modified" =
+  our screen versions, A2/B2/C2 = learned. Table 1 has 3 rows (none / classical / modified /
+  learned / true info). The data collection plan in it is about 50 photos per member (8-12 per
+  condition, at least one glossy screen) plus some combined photos, with clicked corners and no
+  tripod reference shots. Its numbers and method descriptions were fact-checked against the CSVs,
+  NOTES and code by an independent reviewer (Nov 1).
 
 ### Headline results (Tesseract CER, synthetic test sets, lower is better; † = post hoc)
 | Study | none | unadapted conventional | screen-adapted | learned | oracle / reference |

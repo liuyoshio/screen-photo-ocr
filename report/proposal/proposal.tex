@@ -1,9 +1,8 @@
 % ECE 253 project proposal. Sections follow handout #3. Build: latexmk -pdf proposal.tex
 %
-% Layout switch: single column by default. Handout #3 asks for the two-column ICASSP 2027 template
-% (spconf.sty + IEEEbib.bst from the ICASSP 2027 paper kit); to get that layout back, change
-% \icasspfalse to \icassptrue below. Nothing else needs to change.
-\newif\ificassp \icasspfalse
+% Layout: handout #3 asks for 4 pages, double column, ICASSP 2027 template (spconf.sty + IEEEbib.bst
+% from the ICASSP 2027 paper kit). \icasspfalse gives a single-column draft layout instead.
+\newif\ificassp \icassptrue
 \ificassp
   \documentclass{article}
   \usepackage{spconf}
@@ -64,20 +63,16 @@ the hand shakes during a long exposure in a dark room. \memberC{} works on refle
 illumination. Lamps, windows and even the person taking the photo are reflected on the glossy
 screen, and the backlight of the screen is not equally bright everywhere.
 
-For each artifact we use two methods. The first one is a classical image processing method. We use
-it in its original form and also in a version that we modify for screens and for our own photos.
-The second one is a learned method based on a neural network. We then compare the OCR accuracy
-with no correction, with the original method, with our modified method and with the learned
-method.
+For each artifact we use a classical method, which we also modify for screens, and a learned
+method based on a neural network, and we compare the OCR accuracy with and without them.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figs/teaser.pdf}%
   \icsp{\vspace{-2mm}}%
-  \caption{Examples of the three artifacts on simulated photos from our test sets. (a) Perspective:
-  a dark code editor photographed at a 30$^\circ$ angle, with a simulated room in the background.
-  (b) Blur: camera shake of 13 pixels on a light page (zoomed in). (c) Reflection: a window
-  reflected on the screen makes part of the page hard to read.}
+  \caption{The three artifacts on simulated test photos. (a) A dark code editor photographed at a
+  30$^\circ$ angle, with a simulated room behind it. (b) Camera shake of 13 pixels (zoomed in). (c)
+  A window reflection that washes out part of the page.}
   \label{fig:teaser}
   \icsp{\vspace{-3mm}}
 \end{figure*}
@@ -96,9 +91,8 @@ When a photo has these artifacts, the OCR engine misses parts of the text or out
 characters. Wrong characters can be a bigger problem than missing text, because a wrong digit in
 an error code or in a measured value still looks like normal text and is hard to notice. In our
 first experiments on simulated photos (Section~\ref{sec:artifacts}), the character error rate
-(CER, the fraction of characters that are wrong) of the Tesseract OCR engine is between 0.04 and
-0.08 when the artifacts are removed. With the artifacts, it goes up on average to 0.23 for
-reflections, 0.36 for blur and 0.63 for perspective.
+(CER, the fraction of wrong characters) of the Tesseract OCR engine goes up from 0.04--0.08
+without the artifacts to 0.23 for reflections, 0.36 for blur and 0.63 for perspective.
 
 Many methods already exist for photos of paper documents, but a screen is different from paper in
 a few ways. First, a screen makes its own light. The room light does not make the text brighter,
@@ -114,8 +108,7 @@ perspective, we find the screen from long straight edges and the uniform bezel a
 warp it back to a rectangle. For blur, we estimate the blur kernel with a prior designed for text,
 and we change it so that it also works in dark mode and when the screen background is not black.
 For reflections, we treat the reflection as light that is added to the image, subtract it, and
-then make the contrast even across the screen. For each artifact we also train a neural network
-and compare it with the classical methods. The three steps run one after another before OCR
+then make the contrast even across the screen. The three steps run one after another before OCR
 (Fig.~\ref{fig:pipeline}a). We test them on simulated photos, on an existing dataset and on photos
 that we take ourselves.
 
@@ -159,9 +152,8 @@ Earlier work on photos of screens mostly removes moir\'e patterns~\cite{sun2018m
 
 \subsection{Selected methods}
 
-For each artifact we selected one classical method and one learned method. We chose classical
-methods that are standard and work well on photos of paper documents, so that we can see what has
-to change for screens. For the learned methods we train small networks on our simulated photos,
+We chose classical methods that are standard for photos of paper documents, so that we can see
+what has to change for screens. For the learned methods we train small networks on our simulated photos,
 because we did not find a public dataset of screen photos with text labels.
 
 For perspective, our classical method (A1) is contour detection followed by a homography, which is
@@ -230,9 +222,9 @@ strong lamp reflection.
 We use one existing dataset, SmartDoc-QA~\cite{nayef2015smartdocqa}. It contains smartphone photos
 of paper documents together with the text of each document. The photos were taken under five
 lighting conditions and include motion blur, defocus and small tilts. We use 150 photos of
-documents D1 to D10 taken with one phone. These are photos of paper and not of screens. We use them
-to check whether our changes for screens still work on the kind of data that the original methods
-were made for. As far as we know, the existing datasets of screen photos focus on moir\'e and do
+documents D1 to D10 taken with one phone. We use these photos of
+paper to check whether our changes for screens still work on the kind of data that the original
+methods were made for. As far as we know, the existing datasets of screen photos focus on moir\'e and do
 not have text labels~\cite{sun2018moire}.
 
 To train the networks and to test each artifact at known strengths, we also wrote a simulator. We
@@ -242,9 +234,8 @@ phone photo. It models the screen brightness, the uneven backlight and the viewi
 reflection layer, perspective, lens blur, defocus or camera shake, auto
 exposure, noise and the image processing of the phone, including JPEG compression. It also saves
 the true screen corners and the true blur kernel. We use 120, 180 and 180 test photos for A, B and
-C, and 1200 to 2000 training photos for each artifact. The prose and code text and some of the
-fonts are different between the training and the test pages, while the spreadsheet and terminal
-text come from the same generators in both.
+C, and 1200 to 2000 training photos for each artifact. Training and test pages use different prose and code text and partly
+different fonts.
 
 \subsection{Data collection plan}
 
@@ -252,8 +243,7 @@ We will also take our own photos. We show our rendered pages in full screen, so 
 is known exactly, and we take photos of the screen with our phones. We will use at least two phone
 models and at least two screens, a laptop and an external monitor, and at least one of the screens
 will be glossy so that the reflections are clearly visible. Each member takes about 50 photos of
-their own artifact, which is about 8 to 12 photos for each condition, spread over the phones and
-the screens. For perspective, we take photos at angles of about 0, 15, 30 and 45$^\circ$. For blur,
+their own artifact, about 8 to 12 for each condition. For perspective, we take photos at angles of about 0, 15, 30 and 45$^\circ$. For blur,
 we take defocused photos by tapping to focus on something closer than the screen, and hand-held
 photos with camera shake in a dim room, each at two levels. For reflections, we take photos with a
 window behind the photographer, with a desk lamp and with ceiling lights, each with low and high
@@ -263,9 +253,8 @@ whole system.
 For every photo we click the four screen corners by hand. This gives the true geometry of the
 screen, so the blur and reflection methods can be tested without errors from the perspective step.
 We split the photos by page. Photos of some pages are used to tune our modifications, and photos of
-the other pages are only used for the final numbers. We already made a small first test with three
-iPhone photos of a laptop screen. It showed that the screen detection and each correction step run
-on real photos, but three photos are too few to draw any conclusion.
+the other pages are only used for the final numbers. A first test with three iPhone photos
+showed that our code runs on real photos, but three photos are too few for any conclusion.
 
 % =========================================================================================
 \section{Proposed Approach}
@@ -274,9 +263,9 @@ on real photos, but three photos are too few to draw any conclusion.
 Fig.~\ref{fig:pipeline}a shows the full system. The photo is first rectified (A), then the
 reflections are removed (C), and then the photo is deblurred (B) before OCR. We plan to put C
 before B because removing the reflections may make the blur kernel easier to estimate, but we will
-also test the other order. We first test each step alone. For B and C, the photo is rectified with
-the true corners, which come from the simulator for simulated photos and from our clicks for real
-photos. After that we test the full chain. Below we describe how we modify each classical method.
+also test the other order. We first test each step alone, where B and C use
+photos rectified with the true corners (from the simulator or from our clicks), and then the
+full chain.
 
 \begin{figure}[htb]
   \centering
@@ -312,9 +301,9 @@ photos. After that we test the full chain. Below we describe how we modify each 
     \end{tikzpicture}\\[1mm]
     {\figfont (b)}
   \end{minipage}
-  \caption{(a) The full system. Each step uses either our modified classical method (A1, B1, C1)
-  or the learned method (A2, B2, C2). (b) How we evaluate each step. The same photos go through each version and the same OCR engine, and the
-  output text is compared with the known page text.}
+  \caption{(a) The full system. Each step uses our modified classical method (A1, B1, C1) or the
+  learned method (A2, B2, C2). (b) Evaluation: the same photos go through each version and the
+  same OCR engine, and the output is compared with the known page text.}
   \label{fig:pipeline}
   \icsp{\vspace{-2mm}}
 \end{figure}
@@ -357,38 +346,25 @@ the local contrast of the text, and the output is $(I-\text{black level})/\text{
 removes $R$ and $L$ at the same time. Saturated highlights are left out of these estimates, because
 they carry no information about the page.
 
-\subsection{Using our own photos}
-
-Our modifications were first developed on simulated photos. We will use the tuning part of our own
-photos to find problems that only appear in real photos, and we will change the methods where
-needed, not only their parameters. For example, in one of our first real photos the blur was
-stronger on one side of the screen than on the other, so for B we may need to estimate a separate
-kernel for each part of the image.
-
 \subsection{Evaluation}
 
 For each artifact we compare four versions on the same photos (Fig.~\ref{fig:pipeline}b): no
 correction, the original classical method, our modified method and the learned method. For C we
-also include other common methods such as CLAHE and homomorphic filtering. On simulated photos we
-also report the result when the true information is given, that is, the true corners, the true
-kernel or a clean capture without the artifact, as a reference point. Our main measure is the
-CER, and we also report the word error rate (WER). Both are computed against the known page text,
-with Tesseract on all photos and with EasyOCR on a smaller subset because it is slow. For
-perspective we also measure the corner error and the detection success rate, where a detection
-counts as a success if the corners are off by less than 2\% of the screen diagonal on average. For
-blur and reflections on simulated photos we also report PSNR and SSIM, which measure how close the
-output is to the clean capture. Because all methods run on the same photos, we use paired
-statistical tests to check whether the difference between two methods is significant. All
-parameters are tuned only on training photos, and the final numbers come from test pages that are
-not used for tuning.
+also include CLAHE and homomorphic filtering. Our main measure is the CER, and we also report the
+word error rate (WER). Both are computed against the known page text with Tesseract, and with
+EasyOCR on a subset. For perspective we also measure the detection success rate, where a
+detection counts as a success if the corners are off by less than 2\% of the screen diagonal on
+average. For blur and reflections on simulated photos we also report PSNR and SSIM against the
+clean capture. We use paired statistical tests to check whether a difference between two methods
+is significant. All parameters are tuned only on training photos, and the final numbers come from
+test pages that are not used for tuning.
 
 \begin{table}[htb]
   \centering\small
   \setlength{\tabcolsep}{4pt}
-  \caption{Preliminary Tesseract CER on our simulated test sets (lower is better). Classical: the
-  original A1, B1 and C1. Modified: our versions for screens. Learned: A2, B2 and C2. True info:
-  with the true corners (A), the true kernel (B) or a clean capture (C). For B and C the photos are
-  first rectified with the true corners.}
+  \caption{Preliminary Tesseract CER on our simulated test sets (lower is better). Classical:
+  original A1, B1, C1. Modified: our versions. Learned: A2, B2, C2. True info: true corners (A),
+  true kernel (B) or clean capture (C). B and C photos are rectified with the true corners.}
   \label{tab:prelim}
   \vspace{3pt}
   \begin{tabular}{@{}lccccc@{}}
@@ -410,12 +386,11 @@ that we start from make OCR worse for blur (0.401 vs.\ 0.356) and for reflection
 0.231), and the contour method finds the screen in only 46\% of the perspective photos. With our
 changes, the CER goes down a lot for perspective (from 0.630 to 0.110) and for reflections (from
 0.231 to 0.062). For reflections most of this gain comes from dark-mode pages, and on light pages
-simple division already works about as well as our method. Homomorphic filtering, another
-classical method that we do not modify, also helps for reflections (0.137). For blur the gain is
+simple division works about as well. Homomorphic filtering, which we do not modify, also helps
+(0.137). For blur the gain is
 small (from 0.356 to 0.313). It comes from dark pages, it is not significant after correcting for
 multiple comparisons, and the word-level scores do not improve. The learned network gives a
-similar result (0.305). All these results are on simulated photos, and our own photos will be the
-real test.
+similar result (0.305).
 
 % =========================================================================================
 \section{Discussion}
@@ -424,11 +399,13 @@ real test.
 We see several possible problems. The biggest one is the gap between simulated and real photos.
 Our modifications and networks were developed on simulated photos, and the simulator shares some
 of their assumptions, for example that a reflection is added to the image and that the bezel is
-uniform. The improvements may therefore be smaller on real photos, and the networks may not work as
-well. This is why our own photos are the most important test.
+uniform. The improvements may therefore be smaller on real photos, so our own photos are the most
+important test. We will use the tuning part of our
+photos to find such problems and change the methods where needed, not only their parameters.
 
 Blur may be the hardest artifact. In real photos the blur can change across the image, as we saw
-in one of our first photos, and one kernel for the whole image cannot fix both sides. Very strong
+in one of our first photos, and one kernel for the whole image cannot fix both sides, so we may need a separate kernel for
+each part of the image. Very strong
 blur may not be recoverable at all, so for B a partial improvement is a possible outcome.
 
 Changes made for screens can also hurt on paper. On SmartDoc-QA, our method for C has a higher CER
@@ -436,13 +413,11 @@ than plain background division (0.160 vs.\ 0.083). A real system may need to dec
 the photo shows a screen or paper.
 
 Another problem is that Tesseract is quite sensitive to small changes in the input. For example,
-moving the true corners by only 0.25 pixels changes the CER from 0.082 to 0.111. Small differences
-between methods are therefore not meaningful, and this is why we use paired tests, word-level
-scores and a second OCR engine.
+moving the true corners by only 0.25 pixels changes the CER from 0.082 to 0.111. We therefore do not
+trust small differences, and we use paired tests and a second OCR engine.
 
-Finally, taking the photos needs time and care, because we have to control the angle, the focus
-and the lighting. Since we display our own pages, we do not need to type the text by hand, but we
-still have to click the corners in every photo.
+Finally, taking consistent photos needs time and care, and we have to click the corners in every
+photo by hand.
 
 \ificassp\else\small\fi  % references one size smaller in the single-column layout
 \bibliographystyle{IEEEbib}

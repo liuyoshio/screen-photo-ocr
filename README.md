@@ -29,7 +29,7 @@ models/               trained weights: corner_net.pt, deblur_net.pt, deglare_net
                       deglare_net_v1.pt (protocol-clean v1, used by ai_deglare_v1), deglare_net_v3.pt (later attempt, unused)
 results/<study>/      per-sample CSVs (one per method), NOTES.md (full write-up of the study), tables, analysis, example images
 report/figs/          figures used by the reports (persp_*, blur_*, glare_*)
-report/proposal/      LaTeX proposal (single column; \icassptrue = ICASSP 2027 template): proposal.tex, refs.bib, spconf.sty, IEEEbib.bst, figs/,
+report/proposal/      LaTeX proposal (ICASSP 2027 template, 4 pages; \icasspfalse = single-column draft): proposal.tex, refs.bib, spconf.sty, IEEEbib.bst, figs/,
                       make_teaser.py, icassp_template/ (official kit files)  (build: latexmk -pdf proposal.tex)
 data/                 NOT source -- regenerable or downloaded (about 15 GB); future data/real/ is NOT regenerable
   synth/{train,dev,test}/<study>/   simulated photos (.jpg), records (.json), clean references (_ref.png)
