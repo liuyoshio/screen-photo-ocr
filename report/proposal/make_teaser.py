@@ -5,6 +5,8 @@ import sys
 import matplotlib
 matplotlib.use('Agg')
 matplotlib.rcParams['pdf.fonttype'] = 42  # TrueType instead of Type 3 fonts (PDF compliance checkers)
+matplotlib.rcParams['font.family'] = 'serif'  # Times, to match the body text
+matplotlib.rcParams['font.serif'] = ['Times New Roman', 'STIXGeneral', 'DejaVu Serif']
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -13,7 +15,7 @@ from screenocr import datasets as D  # noqa: E402
 # (sample id, image, title); 'raw' = camera photo, 'crop' = upper-left quarter of the rectified screen,
 # 'rect' = whole rectified screen
 PANELS = [
-    ('persp_0010', 'raw', '(a) Perspective, 30° tilt level'),
+    ('persp_0010', 'raw', '(a) Perspective, 30° tilt'),
     ('blur_0007', 'crop', '(b) Camera shake, 13 px'),
     ('glare_0010', 'rect', '(c) Window reflection'),
 ]
@@ -40,7 +42,7 @@ for ax, (sid, mode, title) in zip(axes, PANELS):
         h, w = img.shape[:2]
         img = img[: h // 2, : w // 2]
     ax.imshow(to_aspect(img))
-    ax.set_title(title, fontsize=9.5)
+    ax.set_title(title, fontsize=10.5)
     ax.axis('off')
 plt.tight_layout(pad=0.3, w_pad=0.4)
 out = os.path.join(os.path.dirname(__file__), 'figs', 'teaser.pdf')

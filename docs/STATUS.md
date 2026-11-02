@@ -17,7 +17,7 @@ Last updated: 2026-10-23. Update this file whenever you finish a piece of work.
 ## Deadlines (course handout)
 | Date | What |
 |---|---|
-| Nov 3, 11:59pm | Project proposal on Canvas (draft ready: `report/proposal/proposal.pdf`; handout #3 format: 4 pages, double column, ICASSP 2027 template) |
+| Nov 3, 11:59pm | Project proposal on Canvas (draft ready: `report/proposal/proposal.pdf`; handout #3 asks for 4 pages, double column, ICASSP 2027 template; the team chose single column, `\icassptrue` switches back) |
 | Nov 10 | Sign-up deadline for the update presentation |
 | Nov 18-20, 7-10pm (Zoom) | Update presentation; upload slides by Nov 20, 11:59pm |
 | Nov 24 | Sign-up deadline for the final presentation |
@@ -49,11 +49,20 @@ gives 100 and 66.67 points, so an even split gives everyone the full project gra
 - **Three single-artifact studies**, each implemented, evaluated, independently audited and
   fixed. Full write-ups are in `results/{persp,blur,glare}/NOTES.md`; figures are in
   `report/figs/`.
-- **Proposal** in LaTeX (`report/proposal/`), in the handout #3 format: ICASSP 2027 template
-  (`spconf.sty`, `IEEEbib.bst` from the official paper kit; the original files are in
-  `report/proposal/icassp_template/`), the required sections, a body of 4 pages and the references
-  on page 5 (ICASSP allows a references-only 5th page; confirm with the instructor). Its format,
-  numbers, references and method descriptions were checked by independent agents.
+- **Proposal** in LaTeX (`report/proposal/`), with the handout #3 sections. On Nov 1 it was
+  rewritten at the team's request as a plain essay: continuous paragraphs in simple English (the
+  team are non-native speakers), no bullet lists, no bold run-in headings, no abstract. Layout:
+  single column by default (11pt Times, 8 pages incl. references). References were cut to 19: the
+  methods we use or compare against plus one or two per artifact for the literature review,
+  always the original source (no textbook citations; unused entries stay in `refs.bib`). Setting `\icassptrue` at the
+  top of `proposal.tex` restores the handout's two-column ICASSP 2027 template (`spconf.sty`,
+  `IEEEbib.bst`; originals in `report/proposal/icassp_template/`): body on 4 pages, references
+  finishing on page 5. Method names: A1/B1/C1 = original classical (contour + homography, Pan L0,
+  background division), "modified" = our screen versions, A2/B2/C2 = learned. Table 1 has 3 rows
+  (none / classical / modified / learned / true info). The data collection plan in it is about 50
+  photos per member (8-12 per condition, at least one glossy screen) plus some combined photos,
+  with clicked corners and no tripod reference shots. Its numbers and method descriptions were
+  fact-checked against the CSVs, NOTES and code by an independent reviewer (Nov 1).
 
 ### Headline results (Tesseract CER, synthetic test sets, lower is better; † = post hoc)
 | Study | none | unadapted conventional | screen-adapted | learned | oracle / reference |
@@ -130,8 +139,9 @@ is still not started.
   - C: window behind the photographer, desk lamp, ceiling light, low/high brightness, matte vs
     glossy;
   - combined conditions;
-  - 2-3 screens, 2 phones, at least 20 photos per condition level, about 150 photos per member;
-  - tripod reference shots for B and C;
+  - at least 2 screens and 2 phones, about 10 photos per condition, about 50 photos per member
+    (the plan stated in the proposal);
+  - optional: tripod reference shots for B and C (needed only for PSNR/SSIM on real photos);
   - file names `<member>_<condition>_<level>_<page_id>_<n>.jpg`, exported as JPEG, not HEIC.
 - `capture_kit/annotate.py` lets you click 4 corners per photo (cv2 mouse callbacks) and saves a
   `.json`. Use it on a subset to measure corner error on real photos.
@@ -183,8 +193,8 @@ real tuning subset. Report the sim-to-real gap honestly, especially for the lear
 - **All results are synthetic so far.** The simulator implements assumptions that some
   adaptations exploit: additive reflections and the auto-exposure rule (C), and a perfectly uniform
   bezel and the exact field of view (A). Real photos are the decisive test.
-- **Post-hoc variants** are labelled with † in `results/{persp,blur,glare}/NOTES.md` and in the
-  proposal:
+- **Post-hoc variants** are labelled with † in `results/{persp,blur,glare}/NOTES.md` (the
+  proposal reports none of them):
   - `ai_cornernet_inset` (A);
   - `text_l0_adapted_ocrsel` (B);
   - `ai_deglare` v2 and `screen_adapted_*_kd04` (C).
