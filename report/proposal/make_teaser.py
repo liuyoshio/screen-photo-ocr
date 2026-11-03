@@ -1,4 +1,5 @@
-"""Teaser figure for the proposal: one simulated phone photo per artifact (test split)."""
+"""Teaser figure for the proposal: one phone photo per artifact. (a) is one of our own iPhone photos
+(figs/real_IMG_8375.jpg, a 1600-px copy of IMG_8375.HEIC); (b) and (c) are simulated test photos."""
 import os
 import sys
 
@@ -12,10 +13,10 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 from screenocr import datasets as D  # noqa: E402
 
-# (sample id, image, title); 'raw' = camera photo, 'crop' = upper-left quarter of the rectified screen,
-# 'rect' = whole rectified screen
+# (sample id or image file, image, title); 'real' = our own photo in figs/, 'raw' = simulated camera
+# photo, 'crop' = upper-left quarter of the rectified screen, 'rect' = whole rectified screen
 PANELS = [
-    ('persp_0010', 'raw', '(a) Perspective, 30° tilt'),
+    ('real_IMG_8375.jpg', 'real', '(a) Perspective (our photo)'),
     ('blur_0007', 'crop', '(b) Camera shake, 13 px'),
     ('glare_0010', 'rect', '(c) Window reflection'),
 ]
@@ -36,8 +37,11 @@ def to_aspect(img, aspect=1.5):
 # sized for a full-width (7 in) figure in the two-column ICASSP layout, so text stays >= 9 pt
 fig, axes = plt.subplots(1, 3, figsize=(7.0, 1.85))
 for ax, (sid, mode, title) in zip(axes, PANELS):
-    rec = D.load(sid)
-    img = rec['photo'] if mode == 'raw' else D.oracle_rectified(rec)
+    if mode == 'real':
+        img = plt.imread(os.path.join(os.path.dirname(__file__), 'figs', sid))
+    else:
+        rec = D.load(sid)
+        img = rec['photo'] if mode == 'raw' else D.oracle_rectified(rec)
     if mode == 'crop':  # zoom on the upper-left text so the artifact is visible at print size
         h, w = img.shape[:2]
         img = img[: h // 2, : w // 2]

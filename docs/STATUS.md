@@ -63,7 +63,9 @@ gives 100 and 66.67 points, so an even split gives everyone the full project gra
   learned / true info). The data collection plan in it is about 50 photos per member (8-12 per
   condition, at least one glossy screen) plus some combined photos, with clicked corners and no
   tripod reference shots. Its numbers and method descriptions were fact-checked against the CSVs,
-  NOTES and code by an independent reviewer (Nov 1).
+  NOTES and code by an independent reviewer (Nov 1). Fig. 1(a) is our own photo IMG_8375 (1600-px
+  copy in `report/proposal/figs/real_IMG_8375.jpg`); (b) and (c) are simulated test photos
+  (`make_teaser.py` rebuilds the figure).
 
 ### Headline results (Tesseract CER, synthetic test sets, lower is better; † = post hoc)
 | Study | none | unadapted conventional | screen-adapted | learned | oracle / reference |
