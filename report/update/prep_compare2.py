@@ -88,3 +88,8 @@ for name, f in (('c_rs_none', 'screen_adapted.jpg'), ('c_rs_div', 'screen_adapte
                 ('c_rs_homo', 'screen_adapted+homomorphic.jpg'), ('c_rs_ours', 'screen_adapted+screen_adapted_full.jpg'),
                 ('c_rs_net', 'screen_adapted+ai_deglare_v1.jpg')):
     save(name, real('img_20261031_224210', f), box=box_s)
+
+# After the fill fix (screen_adapted_full_fill_obs, chosen on train/dev photos by
+# experiments/glare_fill_tuning.py, see results/glare/NOTES.md 4.8): on dark pages it is identical to
+# screen_adapted_full, so only the real (light-page) panel changes.
+save('c_rs_ours_obs', real('img_20261031_224210', 'screen_adapted+screen_adapted_full_fill_obs.jpg'), box=box_s)

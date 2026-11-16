@@ -41,7 +41,8 @@ OUT_CSV = os.path.join(ROOT, 'results', 'real', 'spot_check.csv')
 WORK = os.path.join(ROOT, 'scratch', 'real_check')
 DETECTORS = ['baseline_contour', 'screen_adapted', 'hybrid', 'ai_cornernet']
 ENHANCE = [('bg_divide', G.bg_divide), ('homomorphic', G.homomorphic), ('screen_adapted_full', G.screen_adapted_full),
-           ('ai_deglare_v1', G.ai_deglare_v1)]
+           ('screen_adapted_full_fill_none', G.screen_adapted_full_fill_none),
+           ('screen_adapted_full_fill_obs', G.screen_adapted_full_fill_obs), ('ai_deglare_v1', G.ai_deglare_v1)]
 DEBLUR = [('text_l0', B.text_l0), ('text_l0_adapted', B.text_l0_adapted), ('ai_deblur', B.ai_deblur)]
 
 
@@ -156,9 +157,12 @@ def main():
     os.makedirs(os.path.dirname(OUT_CSV), exist_ok=True)
     df = pd.DataFrame(rows)
     if os.path.exists(OUT_CSV):  # replace earlier rows of the same photo + method
-        old = pd.read_csv(OUT_CSV)
+        old = pd.read_csv(OUT_CSV, float_precision='round_trip')  # keep the digits of rows not re-run
         old = old[~old.set_index(['photo', 'method']).index.isin(df.set_index(['photo', 'method']).index)]
         df = pd.concat([old, df], ignore_index=True)
+    order = ['none'] + DETECTORS + ['screen_adapted+' + n for n, _ in ENHANCE + DEBLUR]
+    rank = {m: i for i, m in enumerate(order)}
+    df = df.assign(_r=df['method'].map(rank).fillna(len(order))).sort_values(['photo', '_r'], kind='stable').drop(columns='_r')
     df.to_csv(OUT_CSV, index=False)
     print(f'\nwrote {os.path.relpath(OUT_CSV, ROOT)}; images in {os.path.relpath(WORK, ROOT)}/')
 

@@ -47,7 +47,8 @@ Adapted for screens (this project):
                        reflections are weakest; R >= 0 only ever raises it),
                     7. masks clipped / saturated highlights (no information left): they are kept
                        out of all estimates and filled with the local background value instead
-                       of producing halos and fake strokes,
+                       of producing halos and fake strokes (the fill is optional since Nov 2026:
+                       screen_normalize(fill=...), see results/glare/NOTES.md 4.8),
                     8. cores the shot noise of the subtracted reflections (it lands on a now dark
                        background where the sRGB curve is steepest),
                     9. re-exposes E with the photo's own meter reading and re-encodes to sRGB.
@@ -63,6 +64,13 @@ Adapted for screens (this project):
                   glyphs such as 'm'); found on a test image, validated on the dev set.  Not
                   recommended: the full-range variant merges strokes on terminal fonts.
                   screen_adapted_full (protocol-clean) is the recommended pipeline step.
+  screen_adapted_full_fill_none / _fill_tight / _fill_obs  variants of the clipped-highlight fill
+                  (step 7), compared on train/dev photos by experiments/glare_fill_tuning.py,
+                  which picks fill_obs (labelled post hoc in timing: chosen after one test run
+                  of fill_none).  fill_obs has the reported test CER on all 180 photos and is
+                  identical on dark pages; on one real photo the default fill erased readable
+                  words around a lamp spot and fill_obs keeps them (OCR CER about the same).
+                  screen_adapted_full stays the reported method; see results/glare/NOTES.md 4.8.
 
 AI (this project):
   ai_deglare    small U-Net (experiments/train_deglare.py, 1.44M params) that predicts a
@@ -332,11 +340,18 @@ def _core_noise(e, e_bg, pitch, f=2, k=1.5):
 
 def screen_normalize(img, rec=None, linear=True, additive=True, multiplicative=True, tie_scale=True,
                      clip_handling=True, local_polarity=False, contrast='preserve', levels='remeter',
-                     denoise=True, kb_factor=1.1, kd_factor=0.2, slope_limit=True, r0_cap=None, return_fields=False):
+                     denoise=True, kb_factor=1.1, kd_factor=0.2, slope_limit=True, r0_cap=None, return_fields=False,
+                     fill='grow'):
     """Screen-adapted illumination normalisation (see module docstring).  The keyword flags switch
     single components off for the ablation study.  r0_cap: upper bound of the page's black/white
     ratio (None: R0_CAP / R0_CAP_SRGB for the working domain; 1.0 disables it, used by the
-    calibration on clean train captures)."""
+    calibration on clean train captures).  fill: what replaces the output around clipped highlights
+    -- 'grow' (default, the reported method): the background value over the clipped blob grown by
+    ~2 smoothing radii; 'tight': only the clipped pixels themselves; 'none': no fill; 'obs': over
+    the grown blob, light pages show the observation relative to the clipped white (strokes that
+    were not clipped themselves survive), dark pages keep the background fill."""
+    if fill not in ('grow', 'tight', 'none', 'obs'):
+        raise ValueError(f'fill={fill!r}')
     rgb = img.astype(np.float32)
     lin = S.srgb_to_lin(img) if linear else rgb / 255.0
     y = _lum(lin)
@@ -451,14 +466,23 @@ def screen_normalize(img, rec=None, linear=True, additive=True, multiplicative=T
         e = r0 + (1 - r0) * (lin - low) / dl     # content relative to the panel white
     else:  # multiplicative-only (paper model, R = 0): divide by the white level
         e = lin / np.maximum(up, 1e-4)
-    if clip_handling and sat.any():
+    if clip_handling and sat.any() and fill != 'none':
         # information lost: fill with the local background value (white for light, r0 for dark).
         # The envelopes next to the blob are contaminated by it (they saw the clipped value through
         # the smoothing), so the fill is grown by ~2 smoothing radii and feathered.
-        grow = _odd(4 * sig_bg)
-        m = cv2.dilate(sat.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (grow, grow)))
-        wf = np.clip(cv2.GaussianBlur(m.astype(np.float32), (0, 0), max(1.0, sig_bg / 2)) * 1.5, 0, 1)[..., None]
+        if fill == 'tight':  # only pixels that are clipped themselves (unclipped strokes stay)
+            clipped = (img.max(axis=2) >= 250) if img.ndim == 3 else (img >= 250)
+            wf = (sat & clipped).astype(np.float32)[..., None]
+        else:
+            grow = _odd(4 * sig_bg)
+            m = cv2.dilate(sat.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (grow, grow)))
+            wf = np.clip(cv2.GaussianBlur(m.astype(np.float32), (0, 0), max(1.0, sig_bg / 2)) * 1.5, 0, 1)[..., None]
         fillv = pl + (1 - pl) * r0
+        if fill == 'obs':
+            # a real phone clips the page white around a lamp spot while the strokes inside it are
+            # still readable: on light pages show the observation against the clipped white (1.0)
+            # there instead of erasing it; the envelopes are not used in this region
+            fillv = pl * np.clip(lin, 0, 1) + (1 - pl) * r0
         e = wf * fillv + (1 - wf) * e
     if denoise:
         e = _core_noise(e, pl + (1 - pl) * r0, pitch, f)
@@ -541,6 +565,22 @@ def screen_adapted_kd04(img, rec=None):
 
 def screen_adapted_full_kd04(img, rec=None):
     return screen_normalize(img, contrast='stretch', levels='full', kd_factor=0.4)
+
+
+# Variants of the clipped-highlight fill (Nov 2026).  On a real iPhone photo the default fill erased
+# readable text around a lamp spot (results/real/spot_check.csv, img_20261031_224210).  The variants
+# are compared on train/dev photos only (experiments/glare_fill_tuning.py), which picks fill_obs;
+# see results/glare/NOTES.md 4.8.
+def screen_adapted_full_fill_tight(img, rec=None):
+    return screen_normalize(img, contrast='stretch', levels='full', fill='tight')
+
+
+def screen_adapted_full_fill_none(img, rec=None):
+    return screen_normalize(img, contrast='stretch', levels='full', fill='none')
+
+
+def screen_adapted_full_fill_obs(img, rec=None):
+    return screen_normalize(img, contrast='stretch', levels='full', fill='obs')
 
 
 # ---------------------------------------------------------------------------- AI: de-glare U-Net

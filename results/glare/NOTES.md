@@ -639,6 +639,47 @@ that win on dark screens cost accuracy on the paper data the original method was
 A practical system would choose the model per input (screen vs paper, e.g. from the detected
 bezel in Member A's detector), and on screens could fall back to plain division for light pages.
 
+### 4.8 Clipped-highlight fill on a real photo (Nov 15; variant chosen on train/dev photos, labelled †)
+On the blurry real close-up `img_20261031_224210` (`results/real/spot_check.csv`, a light page)
+the fill step of `screen_normalize` (step 7: the clipped blob, grown by ~2 smoothing radii, replaced
+by the background value) turned a lamp spot into a white disc and erased words that were still
+readable: a real phone clips the page white around the spot but not the strokes inside it.
+Clipped highlights are rare in the simulator: the saturation mask that `screen_normalize` computes
+(with each photo's own line pitch) is non-empty on 5/72 dev, 118/1200 train and 19/180 test photos.
+
+`screen_normalize(fill=...)` now has four variants: `grow` (default = the reported method; every
+earlier CSV stays valid, the output is pixel-identical to the previous code on all 19 clipped test
+photos), `tight` (only the clipped pixels themselves), `none` (no fill; clipped pixels are still kept
+out of the envelope estimates) and `obs` (light pages show the observation against the clipped white
+over the grown blob; dark pages unchanged, so `obs` = `grow` there). The variants were compared with
+`experiments/glare_fill_tuning.py` on train/dev photos only, with a rule fixed before the first run:
+keep `obs` unless it is significantly worse than `grow` (paired Wilcoxon on CER, p < 0.05) or another
+variant is significantly better than it. ΔCER below = variant minus `grow`, with better/tie/worse
+photo counts and the Wilcoxon p.
+
+| run (train/dev photos) | grow | none | obs | tight | rule picks |
+|---|---|---|---|---|---|
+| 1. pitch-30 mask, 130 photos (`fill_tuning_pitch30.csv`) | 0.1125 | 0.1117 (-0.0009, 37/72/21, p = 0.015) | 0.1123 (-0.0002, 6/122/2, p = 0.12) | 0.1135 (+0.0009, p = 0.054) | none (none vs obs p = 0.016) |
+| 2. method's own mask, 123 photos (`fill_tuning.csv`) | 0.1222 | 0.1214 (-0.0008, 39/50/34, p = 0.089) | 0.1219 (-0.0002, 6/115/2, p = 0.12) | 0.1232 (+0.0010, p = 0.075) | **obs** (none vs obs p = 0.089) |
+| run 2, light pages (14) | 0.1631 | 0.1749 | **0.1611** | 0.1852 | |
+| run 2, dark pages (109) | 0.1169 | 0.1145 (p = 0.040) | 0.1169 (identical) | 0.1152 | |
+
+Run 1 screened the photos with the saturation mask at a fixed 30 px pitch instead of the method's
+own pitch, so 28 of its 130 photos could not change and 21 affected train photos were missed (found
+in review). Its `none` advantage is tiny (-0.0009 CER, no word-F1 difference) and comes from dark
+pages only; on light pages, the case that motivated the change, `none` is worse. Run 2 (the corrected
+screen, same rule) picks **`obs`**. Run 2 was made after one test run of `none`, so `obs` is
+labelled **†** (post hoc in timing; its test result did not inform the choice).
+
+Test set (one run each): `screen_adapted_full_fill_none` 0.0621 vs 0.0620 (output differs on the 19
+clipped photos, CER on 11: 2 better, 9 worse, p = 0.054, not significant). `screen_adapted_full_fill_obs`
+† has exactly the reported CER on all 180 photos (0.0620; the output changes only on glare_0011, the
+one light test page with a clipped highlight, and its CER does not). Real photos: on the close-up
+CER grow 0.181 / none 0.180 / obs † 0.179 (word-F1 0.550 / 0.548 / 0.553): the erased words are
+visible again, but OCR barely moves, and plain division still reads that photo better (0.146): the
+remaining gap is elsewhere on the blurry page. The other two real photos are unchanged (0.009, 0.006).
+That photo motivated the change, so it is not independent evidence; new real photos are.
+
 ## 5. Recommendation for the combined pipeline
 `screenocr.methods.illumination:screen_adapted_full` -- the full-range output of the adapted
 method (best Tesseract CER, 0.062; flat over strength; within 0.006 of the clean capture), chosen
@@ -651,7 +692,9 @@ q = 0.044). If an output that looks like a photo is needed (PSNR/SSIM), use `scr
 stretch (use `homomorphic` or no preprocessing). The method expects a rectified screen image
 (any width; scales are tied to the estimated line pitch). On light pages the much cheaper
 `bg_divide` (0.15 s vs 0.83 s) is as good for OCR, but it is unusable on dark pages, so it is only
-an option behind a polarity test.
+an option behind a polarity test. For real photos use `screen_adapted_full_fill_obs` † (section
+4.8): the same test CER on all 180 photos, and on our one real lamp-spot photo it keeps the words
+the default fill erased (OCR CER about the same).
 
 ## 6. Limitations
 * **The simulator uses exactly the model the adapted method assumes** (additive reflection layer,

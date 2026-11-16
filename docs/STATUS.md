@@ -122,9 +122,15 @@ is still not started.
   screen_adapted rectification: **bg_divide 0.146**, homomorphic 0.157, screen_adapted_full 0.181,
   ai_deglare_v1 0.291; text_l0 0.293, text_l0_adapted 0.229. On all three photos of this light page
   plain division is as good as or better than our C method (IMG_8375 0.007 vs 0.009, IMG_8376 0.005
-  vs 0.006). **Open issue for C:** on the close-up, the saturated-highlight fill in
-  `screen_normalize` turns the lamp spot into a white blob and erases words that were still readable
-  there (division removes the spot cleanly). Fix: fill only truly clipped pixels, or a smaller fill.
+  vs 0.006). On the close-up the saturated-highlight fill in `screen_normalize` turned the lamp spot
+  into a white blob and erased readable words. **Addressed on Nov 15** (results/glare/NOTES.md 4.8):
+  `screen_normalize(fill=...)` variants compared on train/dev photos only by a rule fixed in advance
+  (`experiments/glare_fill_tuning.py`); the corrected run picks `fill='obs'`
+  (`screen_adapted_full_fill_obs`, labelled † because it was run after one test run of `fill='none'`).
+  It has exactly the reported test CER (0.0620 on all 180 photos) and is identical on dark pages. On
+  the close-up the words are visible again but OCR barely moves (0.181 -> 0.179), and division is still
+  better there (0.146). That photo motivated the change, so new real photos must confirm it. The
+  default `fill='grow'` is unchanged, so every earlier CSV stays valid.
 
 **Decisions the team must make first:**
 - which monitors and phones to use;
