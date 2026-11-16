@@ -42,7 +42,8 @@ WORK = os.path.join(ROOT, 'scratch', 'real_check')
 DETECTORS = ['baseline_contour', 'screen_adapted', 'hybrid', 'ai_cornernet']
 ENHANCE = [('bg_divide', G.bg_divide), ('homomorphic', G.homomorphic), ('screen_adapted_full', G.screen_adapted_full),
            ('screen_adapted_full_fill_none', G.screen_adapted_full_fill_none),
-           ('screen_adapted_full_fill_obs', G.screen_adapted_full_fill_obs), ('ai_deglare_v1', G.ai_deglare_v1)]
+           ('screen_adapted_full_fill_obs', G.screen_adapted_full_fill_obs),
+           ('screen_adapted_full_flat', G.screen_adapted_full_flat), ('ai_deglare_v1', G.ai_deglare_v1)]
 DEBLUR = [('text_l0', B.text_l0), ('text_l0_adapted', B.text_l0_adapted), ('ai_deblur', B.ai_deblur)]
 
 

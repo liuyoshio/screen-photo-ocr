@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-10-23. Update this file whenever you finish a piece of work.
+Last updated: 2026-11-15. Update this file whenever you finish a piece of work.
 
 ## Team and repository
 | Member | Artifact | Name |
@@ -131,6 +131,18 @@ is still not started.
   the close-up the words are visible again but OCR barely moves (0.181 -> 0.179), and division is still
   better there (0.146). That photo motivated the change, so new real photos must confirm it. The
   default `fill='grow'` is unchanged, so every earlier CSV stays valid.
+- **Lamp-spot halo, Nov 15** (results/glare/NOTES.md 4.9): even with `fill='obs'` our output kept a grey
+  ring and bold words around the lamp spot, because the slope-limited (cone) light-mode envelope and the
+  clip step inflate the background next to a compact highlight. New variant
+  `illumination.screen_adapted_full_flat` †: a flat background closing 3 x pitch wide, no slope limit,
+  no clip step; chosen on 192 train/dev photos by a rule fixed in advance
+  (`experiments/glare_spot_tuning.py`, `results/glare/spot_tuning.csv`: CER 0.102 -> 0.081, p = 8e-4;
+  sheets not worse). Test (one run): 0.0576 vs 0.0620 (p = 0.59, n.s.; dark pages +0.0004, p = 0.033).
+  Close-up: halo gone, CER 0.179 -> 0.169; division still 0.146. Labelled † (designed after the test
+  results and prompted by that photo). `screen_adapted_full` stays the reported method; nothing in
+  `screen_normalize` changed (the variant only passes options), so every earlier CSV stays valid.
+  `eval_photo.py` now also runs it. Next: confirm on new real photos, especially light pages with lamp
+  spots and spreadsheets.
 
 **Decisions the team must make first:**
 - which monitors and phones to use;
@@ -204,16 +216,20 @@ real tuning subset. Report the sim-to-real gap honestly, especially for the lear
 - Update presentation (Nov 18-20): drafted on Nov 15 as a Claude Slides deck (private to Jiawei;
   share it from its Share menu, export PPTX/PDF from there): https://claude.ai/artifact/B8gNr9zwBfeJEDYYy8b4uq.
   10 slides in the format the course asks for (title, objective + metrics, one slide per artifact,
-  datasets, one results slide per artifact, next steps), about 8 minutes, speaker notes with the
-  presenter per slide (Jiawei: title, objective, C, results C; Zhuohan: A, datasets, results A;
-  Yibo: B, results B, next steps). Numbers: the synthetic test CSVs, the glare/persp NOTES splits
+  datasets, one results slide per artifact, next steps), about 8 minutes, presenter per slide
+  (Jiawei: title, objective, C, results C; Zhuohan: A, datasets, results A; Yibo: B, results B,
+  next steps). The deck has no speaker notes. Numbers: the synthetic test CSVs, the glare/persp NOTES splits
   and `results/real/spot_check.csv`. Each results slide shows a comparison grid (input, original
   classical, ours, learned, reference) on a simulated dark page picked by a fixed rule (median gain of
   ours over the original classical method among dark pages; persp_0091, blur_0097, glare_0003; C adds
   glare_0082, the median page among the 14 dark pages where homomorphic is >0.1 CER worse than ours)
   and on one real photo; the slide text says where ours does NOT win (A1 on the tilted real photo,
   NAFNet ties B overall, division on light pages for C). Panel scripts: `report/update/prep_compare.py` and `prep_compare2.py`
-  (run from the repo root after `eval_photo.py`; they write to `scratch/deck_panels/`). Still open on the deck: the team name placeholder.
+  (run from the repo root after `eval_photo.py`; they write to `scratch/deck_panels/`). The three
+  artifact slides list our modification as "screen problem → fix" lines (Nov 16), from section 2 of
+  each NOTES. The talk script is `report/update/script.md` (Nov 16: rewritten in plain words for an
+  audience without image-processing background, about 1,050 words = 8 min). Zhuohan and Yibo: please check your slides (A, B)
+  and your parts of the script. Still open on the deck: the team name placeholder.
 - Final report (Dec 11): LaTeX. Reuse the style of `report/proposal/` and its `refs.bib`. The
   content comes from the NOTES.md files, `results/combo` and `results/real`. State contribution
   percentages that add up to 100.

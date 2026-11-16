@@ -71,6 +71,14 @@ Adapted for screens (this project):
                   identical on dark pages; on one real photo the default fill erased readable
                   words around a lamp spot and fill_obs keeps them (OCR CER about the same).
                   screen_adapted_full stays the reported method; see results/glare/NOTES.md 4.8.
+  screen_adapted_full_flat  POST-HOC variant (Nov 2026): light-mode background = a plain flat
+                  closing 3 x pitch wide, without the cone slope limit and without the
+                  clipped-highlight step.  On a real iPhone photo the cone (and treating clipped
+                  pixels as white) spread a compact lamp spot into a grey skirt that darkened the
+                  words around it; a flat closing never widens a bright structure, and its wider
+                  kernel still bridges the shaded rows of spreadsheets that the slope limit was
+                  protecting.  Chosen on 72 glare-dev + 120 glare-train photos by a rule fixed
+                  in advance (experiments/glare_spot_tuning.py); see results/glare/NOTES.md 4.9.
 
 AI (this project):
   ai_deglare    small U-Net (experiments/train_deglare.py, 1.44M params) that predicts a
@@ -581,6 +589,13 @@ def screen_adapted_full_fill_none(img, rec=None):
 
 def screen_adapted_full_fill_obs(img, rec=None):
     return screen_normalize(img, contrast='stretch', levels='full', fill='obs')
+
+
+# Lamp-spot fix (Nov 2026): flat 3 x pitch closing instead of the cone envelope, no clip step.
+# Selected on train/dev photos only by experiments/glare_spot_tuning.py; see results/glare/NOTES.md 4.9.
+def screen_adapted_full_flat(img, rec=None):
+    return screen_normalize(img, contrast='stretch', levels='full', kb_factor=3.0, slope_limit=False,
+                            clip_handling=False)
 
 
 # ---------------------------------------------------------------------------- AI: de-glare U-Net

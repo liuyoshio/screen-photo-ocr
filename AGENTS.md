@@ -31,7 +31,7 @@ method, a screen-adapted version of it, a learned method and an oracle, as OCR p
   - the per-method test CSVs `results/<study>/<method>.csv`, one row per test sample, written by
     `evalkit.evaluate`;
   - the driver outputs next to them: `smartdoc*.csv`, `fidelity.csv`, `results/persp/tables/`,
-    `results/blur/{analysis,tuning}/`, `results/glare/dev/`, `results/glare/fill_tuning*.csv`;
+    `results/blur/{analysis,tuning}/`, `results/glare/dev/`, `results/glare/{fill,spot}_tuning*.csv`;
   - the perspective dev runs in `logs/persp_dev/*.csv`.
 
   Use paired tests (`evalkit.paired_compare`, Wilcoxon) and report non-significant differences as

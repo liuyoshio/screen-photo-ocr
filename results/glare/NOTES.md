@@ -680,6 +680,52 @@ visible again, but OCR barely moves, and plain division still reads that photo b
 remaining gap is elsewhere on the blurry page. The other two real photos are unchanged (0.009, 0.006).
 That photo motivated the change, so it is not independent evidence; new real photos are.
 
+### 4.9 Lamp-spot halo on a real photo: flat background closing (Nov 15; chosen on train/dev photos, labelled †)
+With the fill fixed (4.8), our output on the real close-up still showed a grey ring around the lamp
+spot and darkened, bolder words inside it, while division left a clean page. Cause: the light-mode
+background envelope is inflated around a compact, steep highlight. Two steps assume the smooth
+reflections of the simulator: the slope limit (`_cone_envelope`, a cone dilation that spreads every
+bright structure into a skirt, up to about 15 % above a plain closing next to the spot) and the clip
+step, which feeds the clipped blob to the envelopes as white. A wide FLAT closing has neither
+problem: a closing never widens a bright structure, and a kernel wider than the shaded rows of a
+spreadsheet (which the slope limit was protecting) still bridges them.
+
+`experiments/glare_spot_tuning.py` compared `screen_normalize(contrast='stretch', levels='full',
+fill='obs', ...)` variants on 192 train/dev photos (all 72 glare-dev + 120 glare-train, seed 4;
+`spot_tuning.csv`; 96 light text pages, 63 dark, 33 sheets). Round 1 (no rule; exploration) switched
+the two steps off at the default kernel 1.1 x pitch. Round 2 widened the closing, with a rule fixed
+before it ran: among k3 and k6 take the lower mean CER over all 192 photos, provided sheets are not
+significantly worse than `obs` (Wilcoxon p < 0.05); otherwise keep `obs`. CER, Δ vs `obs` with
+better/worse photo counts and Wilcoxon p:
+
+| variant (train/dev) | all 192 | light text 96 | dark 63 | sheet 33 |
+|---|---|---|---|---|
+| `obs` (= reported method + fill `obs`) | 0.1019 | 0.0382 | 0.0963 | 0.2980 |
+| no slope limit | 0.1709 | 0.0262 (p = 1e-4) | 0.0963 | **0.7347** (7/26, p = 6e-5) |
+| no clip step | 0.1006 | 0.0362 | 0.0946 | 0.2996 |
+| no slope, no clip | 0.1700 | 0.0252 (p = 1e-4) | 0.0946 | 0.7349 |
+| **k3**: flat closing 3 x pitch, no slope, no clip | **0.0806** (-0.0213, 69/52, p = 8e-4) | 0.0253 (p = 0.015) | 0.0946 | 0.2151 (19/12, p = 0.068) |
+| k6: flat closing 6 x pitch, no slope, no clip | 0.0863 (-0.0156, p = 0.006) | 0.0368 | 0.0946 | 0.2148 (p = 0.042) |
+
+The rule picks **k3** = `screen_adapted_full_flat`. The kernel only acts on light pages (dark pages
+use the opening); the small dark-page change comes from dropping the clip step.
+
+Test set (one run, `screen_adapted_full_flat.csv`), vs the reported `screen_adapted_full`:
+all 180 photos CER 0.0576 vs 0.0620 (50 better / 51 worse, p = 0.59, not significant; word-F1
+0.921 vs 0.922); light text pages 0.0148 vs 0.0168 (p = 0.45; vs `bg_divide` 0.0212, p = 0.047);
+sheets 0.175 vs 0.196 (p = 0.62); dark pages 0.0603 vs 0.0600 (2 better / 9 worse, p = 0.033: a tiny
+but significant loss, probably from dropping the clip step: on train/dev the dark pages change
+identically with the clip step alone). Against the baselines it keeps the reported
+picture (all photos: `bg_divide` 0.370, homomorphic 0.137, both p < 1e-5).
+
+Real photos (`results/real/spot_check.csv`): on the close-up the ring and the bold words are gone
+(CER 0.179 -> 0.169, word-F1 0.553 -> 0.553); division still reads it better (0.146), so the rest of
+the gap is not the spot (the page is blurry; our full-range stretch draws the blurred strokes
+heavier, not verified as the cause). The other two photos: 0.009 -> 0.008 and 0.006 -> 0.004
+(division 0.007, 0.005). The variant is labelled **†**: it was designed after the test results were
+known and was prompted by that real photo, which is therefore not independent evidence.
+`screen_adapted_full` stays the reported, protocol-clean method.
+
 ## 5. Recommendation for the combined pipeline
 `screenocr.methods.illumination:screen_adapted_full` -- the full-range output of the adapted
 method (best Tesseract CER, 0.062; flat over strength; within 0.006 of the clean capture), chosen
@@ -692,9 +738,10 @@ q = 0.044). If an output that looks like a photo is needed (PSNR/SSIM), use `scr
 stretch (use `homomorphic` or no preprocessing). The method expects a rectified screen image
 (any width; scales are tied to the estimated line pitch). On light pages the much cheaper
 `bg_divide` (0.15 s vs 0.83 s) is as good for OCR, but it is unusable on dark pages, so it is only
-an option behind a polarity test. For real photos use `screen_adapted_full_fill_obs` † (section
-4.8): the same test CER on all 180 photos, and on our one real lamp-spot photo it keeps the words
-the default fill erased (OCR CER about the same).
+an option behind a polarity test. For real photos use `screen_adapted_full_flat` † (section 4.9;
+it supersedes `screen_adapted_full_fill_obs` † of 4.8): test CER 0.058 vs 0.062 (not significant;
+dark pages +0.0004), and on our real lamp-spot photo it removes the halo that the slope-limited
+envelope left around the spot.
 
 ## 6. Limitations
 * **The simulator uses exactly the model the adapted method assumes** (additive reflection layer,
