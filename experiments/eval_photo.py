@@ -10,8 +10,8 @@ HEIC photos are converted with macOS `sips`; EXIF orientation is applied; the ph
 
 For each photo it prints Tesseract CER / word-F1 for:
   none (raw photo) · baseline_contour / screen_adapted / hybrid / ai_cornernet (blind detection + rectification)
-  · after screen_adapted rectification: illumination (homomorphic, screen_adapted_full) and, unless --quick,
-    deblurring (text_l0_adapted, ai_deblur).
+  · after screen_adapted rectification: illumination (bg_divide, homomorphic, screen_adapted_full, ai_deglare_v1)
+    and, unless --quick, deblurring (text_l0, text_l0_adapted, ai_deblur).
 Outputs: results/real/spot_check.csv (one row per photo x method, appended / updated) and
 scratch/real_check/<photo stem>/ (detected quadrilaterals, rectified and enhanced images).
 """
@@ -40,8 +40,9 @@ PAGES = os.path.join(ROOT, 'capture_kit', 'pages')
 OUT_CSV = os.path.join(ROOT, 'results', 'real', 'spot_check.csv')
 WORK = os.path.join(ROOT, 'scratch', 'real_check')
 DETECTORS = ['baseline_contour', 'screen_adapted', 'hybrid', 'ai_cornernet']
-ENHANCE = [('homomorphic', G.homomorphic), ('screen_adapted_full', G.screen_adapted_full)]
-DEBLUR = [('text_l0_adapted', B.text_l0_adapted), ('ai_deblur', B.ai_deblur)]
+ENHANCE = [('bg_divide', G.bg_divide), ('homomorphic', G.homomorphic), ('screen_adapted_full', G.screen_adapted_full),
+           ('ai_deglare_v1', G.ai_deglare_v1)]
+DEBLUR = [('text_l0', B.text_l0), ('text_l0_adapted', B.text_l0_adapted), ('ai_deblur', B.ai_deblur)]
 
 
 def load_photo(path):

@@ -117,6 +117,14 @@ is still not started.
   left to right because the close-up is tilted in depth, so one global kernel cannot fit it: real
   evidence for patch-wise kernels (task 3). L0 estimates a compact blob of about 7-9 px; the cepstrum
   estimates a 13 px disk.
+- Baselines added to `eval_photo.py` on Nov 15 (bg_divide and ai_deglare_v1 for C, published text_l0
+  for B); the three photos were re-run and the earlier rows reproduced exactly. Close-up, after
+  screen_adapted rectification: **bg_divide 0.146**, homomorphic 0.157, screen_adapted_full 0.181,
+  ai_deglare_v1 0.291; text_l0 0.293, text_l0_adapted 0.229. On all three photos of this light page
+  plain division is as good as or better than our C method (IMG_8375 0.007 vs 0.009, IMG_8376 0.005
+  vs 0.006). **Open issue for C:** on the close-up, the saturated-highlight fill in
+  `screen_normalize` turns the lamp spot into a white blob and erases words that were still readable
+  there (division removes the spot cleanly). Fix: fill only truly clipped pixels, or a smaller fill.
 
 **Decisions the team must make first:**
 - which monitors and phones to use;
@@ -187,7 +195,19 @@ Run every method on the real photos, analyse the failures, and re-tune or modify
 real tuning subset. Report the sim-to-real gap honestly, especially for the learned models.
 
 ### 4. Presentations and final report
-- Update presentation (Nov 18-20): synthetic results plus the first real results.
+- Update presentation (Nov 18-20): drafted on Nov 15 as a Claude Slides deck (private to Jiawei;
+  share it from its Share menu, export PPTX/PDF from there): https://claude.ai/artifact/B8gNr9zwBfeJEDYYy8b4uq.
+  10 slides in the format the course asks for (title, objective + metrics, one slide per artifact,
+  datasets, one results slide per artifact, next steps), about 8 minutes, speaker notes with the
+  presenter per slide (Jiawei: title, objective, C, results C; Zhuohan: A, datasets, results A;
+  Yibo: B, results B, next steps). Numbers: the synthetic test CSVs, the glare/persp NOTES splits
+  and `results/real/spot_check.csv`. Each results slide shows a comparison grid (input, original
+  classical, ours, learned, reference) on a simulated dark page picked by a fixed rule (median gain of
+  ours over the original classical method among dark pages; persp_0091, blur_0097, glare_0003; C adds
+  glare_0082, the median page among the 14 dark pages where homomorphic is >0.1 CER worse than ours)
+  and on one real photo; the slide text says where ours does NOT win (A1 on the tilted real photo,
+  NAFNet ties B overall, division on light pages for C). Panel scripts: `report/update/prep_compare.py` and `prep_compare2.py`
+  (run from the repo root after `eval_photo.py`; they write to `scratch/deck_panels/`). Still open on the deck: the team name placeholder.
 - Final report (Dec 11): LaTeX. Reuse the style of `report/proposal/` and its `refs.bib`. The
   content comes from the NOTES.md files, `results/combo` and `results/real`. State contribution
   percentages that add up to 100.
