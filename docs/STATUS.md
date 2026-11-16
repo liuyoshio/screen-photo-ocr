@@ -218,7 +218,7 @@ real tuning subset. Report the sim-to-real gap honestly, especially for the lear
   10 slides in the format the course asks for (title, objective + metrics, one slide per artifact,
   datasets, one results slide per artifact, next steps), about 8 minutes, presenter per slide
   (Jiawei: title, objective, C, results C; Zhuohan: A, datasets, results A; Yibo: B, results B,
-  next steps). The deck has no speaker notes. Numbers: the synthetic test CSVs, the glare/persp NOTES splits
+  next steps). Each slide's speaker notes hold its part of the talk script. Numbers: the synthetic test CSVs, the glare/persp NOTES splits
   and `results/real/spot_check.csv`. Each results slide shows a comparison grid (input, original
   classical, ours, learned, reference) on a simulated dark page picked by a fixed rule (median gain of
   ours over the original classical method among dark pages; persp_0091, blur_0097, glare_0003; C adds
