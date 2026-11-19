@@ -2,7 +2,7 @@
 
 An 8-minute talk (± 15 s) for an audience with no background in image processing. Read it as
 written. [Brackets] say where to point; they are not spoken. We say each error rate as "wrong
-characters out of every 100" (0.63 on a slide = 63 out of 100). 1,048 words, about 8 minutes at a
+characters out of every 100" (0.63 on a slide = 63 out of 100). 1,054 words, about 8 minutes at a
 calm 130 words per minute.
 
 | # | Slide | Speaker | Time |
@@ -11,13 +11,13 @@ calm 130 words per minute.
 | 2 | Objective | Jiawei | 0:50 |
 | 3 | A: angle | Zhuohan | 0:55 |
 | 4 | B: blur | Yibo | 0:55 |
-| 5 | C: reflections | Jiawei | 0:55 |
+| 5 | C: reflections | Jiawei | 1:00 |
 | 6 | Datasets | Zhuohan | 0:50 |
 | 7 | Results A | Zhuohan | 0:55 |
 | 8 | Results B | Yibo | 0:50 |
 | 9 | Results C | Jiawei | 1:00 |
 | 10 | Next steps | Yibo | 0:30 |
-| | Total | | 8:00 |
+| | Total | | 8:05 |
 
 ## 1 · Title (Jiawei)
 
@@ -28,44 +28,45 @@ the text from it.
 ## 2 · Objective (Jiawei)
 
 Maybe you photographed a slide or an error message to copy the text later. A program that turns a
-picture of text into real text is called OCR. OCR works well on clean scans, but on photos of
-screens it makes many mistakes. Our idea: we keep the OCR program as it is, and clean up the photo
-first. [Point to the top row.] In three steps: straighten the screen, remove the reflections, and
-remove the blur. Then a free OCR program, Tesseract, reads the text. To score it, we use pages
-whose text we know, and count the wrong characters. A score of 0.1 means about 10 wrong characters
-out of every 100. Lower is better.
+picture of text into real text is called OCR. On photos of screens, it makes many mistakes. Our
+idea: keep the OCR program as it is, and clean up the photo first. [Point to the top row.] In three
+steps: straighten the screen, remove the reflections, and remove the blur. For each step we try two
+methods: a classic one that we adapt to screens, and a neural network. To score them, we use pages
+whose text we know, and count the wrong characters. A score of 0.1 means about 10 wrong out of
+every 100. Lower is better.
 
 ## 3 · Artifact A: the angle (Zhuohan)
 
 Thanks, Jiawei. My part is the angle. Phones are rarely held straight, so the screen looks slanted,
-with the room around it: about 63 of every 100 characters come out wrong. The fix: find the four
-corners of the screen and stretch it back into a rectangle. Scanner apps do this for paper by
-taking the biggest four-sided outline. On screens that fails. In dark mode the edge is faint, and
-the screen is full of other rectangles. [Point to the orange box.] Here it picked one word. Ours
-finds long straight lines, even faint ones, and picks the four lines with an even frame around
-them, because every screen has a frame. We also trained a neural network to find the corners.
+with the room around it: about 63 of every 100 characters come out wrong. The fix is to find the
+four corners and stretch the screen back into a rectangle. Method one starts from scanner apps,
+which take the biggest four-sided outline. On screens that fails. [Point to the orange box.] Here
+it picked one word, because screens are full of rectangles and dark-mode edges are faint. So we
+look for long straight lines, even faint ones, and keep the four with an even border around them.
+Method two is a neural network. It saw two thousand simulated photos and learned to point at the
+corners directly.
 
 ## 4 · Artifact B: blur (Yibo)
 
 Thanks, Zhuohan. My part is blur, from bad focus or a shaking hand. Letters smear, so an "e" looks
-like a "c". With strong blur, about 70 of every 100 characters are wrong. To undo it, we must guess
-how the picture was smeared. [Point to the bottom strip.] These are examples: round spots for bad
-focus, squiggles for shaking. A classic method by Pan and others guesses the pattern and the sharp
-text in turns. It expects some pixels to be exactly black, at zero. On a screen photo nothing is
-pure black, and dark mode even has light text. So we first check if the page is light or dark, and
-rescale the brightness so the plain background sits exactly at zero. We also trained a neural
-network.
+like a "c". With strong blur, about 70 of every 100 characters are wrong. [Point to the bottom
+strip.] Every photo is smeared differently: round spots for bad focus, squiggles for shaking.
+Method one, by Pan and others, guesses the smear and the sharp text in turns. It expects some
+pixels to be exactly black. On a screen photo nothing is pure black, so we first check if the page
+is light or dark, and shift the brightness until the background sits at zero. Method two is a
+neural network. It learned from a thousand blurry and sharp pairs to sharpen directly, without
+guessing the smear.
 
 ## 5 · Artifact C: reflections (Jiawei)
 
 My part is reflections. Lamps and windows reflect on the glossy screen and wash out the text. Under
-a strong lamp, 40 of every 100 characters are wrong. Paper methods divide by the background
-brightness, since on paper light only makes things brighter or darker. But a screen shines by
-itself, and a reflection adds light on top, like fog. [Point to the formula.] The camera sees the
-content times the backlight, plus the reflection. Dividing cannot remove added fog. So in each
-small area we measure the darkest and brightest level. We subtract the darkest, which removes the
-fog, and divide by the gap, which evens out the light. This works in dark mode too. A neural
-network learns the same two corrections.
+a strong lamp, 40 of every 100 characters are wrong. Method one starts from the paper fix: divide
+by the background brightness, since on paper, light only darkens or brightens. But a screen shines
+by itself, and a reflection adds light on top, like fog. [Point to the formula.] Dividing cannot
+remove added fog. So in each small area, we measure the darkest and brightest level. We subtract
+the darkest, which removes the fog, and divide by the gap, which evens out the light. This also
+works in dark mode. Method two is a neural network. It learned from 1,200 examples how much fog to
+subtract and how much to brighten or dim each area.
 
 ## 6 · Datasets (Zhuohan)
 
