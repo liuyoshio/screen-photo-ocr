@@ -1,115 +1,113 @@
 # Project update: talk script
 
-An 8-minute talk (± 15 s) for an audience with no background in image processing, written the way
-people talk. Read it as written. [Brackets] say where to point; they are not spoken. We say each
-error rate as "wrong characters out of every 100" (0.63 on a slide = 63 out of 100). 1,056 words,
-about 8 minutes at a calm 130 words per minute.
+An 8-minute talk (± 15 s) for an audience with no background in image processing. Read it as
+written. [Brackets] say where to point; they are not spoken. We say each error rate as "wrong
+characters out of every 100" (0.63 on a slide = 63 out of 100). 1,004 words, about 7:45 at a
+calm 130 words per minute.
 
 | # | Slide | Speaker | Time |
 |---|---|---|---|
 | 1 | Title | Jiawei | 0:20 |
-| 2 | Objective | Jiawei | 0:55 |
+| 2 | Objective | Jiawei | 0:50 |
 | 3 | A: angle | Zhuohan | 0:55 |
-| 4 | B: blur | Yibo | 1:00 |
+| 4 | B: blur | Yibo | 0:55 |
 | 5 | C: reflections | Jiawei | 1:00 |
 | 6 | Datasets | Zhuohan | 0:50 |
 | 7 | Results A | Zhuohan | 0:55 |
 | 8 | Results B | Yibo | 0:50 |
 | 9 | Results C | Jiawei | 0:45 |
 | 10 | Next steps | Yibo | 0:30 |
-| | Total | | 8:00 |
+| | Total | | 7:50 |
 
 ## 1 · Title (Jiawei)
 
-Hi everyone, I'm Jiawei, and this is Zhuohan and Yibo. Quick question: who here has taken a phone
-photo of a computer screen, just to grab the text later? Probably all of us. That's what our
-project is about.
+Hi everyone. I'm Jiawei Liu, and with me are Zhuohan Zhou and Yibo Xu. Our project is about
+something most of us do every day: we take a phone photo of a computer screen, and later we want
+the text from it.
 
 ## 2 · Objective (Jiawei)
 
-Maybe it was a slide in class, or an error message you wanted to look up. The hard part is getting
-the text back out. Programs that read text from pictures are called OCR, and on screen photos they
-make a lot of mistakes. So our idea is simple: leave the OCR alone, and clean up the photo first.
-[Point to the top row.] Three steps: straighten the screen, remove the reflections, remove the
-blur. For each step we try two things: a classic method adapted to screens, and a neural network.
-To score them, we use pages where we know the text, and count the wrong characters. A score of 0.1
-means about 10 wrong out of every 100. Lower is better.
+Sometimes you might take a photo of a slide or an error message and want to copy the text later. A
+program that turns a picture of text into real text is called OCR. On photos of screens, it makes
+many mistakes. Our idea: keep the OCR program as it is, and clean up the photo first. [Point to the
+top row.] In three steps: straighten the screen, remove the reflections, and remove the blur. For
+each step we try two methods: a classic one that we adapt to screens, and a neural network. To
+score them, we use pages whose text we know, and count the wrong characters. A score of 0.1 means
+about 10 wrong out of every 100. Lower is better.
 
 ## 3 · Artifact A: the angle (Zhuohan)
 
-Thanks, Jiawei. I'll start with the angle. Nobody holds their phone perfectly straight, so the
-screen comes out slanted, with the desk around it. Left like that, about 63 out of every 100
-characters are wrong. To fix it, we find the four corners and stretch the screen back into a
-rectangle. Method one comes from scanner apps: grab the biggest four-sided shape. On screens, that
-fails. [Point to the orange box.] Here it grabbed a single word, because screens are full of
-rectangles and dark-mode edges are faint. So we look for long straight lines, even faint ones, and
-pick the four with an even border around them. Method two is a neural network. It saw two thousand
-simulated photos and learned to point straight at the corners.
+Thanks, Jiawei. My part is the angle. Phones are rarely held straight, so the screen looks slanted,
+with the room around it: about 63 of every 100 characters come out wrong. The fix is to find the
+four corners and stretch the screen back into a rectangle. Method one starts from scanner apps,
+which take the biggest four-sided outline. On screens that fails. [Point to the orange box.] Here
+it picked one word, because screens are full of rectangles and dark-mode edges are faint. So we
+look for long straight lines, even faint ones, and keep the four with an even border around them.
+Method two is a neural network. It saw two thousand simulated photos and learned to point at the
+corners directly.
 
 ## 4 · Artifact B: blur (Yibo)
 
-Thanks, Zhuohan. My part is blur, from bad focus or a shaky hand. Letters smear together, so an "e"
-starts to look like a "c". With strong blur, about 70 out of every 100 characters are wrong. And
-every photo smears differently: round spots when it's out of focus, squiggles when your hand
-shakes. Method one, by Pan and others, takes turns guessing the smear and the sharp text. But it
-expects some pixels to be pure black, and on a screen, nothing is. So we first check if the page is
-light or dark, and shift the brightness until the background sits at zero. Method two is a neural
-network. It learned from about a thousand blurry and sharp pairs to sharpen directly, no guessing.
+Thanks, Zhuohan. My part is blur, from bad focus or a shaking hand. Letters smear, so an "e" looks
+like a "c". With strong blur, about 70 of every 100 characters are wrong. Every photo is smeared
+differently: round spots for bad focus, squiggles for shaking. Method one, by Pan and others,
+guesses the smear and the sharp text in turns. It expects some pixels to be exactly black. On a
+screen photo nothing is pure black, so we first check if the page is light or dark, and shift the
+brightness until the background sits at zero. Method two is a neural network. It learned from a
+thousand blurry and sharp pairs to sharpen directly, without guessing the smear.
 
 ## 5 · Artifact C: reflections (Jiawei)
 
-My part is reflections. Lamps and windows bounce off the glossy screen and wash out the text. Under
-a strong lamp, 40 out of every 100 characters are wrong. Method one is the standard fix for paper:
-divide by the background brightness. On paper, light only makes things brighter or darker, so that
-works. But a screen makes its own light, and a reflection adds light on top, like fog. [Point to
-the formula.] Dividing can't remove added fog. So in each small area, we measure the darkest and
-brightest level. Subtract the darkest, and the fog is gone. Divide by the gap, and the brightness
-evens out. It works in dark mode too. Method two is a neural network. It learned from 1,200
-examples how much fog to remove and how much to brighten each area.
+My part is reflections. Lamps and windows reflect on the glossy screen and wash out the text. Under
+a strong lamp, 40 of every 100 characters are wrong. Method one starts from the paper fix: divide
+by the background brightness, since on paper, light only darkens or brightens. But a screen shines
+by itself, and a reflection adds light on top, like fog. [Point to the formula.] Dividing cannot
+remove added fog. So in each small area, we measure the darkest and brightest level. We subtract
+the darkest, which removes the fog, and divide by the gap, which evens out the light. This also
+works in dark mode. Method two is a neural network. It learned from 1,200 examples how much fog to
+subtract and how much to brighten or dim each area.
 
 ## 6 · Datasets (Zhuohan)
 
-So where do our photos come from? First, a simulator. It draws screen pages where we know every
-word, from documents to code, and turns them into realistic phone photos with tilt, blur,
-reflections and noise. Because we know the right text, we can score every method exactly. Each
-problem gets up to 180 test photos and over a thousand training photos. Second, a public set of 150
-phone photos of paper documents. We use it to check that our screen tricks don't break on paper.
-And third, our own photos: we put our page on a laptop screen and take pictures of it. We're aiming
-for about 50 each, and we have three so far.
+Where do our photos come from? First, a simulator. It draws screen pages with known text, from
+documents to code and spreadsheets, and turns them into realistic phone photos with tilt, blur,
+reflections and noise. Since we know the right text, we can score every method exactly. Each
+problem has up to 180 test photos and over a thousand training photos. Second, a public set of 150
+phone photos of paper documents. It checks that our screen tricks still work on paper. Third, our
+own photos: we show our page on a laptop and photograph it. We plan about 50 per person, and we
+have three so far.
 
 ## 7 · Results A: the angle (Zhuohan)
 
-Here's how the angle methods did, on 120 simulated photos. Shorter bars mean fewer mistakes. With
-no correction, 63 out of 100 characters are wrong. The scanner method finds the screen in less than
-half the photos, and in just one dark page out of ten. Ours finds it 99 percent of the time, and
-the errors drop to 11. With perfect corners, it would be 8. The neural network finds every screen
-and gets 15, about the same as ours. [Point to the top row.] Here the scanner grabs a grey patch.
-This is also our one miss, so the network does better here. [Point to the bottom row.] And on our
-real photo, the scanner and the network actually win. We still need to figure out why.
+Here are the results for the angle, on 120 simulated photos. Shorter bars mean fewer mistakes.
+Without correction, 63 of every 100 characters are wrong. The scanner method finds the screen in
+less than half of the photos, and in only one dark page out of ten. Ours finds it in 99 percent,
+and the errors drop to 11. With perfect corners, it would be 8. The neural network finds every
+screen and gets 15, about as good as ours. [Point to the top row.] Here the scanner grabs a grey
+patch. This is also our only miss, so the network reads it better. [Point to the bottom row.] On
+our real photo, the scanner and the network win. We still need to find out why.
 
 ## 8 · Results B: blur (Yibo)
 
-For blur, we tested 180 simulated photos. With no deblurring, 36 out of 100 characters are wrong.
-Pan's original method actually makes it worse, 40, because it messes up light pages. Ours gets 31.
-Most of that gain comes from dark pages, which go from 45 down to 27. To be honest, across all
-photos, our gain over doing nothing could still be luck. The neural network does about as well as
-ours, and it also helps on light pages. If we knew the exact smear, we'd get 18, so there's still
-room. [Point to the bottom row.] On our real blurry photo, ours does best: 23, versus 29 for Pan
-and 34 with no deblurring.
+For blur, we tested 180 simulated photos. Without deblurring, 36 of every 100 characters are wrong.
+Pan's original method makes it worse, 40, because it damages light pages. Ours gets 31. The gain
+comes from dark pages, which go from 45 down to 27. Over all photos, though, our gain over doing
+nothing could still be chance. The neural network does about as well as ours, and it also helps
+light pages. If we knew the true smear pattern, we would get 18, so there is room left. [Point to
+the bottom row.] On our real blurry photo, ours is the best: 23, against 29 for Pan and 34 without
+deblurring.
 
 ## 9 · Results C: reflections (Jiawei)
 
-For reflections, again 180 simulated photos. With no correction, 23 out of 100 characters are
-wrong. Division, the paper method, makes it worse, 37, because it wrecks dark pages. Ours gets 6,
-almost as good as a clean photo with no reflection at all. The neural network gets about 14. On
-normal light pages, plain division works just as well as ours. Where we really win is dark mode.
-[Point to the middle row.] On this dark page, the other methods fall apart, and ours gets every
-single character right. [Point to the bottom row.] And on this real photo with a lamp spot, ours
-and division come out about the same.
+For reflections, again 180 simulated photos. Without correction, 23 of every 100 characters are
+wrong. Division, the paper method, makes it worse, 37, because it ruins dark pages. Ours gets 6,
+almost as good as a clean photo with no reflection. The neural network gets about 14. On ordinary
+light pages, plain division is as good as ours. Our big win is dark mode. [Point to the middle
+row.] On this dark page, the other methods fail, and ours gets every character right. [Point to the
+bottom row.] On this real photo with a lamp spot, ours and division are close.
 
 ## 10 · Next steps (Yibo)
 
-So what's next? Most of our numbers come from simulated photos, and real photos might be harder. So
-next, each of us takes about 50 real photos, starting with dark pages and strong reflections. We'll
-run every method on them and fix whatever breaks. After that, we'll put the three steps together
-into one pipeline. That's it from us. Thanks for listening, and we're happy to take questions.
+What's next? Most of our numbers come from simulated photos, and real ones may be harder. For the
+next steps, each of us takes about 50 real photos, dark pages and strong reflections first. Then we
+test every method on them and fix what breaks. Finally, we join the three steps into one pipeline.
