@@ -1,0 +1,117 @@
+{
+ "theme": "slide",
+ "res": [
+  1512,
+  982
+ ],
+ "seed": 7100040,
+ "split": "test",
+ "font": "Supplemental/Tahoma.ttf",
+ "font_size": 36,
+ "lines": [
+  {
+   "text": "Receive up to maxfds file",
+   "bbox": [
+    108,
+    70,
+    684,
+    120
+   ]
+  },
+  {
+   "text": "Send the list of file descriptors fds over an AF_UNIX socket.",
+   "bbox": [
+    148,
+    175,
+    1095,
+    209
+   ]
+  },
+  {
+   "text": "socketpair([family[, type[, proto]]]) -> (socket object, socket object)Create a",
+   "bbox": [
+    148,
+    260,
+    1381,
+    294
+   ]
+  },
+  {
+   "text": "pair of socket objects from the sockets returned by the platformsocketpair()",
+   "bbox": [
+    148,
+    317,
+    1356,
+    351
+   ]
+  },
+  {
+   "text": "Python unit testing framework, based on Erich Gamma's JUnit and Kent",
+   "bbox": [
+    148,
+    402,
+    1284,
+    436
+   ]
+  },
+  {
+   "text": "Beck'sSmalltalk testing framework (used with permission).",
+   "bbox": [
+    148,
+    459,
+    1072,
+    493
+   ]
+  },
+  {
+   "text": "This module contains the core framework classes that form the basis ofspecific",
+   "bbox": [
+    147,
+    544,
+    1398,
+    578
+   ]
+  },
+  {
+   "text": "test cases and suites (TestCase, TestSuite etc.), and also atext-based utility",
+   "bbox": [
+    148,
+    601,
+    1349,
+    635
+   ]
+  },
+  {
+   "text": "Further information is available in the bundled documentation, and from",
+   "bbox": [
+    148,
+    686,
+    1293,
+    720
+   ]
+  },
+  {
+   "text": "Copyright (c) 1999-2003 Steve PurcellCopyright (c) 2003-2010 Python",
+   "bbox": [
+    148,
+    771,
+    1270,
+    805
+   ]
+  },
+  {
+   "text": "Software FoundationThis module is free software, and you may redistribute it",
+   "bbox": [
+    148,
+    828,
+    1377,
+    862
+   ]
+  }
+ ],
+ "text": "Receive up to maxfds file\nSend the list of file descriptors fds over an AF_UNIX socket.\nsocketpair([family[, type[, proto]]]) -> (socket object, socket object)Create a\npair of socket objects from the sockets returned by the platformsocketpair()\nPython unit testing framework, based on Erich Gamma's JUnit and Kent\nBeck'sSmalltalk testing framework (used with permission).\nThis module contains the core framework classes that form the basis ofspecific\ntest cases and suites (TestCase, TestSuite etc.), and also atext-based utility\nFurther information is available in the bundled documentation, and from\nCopyright (c) 1999-2003 Steve PurcellCopyright (c) 2003-2010 Python\nSoftware FoundationThis module is free software, and you may redistribute it",
+ "page_id": "P28",
+ "screen": "mbp",
+ "polarity": "light",
+ "subset": "evaluation"
+}

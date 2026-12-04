@@ -1,0 +1,153 @@
+{
+ "theme": "web_light",
+ "res": [
+  1600,
+  900
+ ],
+ "seed": 7100013,
+ "split": "test",
+ "font": "Supplemental/Arial.ttf",
+ "font_size": 20,
+ "lines": [
+  {
+   "text": "Optional arg n (default 3) is the",
+   "bbox": [
+    95,
+    152,
+    491,
+    179
+   ]
+  },
+  {
+   "text": "Optional arg cutoff (default 0.6) is a float in [0, 1]. Possibilitiesthat don't score at least that similar to word are ignored.",
+   "bbox": [
+    95,
+    203,
+    1139,
+    222
+   ]
+  },
+  {
+   "text": "The best (no more than n) matches among the possibilities are returnedin a list, sorted by similarity score, most similar first.",
+   "bbox": [
+    95,
+    245,
+    1193,
+    264
+   ]
+  },
+  {
+   "text": "Optional keyword parameters `linejunk` and `charjunk` are for filterfunctions, or can be None:",
+   "bbox": [
+    95,
+    287,
+    921,
+    306
+   ]
+  },
+  {
+   "text": "- linejunk: A function that should accept a single string argument and return true iff the string is junk. The default is None, and is recommended; the underlying",
+   "bbox": [
+    95,
+    329,
+    1497,
+    348
+   ]
+  },
+  {
+   "text": "SequenceMatcher class has an adaptive notion of \"noise\" lines.",
+   "bbox": [
+    95,
+    357,
+    657,
+    376
+   ]
+  },
+  {
+   "text": "- charjunk: A function that accepts a character (string of length 1), and returns true iff the character is junk. The default is the module-level function",
+   "bbox": [
+    95,
+    399,
+    1398,
+    418
+   ]
+  },
+  {
+   "text": "IS_CHARACTER_JUNK, which filters out whitespace characters (a blank or tab; note: it's a bad idea to include newline in this!).",
+   "bbox": [
+    95,
+    427,
+    1224,
+    446
+   ]
+  },
+  {
+   "text": "Tools/scripts/ndiff.py is a command-line front-end to this function.",
+   "bbox": [
+    95,
+    469,
+    675,
+    488
+   ]
+  },
+  {
+   "text": "Given a `delta` produced by `Differ.compare()` or `ndiff()`, extractlines originating from file 1 or 2 (parameter `which`), stripping off lineprefixes.",
+   "bbox": [
+    95,
+    511,
+    1361,
+    530
+   ]
+  },
+  {
+   "text": "Compare two sequences of lines; generate the delta as a unified diff.",
+   "bbox": [
+    95,
+    553,
+    706,
+    572
+   ]
+  },
+  {
+   "text": "Unified diffs are a compact way of showing line changes and a fewlines of context. The number of context lines is set by 'n' whichdefaults to three.",
+   "bbox": [
+    95,
+    595,
+    1391,
+    614
+   ]
+  },
+  {
+   "text": "By default, the diff control lines (those with ---, +++, or @@) arecreated with a trailing newline. This is helpful so that inputscreated from file.readlines() result",
+   "bbox": [
+    95,
+    637,
+    1485,
+    656
+   ]
+  },
+  {
+   "text": "in diffs that are suitable forfile.writelines() since both the inputs and outputs have trailingnewlines.",
+   "bbox": [
+    95,
+    665,
+    955,
+    684
+   ]
+  },
+  {
+   "text": "For inputs that do not have trailing newlines, set the linetermargument to \"\" so that the output will be uniformly newline free.",
+   "bbox": [
+    95,
+    707,
+    1188,
+    726
+   ]
+  }
+ ],
+ "text": "Optional arg n (default 3) is the\nOptional arg cutoff (default 0.6) is a float in [0, 1]. Possibilitiesthat don't score at least that similar to word are ignored.\nThe best (no more than n) matches among the possibilities are returnedin a list, sorted by similarity score, most similar first.\nOptional keyword parameters `linejunk` and `charjunk` are for filterfunctions, or can be None:\n- linejunk: A function that should accept a single string argument and return true iff the string is junk. The default is None, and is recommended; the underlying\nSequenceMatcher class has an adaptive notion of \"noise\" lines.\n- charjunk: A function that accepts a character (string of length 1), and returns true iff the character is junk. The default is the module-level function\nIS_CHARACTER_JUNK, which filters out whitespace characters (a blank or tab; note: it's a bad idea to include newline in this!).\nTools/scripts/ndiff.py is a command-line front-end to this function.\nGiven a `delta` produced by `Differ.compare()` or `ndiff()`, extractlines originating from file 1 or 2 (parameter `which`), stripping off lineprefixes.\nCompare two sequences of lines; generate the delta as a unified diff.\nUnified diffs are a compact way of showing line changes and a fewlines of context. The number of context lines is set by 'n' whichdefaults to three.\nBy default, the diff control lines (those with ---, +++, or @@) arecreated with a trailing newline. This is helpful so that inputscreated from file.readlines() result\nin diffs that are suitable forfile.writelines() since both the inputs and outputs have trailingnewlines.\nFor inputs that do not have trailing newlines, set the linetermargument to \"\" so that the output will be uniformly newline free.",
+ "page_id": "P13",
+ "screen": "dell",
+ "polarity": "light",
+ "subset": "evaluation"
+}

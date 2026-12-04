@@ -1,0 +1,126 @@
+{
+ "theme": "slide",
+ "res": [
+  1440,
+  900
+ ],
+ "seed": 7100020,
+ "split": "test",
+ "font": "Helvetica.ttc",
+ "font_size": 37,
+ "lines": [
+  {
+   "text": "does_esmtp This is a True",
+   "bbox": [
+    92,
+    57,
+    715,
+    106
+   ]
+  },
+  {
+   "text": "esmtp_features This is a dictionary, which, if the server supports ESMTP,",
+   "bbox": [
+    132,
+    151,
+    1342,
+    186
+   ]
+  },
+  {
+   "text": "will _after you do an EHLO command_, contain the names of the SMTP",
+   "bbox": [
+    132,
+    201,
+    1314,
+    236
+   ]
+  },
+  {
+   "text": "Note, all extension names are mapped to lower case in the dictionary.",
+   "bbox": [
+    132,
+    276,
+    1283,
+    311
+   ]
+  },
+  {
+   "text": "See each method's docstrings for details",
+   "bbox": [
+    132,
+    351,
+    804,
+    386
+   ]
+  },
+  {
+   "text": "Most probably the server didn't accept the",
+   "bbox": [
+    132,
+    426,
+    824,
+    461
+   ]
+  },
+  {
+   "text": "username/passwordcombination provided.",
+   "bbox": [
+    132,
+    476,
+    836,
+    511
+   ]
+  },
+  {
+   "text": "This exception is raised when an attempt is made to run a command or",
+   "bbox": [
+    132,
+    551,
+    1304,
+    586
+   ]
+  },
+  {
+   "text": "acommand with an option which is not supported by the server.",
+   "bbox": [
+    132,
+    601,
+    1176,
+    636
+   ]
+  },
+  {
+   "text": "The errors for each recipient are accessible through the",
+   "bbox": [
+    132,
+    676,
+    1049,
+    711
+   ]
+  },
+  {
+   "text": "attribute'recipients', which is a dictionary of exactly the same sort",
+   "bbox": [
+    132,
+    726,
+    1198,
+    761
+   ]
+  },
+  {
+   "text": "Base class for all exceptions that include an SMTP error code.",
+   "bbox": [
+    132,
+    801,
+    1161,
+    836
+   ]
+  }
+ ],
+ "text": "does_esmtp This is a True\nesmtp_features This is a dictionary, which, if the server supports ESMTP,\nwill _after you do an EHLO command_, contain the names of the SMTP\nNote, all extension names are mapped to lower case in the dictionary.\nSee each method's docstrings for details\nMost probably the server didn't accept the\nusername/passwordcombination provided.\nThis exception is raised when an attempt is made to run a command or\nacommand with an option which is not supported by the server.\nThe errors for each recipient are accessible through the\nattribute'recipients', which is a dictionary of exactly the same sort\nBase class for all exceptions that include an SMTP error code.",
+ "page_id": "P15",
+ "screen": "r16x10",
+ "polarity": "light",
+ "subset": "evaluation"
+}

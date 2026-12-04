@@ -1,0 +1,360 @@
+{
+ "theme": "code_light",
+ "res": [
+  1600,
+  900
+ ],
+ "seed": 7100042,
+ "split": "test",
+ "font": "Supplemental/Courier New.ttf",
+ "font_size": 15,
+ "lines": [
+  {
+   "text": "    def _split_line(self,data_list,line_num,text):",
+   "bbox": [
+    50,
+    63,
+    500,
+    77
+   ]
+  },
+  {
+   "text": "        \"\"\"Builds list of text lines by splitting text lines at wrap point",
+   "bbox": [
+    50,
+    82,
+    716,
+    95
+   ]
+  },
+  {
+   "text": "        This function will determine if the input text line needs to be",
+   "bbox": [
+    50,
+    120,
+    689,
+    133
+   ]
+  },
+  {
+   "text": "        wrapped (split) into separate lines.  If so, the first wrap point",
+   "bbox": [
+    50,
+    139,
+    707,
+    152
+   ]
+  },
+  {
+   "text": "        will be determined and the first line appended to the output",
+   "bbox": [
+    50,
+    158,
+    662,
+    171
+   ]
+  },
+  {
+   "text": "        text line list.  This function is used recursively to handle",
+   "bbox": [
+    50,
+    177,
+    662,
+    190
+   ]
+  },
+  {
+   "text": "        the second part of the split line to further split it.",
+   "bbox": [
+    50,
+    196,
+    608,
+    209
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    50,
+    216,
+    149,
+    225
+   ]
+  },
+  {
+   "text": "        # if blank line or context separator, just add it to the output list",
+   "bbox": [
+    50,
+    234,
+    734,
+    247
+   ]
+  },
+  {
+   "text": "        if not line_num:",
+   "bbox": [
+    50,
+    253,
+    266,
+    267
+   ]
+  },
+  {
+   "text": "            data_list.append((line_num,text))",
+   "bbox": [
+    50,
+    272,
+    455,
+    286
+   ]
+  },
+  {
+   "text": "            return",
+   "bbox": [
+    50,
+    293,
+    212,
+    301
+   ]
+  },
+  {
+   "text": "        # if line text doesn't need wrapping, just add it to the output list",
+   "bbox": [
+    50,
+    329,
+    734,
+    342
+   ]
+  },
+  {
+   "text": "        size = len(text)",
+   "bbox": [
+    50,
+    348,
+    266,
+    360
+   ]
+  },
+  {
+   "text": "        max = self._wrapcolumn",
+   "bbox": [
+    50,
+    368,
+    320,
+    381
+   ]
+  },
+  {
+   "text": "        if (size <= max) or ((size -(text.count('\\0')*3)) <= max):",
+   "bbox": [
+    50,
+    386,
+    644,
+    398
+   ]
+  },
+  {
+   "text": "            data_list.append((line_num,text))",
+   "bbox": [
+    50,
+    405,
+    455,
+    419
+   ]
+  },
+  {
+   "text": "            return",
+   "bbox": [
+    50,
+    426,
+    212,
+    434
+   ]
+  },
+  {
+   "text": "        # scan text looking for the wrap point, keeping track if the wrap",
+   "bbox": [
+    50,
+    462,
+    707,
+    475
+   ]
+  },
+  {
+   "text": "        # point is inside markers",
+   "bbox": [
+    50,
+    481,
+    347,
+    494
+   ]
+  },
+  {
+   "text": "        i = 0",
+   "bbox": [
+    50,
+    500,
+    167,
+    510
+   ]
+  },
+  {
+   "text": "        n = 0",
+   "bbox": [
+    50,
+    520,
+    167,
+    529
+   ]
+  },
+  {
+   "text": "        mark = ''",
+   "bbox": [
+    50,
+    539,
+    203,
+    548
+   ]
+  },
+  {
+   "text": "        while n < max and i < size:",
+   "bbox": [
+    50,
+    557,
+    365,
+    567
+   ]
+  },
+  {
+   "text": "            if text[i] == '\\0':",
+   "bbox": [
+    50,
+    576,
+    329,
+    588
+   ]
+  },
+  {
+   "text": "                i += 1",
+   "bbox": [
+    50,
+    595,
+    248,
+    605
+   ]
+  },
+  {
+   "text": "                mark = text[i]",
+   "bbox": [
+    50,
+    614,
+    320,
+    626
+   ]
+  },
+  {
+   "text": "                i += 1",
+   "bbox": [
+    50,
+    633,
+    248,
+    643
+   ]
+  },
+  {
+   "text": "            elif text[i] == '\\1':",
+   "bbox": [
+    50,
+    652,
+    347,
+    664
+   ]
+  },
+  {
+   "text": "                i += 1",
+   "bbox": [
+    50,
+    671,
+    248,
+    681
+   ]
+  },
+  {
+   "text": "                mark = ''",
+   "bbox": [
+    50,
+    691,
+    275,
+    700
+   ]
+  },
+  {
+   "text": "            else:",
+   "bbox": [
+    50,
+    710,
+    203,
+    719
+   ]
+  },
+  {
+   "text": "                i += 1",
+   "bbox": [
+    50,
+    728,
+    248,
+    738
+   ]
+  },
+  {
+   "text": "                n += 1",
+   "bbox": [
+    50,
+    748,
+    248,
+    757
+   ]
+  },
+  {
+   "text": "        # wrap point is inside text, break it up into separate lines",
+   "bbox": [
+    50,
+    785,
+    662,
+    798
+   ]
+  },
+  {
+   "text": "        line1 = text[:i]",
+   "bbox": [
+    50,
+    804,
+    266,
+    816
+   ]
+  },
+  {
+   "text": "        line2 = text[i:]",
+   "bbox": [
+    50,
+    823,
+    266,
+    835
+   ]
+  },
+  {
+   "text": "        # if wrap point is inside markers, place end marker at end of first",
+   "bbox": [
+    50,
+    861,
+    725,
+    874
+   ]
+  }
+ ],
+ "text": "    def _split_line(self,data_list,line_num,text):\n        \"\"\"Builds list of text lines by splitting text lines at wrap point\n        This function will determine if the input text line needs to be\n        wrapped (split) into separate lines.  If so, the first wrap point\n        will be determined and the first line appended to the output\n        text line list.  This function is used recursively to handle\n        the second part of the split line to further split it.\n        \"\"\"\n        # if blank line or context separator, just add it to the output list\n        if not line_num:\n            data_list.append((line_num,text))\n            return\n        # if line text doesn't need wrapping, just add it to the output list\n        size = len(text)\n        max = self._wrapcolumn\n        if (size <= max) or ((size -(text.count('\\0')*3)) <= max):\n            data_list.append((line_num,text))\n            return\n        # scan text looking for the wrap point, keeping track if the wrap\n        # point is inside markers\n        i = 0\n        n = 0\n        mark = ''\n        while n < max and i < size:\n            if text[i] == '\\0':\n                i += 1\n                mark = text[i]\n                i += 1\n            elif text[i] == '\\1':\n                i += 1\n                mark = ''\n            else:\n                i += 1\n                n += 1\n        # wrap point is inside text, break it up into separate lines\n        line1 = text[:i]\n        line2 = text[i:]\n        # if wrap point is inside markers, place end marker at end of first",
+ "page_id": "P30",
+ "screen": "dell",
+ "polarity": "light",
+ "subset": "evaluation"
+}

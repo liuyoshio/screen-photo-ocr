@@ -1,0 +1,153 @@
+{
+ "theme": "doc_light",
+ "res": [
+  1512,
+  982
+ ],
+ "seed": 7100028,
+ "split": "test",
+ "font": "Supplemental/Georgia.ttf",
+ "font_size": 15,
+ "lines": [
+  {
+   "text": "The year, month",
+   "bbox": [
+    124,
+    94,
+    276,
+    115
+   ]
+  },
+  {
+   "text": "All arguments are optional. tzinfo may be None, or an instance ofa tzinfo subclass. The remaining arguments may be ints.",
+   "bbox": [
+    123,
+    133,
+    928,
+    148
+   ]
+  },
+  {
+   "text": "All arguments are optional and default to 0.Arguments may be integers or floats, and may be positive or negative.",
+   "bbox": [
+    123,
+    166,
+    874,
+    181
+   ]
+  },
+  {
+   "text": "Note when comparing these calendars to the ones printed by cal(1): Bydefault, these calendars have Monday as the first day of the week, andSunday as the last (the European convention).",
+   "bbox": [
+    124,
+    199,
+    1366,
+    214
+   ]
+  },
+  {
+   "text": "Use setfirstweekday() toset the first day of the week (0=Monday, 6=Sunday).",
+   "bbox": [
+    124,
+    221,
+    632,
+    236
+   ]
+  },
+  {
+   "text": "Base calendar class. This class doesn't do any formatting. It simplyprovides data to subclasses.",
+   "bbox": [
+    124,
+    254,
+    746,
+    269
+   ]
+  },
+  {
+   "text": "This class can be passed a locale name in the constructor and will returnmonth and weekday names in the specified locale.",
+   "bbox": [
+    124,
+    287,
+    935,
+    302
+   ]
+  },
+  {
+   "text": "This class can be passed a locale name in the constructor and will returnmonth and weekday names in the specified locale.",
+   "bbox": [
+    124,
+    320,
+    935,
+    335
+   ]
+  },
+  {
+   "text": "Subclass of Calendar that outputs a calendar as a simple plain textsimilar to the UNIX program cal.",
+   "bbox": [
+    124,
+    353,
+    786,
+    368
+   ]
+  },
+  {
+   "text": "Returns a string formatted from n strings, centered within n columns.",
+   "bbox": [
+    124,
+    386,
+    586,
+    401
+   ]
+  },
+  {
+   "text": "Unrelated but handy function to calculate Unix timestamp from GMT.",
+   "bbox": [
+    124,
+    419,
+    590,
+    434
+   ]
+  },
+  {
+   "text": "A message object is defined as something that has a bunch of RFC 2822headers and a payload. It may optionally have an envelope header(a.k.a. Unix-From or From_ header). If the message",
+   "bbox": [
+    123,
+    452,
+    1386,
+    467
+   ]
+  },
+  {
+   "text": "is a container (i.e. amultipart or a message/rfc822), then the payload is a list of Messageobjects, otherwise it is a string.",
+   "bbox": [
+    124,
+    474,
+    909,
+    489
+   ]
+  },
+  {
+   "text": "Message objects implement part of the `mapping' interface, which assumesthere is exactly one occurrence of the header per message. Some headersdo in fact appear multiple times (e.g.",
+   "bbox": [
+    124,
+    507,
+    1347,
+    522
+   ]
+  },
+  {
+   "text": "Received) and for those headers,you must use the explicit API to set or get all the headers. Not all ofthe mapping methods are implemented.",
+   "bbox": [
+    124,
+    529,
+    1052,
+    544
+   ]
+  }
+ ],
+ "text": "The year, month\nAll arguments are optional. tzinfo may be None, or an instance ofa tzinfo subclass. The remaining arguments may be ints.\nAll arguments are optional and default to 0.Arguments may be integers or floats, and may be positive or negative.\nNote when comparing these calendars to the ones printed by cal(1): Bydefault, these calendars have Monday as the first day of the week, andSunday as the last (the European convention).\nUse setfirstweekday() toset the first day of the week (0=Monday, 6=Sunday).\nBase calendar class. This class doesn't do any formatting. It simplyprovides data to subclasses.\nThis class can be passed a locale name in the constructor and will returnmonth and weekday names in the specified locale.\nThis class can be passed a locale name in the constructor and will returnmonth and weekday names in the specified locale.\nSubclass of Calendar that outputs a calendar as a simple plain textsimilar to the UNIX program cal.\nReturns a string formatted from n strings, centered within n columns.\nUnrelated but handy function to calculate Unix timestamp from GMT.\nA message object is defined as something that has a bunch of RFC 2822headers and a payload. It may optionally have an envelope header(a.k.a. Unix-From or From_ header). If the message\nis a container (i.e. amultipart or a message/rfc822), then the payload is a list of Messageobjects, otherwise it is a string.\nMessage objects implement part of the `mapping' interface, which assumesthere is exactly one occurrence of the header per message. Some headersdo in fact appear multiple times (e.g.\nReceived) and for those headers,you must use the explicit API to set or get all the headers. Not all ofthe mapping methods are implemented.",
+ "page_id": "P21",
+ "screen": "mbp",
+ "polarity": "light",
+ "subset": "evaluation"
+}

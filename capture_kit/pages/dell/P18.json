@@ -1,0 +1,126 @@
+{
+ "theme": "slide",
+ "res": [
+  1600,
+  900
+ ],
+ "seed": 7100025,
+ "split": "test",
+ "font": "Supplemental/Georgia.ttf",
+ "font_size": 35,
+ "lines": [
+  {
+   "text": "Set a profile function for all",
+   "bbox": [
+    80,
+    35,
+    682,
+    84
+   ]
+  },
+  {
+   "text": "The func will be passed to sys.setprofile() for each thread, before itsrun() method is called.",
+   "bbox": [
+    120,
+    127,
+    1500,
+    161
+   ]
+  },
+  {
+   "text": "Set a profile function for all threads started from the threading moduleand all Python",
+   "bbox": [
+    120,
+    200,
+    1426,
+    234
+   ]
+  },
+  {
+   "text": "threads that are currently executing.",
+   "bbox": [
+    120,
+    249,
+    678,
+    283
+   ]
+  },
+  {
+   "text": "The func will be passed to sys.setprofile() for each thread, before itsrun() method is called.",
+   "bbox": [
+    120,
+    322,
+    1500,
+    356
+   ]
+  },
+  {
+   "text": "Set a trace function for all threads started from the threading module.",
+   "bbox": [
+    120,
+    395,
+    1188,
+    429
+   ]
+  },
+  {
+   "text": "The func will be passed to sys.settrace() for each thread, before its run()method is called.",
+   "bbox": [
+    120,
+    468,
+    1476,
+    502
+   ]
+  },
+  {
+   "text": "Set a trace function for all threads started from the threading moduleand all Python",
+   "bbox": [
+    120,
+    541,
+    1402,
+    575
+   ]
+  },
+  {
+   "text": "threads that are currently executing.",
+   "bbox": [
+    120,
+    590,
+    678,
+    624
+   ]
+  },
+  {
+   "text": "The func will be passed to sys.settrace() for each thread, before its run()method is called.",
+   "bbox": [
+    120,
+    663,
+    1476,
+    697
+   ]
+  },
+  {
+   "text": "Variant of Queue that retrieves most recently added entries first.",
+   "bbox": [
+    119,
+    736,
+    1106,
+    770
+   ]
+  },
+  {
+   "text": "Variant of Queue that retrieves open entries in priority order (lowest first).",
+   "bbox": [
+    119,
+    809,
+    1259,
+    843
+   ]
+  }
+ ],
+ "text": "Set a profile function for all\nThe func will be passed to sys.setprofile() for each thread, before itsrun() method is called.\nSet a profile function for all threads started from the threading moduleand all Python\nthreads that are currently executing.\nThe func will be passed to sys.setprofile() for each thread, before itsrun() method is called.\nSet a trace function for all threads started from the threading module.\nThe func will be passed to sys.settrace() for each thread, before its run()method is called.\nSet a trace function for all threads started from the threading moduleand all Python\nthreads that are currently executing.\nThe func will be passed to sys.settrace() for each thread, before its run()method is called.\nVariant of Queue that retrieves most recently added entries first.\nVariant of Queue that retrieves open entries in priority order (lowest first).",
+ "page_id": "P18",
+ "screen": "dell",
+ "polarity": "dark",
+ "subset": "evaluation"
+}

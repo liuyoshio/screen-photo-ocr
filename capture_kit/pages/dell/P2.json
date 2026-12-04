@@ -309,5 +309,7 @@
  ],
  "text": "    def __init__(self, format):\n        self.format = format\n    def __getitem__(self, i):\n        funcs = self._days[i]\n        if isinstance(i, slice):\n            return [f(self.format) for f in funcs]\n        else:\n            return funcs(self.format)\n    def __len__(self):\n        return 7\n# Full and abbreviated names of weekdays\nday_name = _localized_day('%A')\nday_abbr = _localized_day('%a')\n# Full and abbreviated names of months (1-based arrays!!!)\nmonth_name = _localized_month('%B')\nmonth_abbr = _localized_month('%b')\ndef isleap(year):\n    \"\"\"Return True for leap years, False for non-leap years.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\ndef leapdays(y1, y2):\n    \"\"\"Return number of leap years in range [y1, y2).\n       Assume y1 <= y2.\"\"\"\n    y1 -= 1\n    y2 -= 1\n    return (y2//4 - y1//4) - (y2//100 - y1//100) + (y2//400 - y1//400)\ndef weekday(year, month, day):\n    \"\"\"Return weekday (0-6 ~ Mon-Sun) for year, month (1-12), day (1-31).\"\"\"\n    if not datetime.MINYEAR <= year <= datetime.MAXYEAR:\n        year = 2000 + year % 400\n    return Day(datetime.date(year, month, day).weekday())\ndef _validate_month(month):\n    if not 1 <= month <= 12:\n        raise IllegalMonthError(month)",
  "page_id": "P2",
- "screen": "dell"
+ "screen": "dell",
+ "polarity": "dark",
+ "subset": "spot"
 }

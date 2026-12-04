@@ -1,0 +1,135 @@
+{
+ "theme": "slide",
+ "res": [
+  1600,
+  900
+ ],
+ "seed": 7100005,
+ "split": "test",
+ "font": "Supplemental/Verdana.ttf",
+ "font_size": 31,
+ "lines": [
+  {
+   "text": "Support to pretty-print",
+   "bbox": [
+    92,
+    66,
+    596,
+    108
+   ]
+  },
+  {
+   "text": "Very simple, but useful, especially in debugging data structures.",
+   "bbox": [
+    132,
+    145,
+    1136,
+    175
+   ]
+  },
+  {
+   "text": "PrettyPrinter() Handle pretty-printing operations onto a stream using a configured set",
+   "bbox": [
+    132,
+    211,
+    1475,
+    241
+   ]
+  },
+  {
+   "text": "of formatting parameters.",
+   "bbox": [
+    132,
+    255,
+    536,
+    285
+   ]
+  },
+  {
+   "text": "pformat() Format a Python object into a pretty-printed representation.",
+   "bbox": [
+    132,
+    321,
+    1236,
+    351
+   ]
+  },
+  {
+   "text": "pprint() Pretty-print a Python object to a stream [default is sys.stdout].",
+   "bbox": [
+    132,
+    387,
+    1252,
+    417
+   ]
+  },
+  {
+   "text": "saferepr() Generate a 'standard' repr()-like value, but protect against recursive data",
+   "bbox": [
+    132,
+    453,
+    1449,
+    483
+   ]
+  },
+  {
+   "text": "structures.",
+   "bbox": [
+    132,
+    499,
+    299,
+    521
+   ]
+  },
+  {
+   "text": "Helper function for key functions when sorting unorderable objects.",
+   "bbox": [
+    132,
+    563,
+    1187,
+    593
+   ]
+  },
+  {
+   "text": "The wrapped-object will fallback to a Py2.x style comparison forunorderable types",
+   "bbox": [
+    132,
+    629,
+    1414,
+    659
+   ]
+  },
+  {
+   "text": "(sorting first comparing the type name and then bythe obj ids)",
+   "bbox": [
+    132,
+    673,
+    1115,
+    703
+   ]
+  },
+  {
+   "text": "Pretty-print a Python object to a stream [default is sys.stdout].",
+   "bbox": [
+    132,
+    739,
+    1121,
+    769
+   ]
+  },
+  {
+   "text": "Version of repr() which can handle recursive data structures.",
+   "bbox": [
+    132,
+    805,
+    1084,
+    835
+   ]
+  }
+ ],
+ "text": "Support to pretty-print\nVery simple, but useful, especially in debugging data structures.\nPrettyPrinter() Handle pretty-printing operations onto a stream using a configured set\nof formatting parameters.\npformat() Format a Python object into a pretty-printed representation.\npprint() Pretty-print a Python object to a stream [default is sys.stdout].\nsaferepr() Generate a 'standard' repr()-like value, but protect against recursive data\nstructures.\nHelper function for key functions when sorting unorderable objects.\nThe wrapped-object will fallback to a Py2.x style comparison forunorderable types\n(sorting first comparing the type name and then bythe obj ids)\nPretty-print a Python object to a stream [default is sys.stdout].\nVersion of repr() which can handle recursive data structures.",
+ "page_id": "P06",
+ "screen": "dell",
+ "polarity": "dark",
+ "subset": "tuning"
+}

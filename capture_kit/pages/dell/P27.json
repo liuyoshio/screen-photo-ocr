@@ -1,0 +1,216 @@
+{
+ "theme": "doc_light",
+ "res": [
+  1600,
+  900
+ ],
+ "seed": 7100039,
+ "split": "test",
+ "font": "Supplemental/Georgia.ttf",
+ "font_size": 18,
+ "lines": [
+  {
+   "text": "Return True for ignorable character: iff `ch`",
+   "bbox": [
+    122,
+    67,
+    630,
+    93
+   ]
+  },
+  {
+   "text": "Return True for ignorable line: iff `line` is blank or contains a single '#'.",
+   "bbox": [
+    122,
+    111,
+    690,
+    129
+   ]
+  },
+  {
+   "text": "SequenceMatcher is a flexible class for comparing pairs of sequences ofany type, so long as the sequence elements are hashable. The basicalgorithm predates, and is a little",
+   "bbox": [
+    122,
+    147,
+    1465,
+    165
+   ]
+  },
+  {
+   "text": "fancier than, an algorithmpublished in the late 1980's by Ratcliff and Obershelp under thehyperbolic name \"gestalt pattern matching\". The basic idea is to findthe longest",
+   "bbox": [
+    122,
+    171,
+    1448,
+    189
+   ]
+  },
+  {
+   "text": "contiguous matching subsequence that contains no \"junk\"elements (R-O doesn't address junk). The same idea is then appliedrecursively to the pieces of the sequences to",
+   "bbox": [
+    122,
+    195,
+    1454,
+    213
+   ]
+  },
+  {
+   "text": "the left and to the rightof the matching subsequence. This does not yield minimal editsequences, but does tend to yield matches that \"look right\" to people.",
+   "bbox": [
+    122,
+    219,
+    1333,
+    237
+   ]
+  },
+  {
+   "text": "SequenceMatcher tries to compute a \"human-friendly diff\" between twosequences. Unlike e.g. UNIX(tm) diff, the fundamental notion is thelongest *contiguous* &",
+   "bbox": [
+    122,
+    255,
+    1410,
+    273
+   ]
+  },
+  {
+   "text": "junk-free matching subsequence. That's whatcatches peoples' eyes. The Windows(tm) windiff has another interestingnotion, pairing up elements that appear uniquely in",
+   "bbox": [
+    120,
+    279,
+    1451,
+    297
+   ]
+  },
+  {
+   "text": "each sequence.That, and the method here, appear to yield more intuitive differencereports than does diff. This method appears to be the least vulnerableto syncing up on",
+   "bbox": [
+    122,
+    303,
+    1448,
+    321
+   ]
+  },
+  {
+   "text": "blocks of \"junk lines\", though (like blank lines inordinary text files, or maybe \"<P>\" lines in HTML files). That may bebecause this is the only method of the 3 that has a",
+   "bbox": [
+    121,
+    327,
+    1437,
+    345
+   ]
+  },
+  {
+   "text": "*concept* of\"junk\" <wink>.",
+   "bbox": [
+    122,
+    351,
+    344,
+    369
+   ]
+  },
+  {
+   "text": "Example, comparing two strings, and considering blanks to be \"junk\":",
+   "bbox": [
+    122,
+    387,
+    673,
+    405
+   ]
+  },
+  {
+   "text": ".ratio() returns a float in [0, 1], measuring the \"similarity\" of thesequences. As a rule of thumb, a .ratio() value over 0.6 means thesequences are close matches:",
+   "bbox": [
+    122,
+    423,
+    1368,
+    441
+   ]
+  },
+  {
+   "text": "If you're only interested in where the sequences match,.get_matching_blocks() is handy:",
+   "bbox": [
+    122,
+    459,
+    824,
+    477
+   ]
+  },
+  {
+   "text": "Note that the last tuple returned by .get_matching_blocks() is always adummy, (len(a), len(b), 0), and this is the only case in which the lasttuple element (number of",
+   "bbox": [
+    122,
+    495,
+    1421,
+    513
+   ]
+  },
+  {
+   "text": "elements matched) is 0.",
+   "bbox": [
+    122,
+    519,
+    311,
+    536
+   ]
+  },
+  {
+   "text": "If you want to know how to change the first sequence into the second,use .get_opcodes():",
+   "bbox": [
+    122,
+    555,
+    826,
+    573
+   ]
+  },
+  {
+   "text": "See the Differ class for a fancy human-friendly file differencer, whichuses SequenceMatcher both to compare sequences of lines, and to comparesequences of characters",
+   "bbox": [
+    122,
+    591,
+    1443,
+    609
+   ]
+  },
+  {
+   "text": "within similar (near-matching) lines.",
+   "bbox": [
+    121,
+    615,
+    413,
+    633
+   ]
+  },
+  {
+   "text": "See also function get_close_matches() in this module, which shows howsimple code building on SequenceMatcher can be used to do useful work.",
+   "bbox": [
+    122,
+    651,
+    1266,
+    669
+   ]
+  },
+  {
+   "text": "Timing: Basic R-O is cubic time worst case and quadratic time expectedcase. SequenceMatcher is quadratic time for the worst case and hasexpected-case behavior",
+   "bbox": [
+    122,
+    687,
+    1394,
+    705
+   ]
+  },
+  {
+   "text": "dependent in a complicated way on how manyelements the sequences have in common; best case time is linear.",
+   "bbox": [
+    122,
+    711,
+    1003,
+    729
+   ]
+  }
+ ],
+ "text": "Return True for ignorable character: iff `ch`\nReturn True for ignorable line: iff `line` is blank or contains a single '#'.\nSequenceMatcher is a flexible class for comparing pairs of sequences ofany type, so long as the sequence elements are hashable. The basicalgorithm predates, and is a little\nfancier than, an algorithmpublished in the late 1980's by Ratcliff and Obershelp under thehyperbolic name \"gestalt pattern matching\". The basic idea is to findthe longest\ncontiguous matching subsequence that contains no \"junk\"elements (R-O doesn't address junk). The same idea is then appliedrecursively to the pieces of the sequences to\nthe left and to the rightof the matching subsequence. This does not yield minimal editsequences, but does tend to yield matches that \"look right\" to people.\nSequenceMatcher tries to compute a \"human-friendly diff\" between twosequences. Unlike e.g. UNIX(tm) diff, the fundamental notion is thelongest *contiguous* &\njunk-free matching subsequence. That's whatcatches peoples' eyes. The Windows(tm) windiff has another interestingnotion, pairing up elements that appear uniquely in\neach sequence.That, and the method here, appear to yield more intuitive differencereports than does diff. This method appears to be the least vulnerableto syncing up on\nblocks of \"junk lines\", though (like blank lines inordinary text files, or maybe \"<P>\" lines in HTML files). That may bebecause this is the only method of the 3 that has a\n*concept* of\"junk\" <wink>.\nExample, comparing two strings, and considering blanks to be \"junk\":\n.ratio() returns a float in [0, 1], measuring the \"similarity\" of thesequences. As a rule of thumb, a .ratio() value over 0.6 means thesequences are close matches:\nIf you're only interested in where the sequences match,.get_matching_blocks() is handy:\nNote that the last tuple returned by .get_matching_blocks() is always adummy, (len(a), len(b), 0), and this is the only case in which the lasttuple element (number of\nelements matched) is 0.\nIf you want to know how to change the first sequence into the second,use .get_opcodes():\nSee the Differ class for a fancy human-friendly file differencer, whichuses SequenceMatcher both to compare sequences of lines, and to comparesequences of characters\nwithin similar (near-matching) lines.\nSee also function get_close_matches() in this module, which shows howsimple code building on SequenceMatcher can be used to do useful work.\nTiming: Basic R-O is cubic time worst case and quadratic time expectedcase. SequenceMatcher is quadratic time for the worst case and hasexpected-case behavior\ndependent in a complicated way on how manyelements the sequences have in common; best case time is linear.",
+ "page_id": "P27",
+ "screen": "dell",
+ "polarity": "light",
+ "subset": "evaluation"
+}

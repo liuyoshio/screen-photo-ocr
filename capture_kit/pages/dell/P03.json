@@ -1,0 +1,225 @@
+{
+ "theme": "web_light",
+ "res": [
+  1600,
+  900
+ ],
+ "seed": 7100002,
+ "split": "test",
+ "font": "Helvetica.ttc",
+ "font_size": 15,
+ "lines": [
+  {
+   "text": "If timeout (seconds)",
+   "bbox": [
+    113,
+    125,
+    303,
+    144
+   ]
+  },
+  {
+   "text": "There is an optional argument \"input\", allowing you topass bytes or a string to the subprocess's stdin. If you use this argumentyou may not also use the Popen constructor's \"stdin\" argument, asit will be used",
+   "bbox": [
+    113,
+    162,
+    1449,
+    176
+   ]
+  },
+  {
+   "text": "internally.",
+   "bbox": [
+    113,
+    182,
+    175,
+    196
+   ]
+  },
+  {
+   "text": "By default, all communication is in bytes, and therefore any \"input\" shouldbe bytes, and the stdout and stderr will be bytes. If in text mode, any\"input\" should be a string, and stdout and stderr will be strings",
+   "bbox": [
+    113,
+    212,
+    1428,
+    226
+   ]
+  },
+  {
+   "text": "decodedaccording to locale encoding, or by \"encoding\" if set. Text mode istriggered by setting any of text, encoding, errors or universal_newlines.",
+   "bbox": [
+    113,
+    232,
+    1055,
+    246
+   ]
+  },
+  {
+   "text": "The other arguments are the same as for the Popen constructor.",
+   "bbox": [
+    113,
+    262,
+    532,
+    276
+   ]
+  },
+  {
+   "text": "This module provides socket operations and some related functions.On Unix, it supports IP (Internet Protocol) and Unix domain sockets.On other systems, it only supports IP. Functions specific for asocket are",
+   "bbox": [
+    113,
+    292,
+    1471,
+    306
+   ]
+  },
+  {
+   "text": "available as methods of the socket object.",
+   "bbox": [
+    113,
+    312,
+    386,
+    326
+   ]
+  },
+  {
+   "text": "socket() -- create a new socket objectsocketpair() -- create a pair of new socket objects [*]fromfd() -- create a socket object from an open file descriptor [*]send_fds() -- Send file descriptor to the socket.recv_fds()",
+   "bbox": [
+    113,
+    342,
+    1486,
+    356
+   ]
+  },
+  {
+   "text": "-- Receive file descriptors from the socket.fromshare() -- create a socket object from data received from socket.share() [*]gethostname() -- return the current hostnamegethostbyname() -- map a hostname to its",
+   "bbox": [
+    113,
+    362,
+    1474,
+    376
+   ]
+  },
+  {
+   "text": "IP numbergethostbyaddr() -- map an IP number or hostname to DNS infogetservbyname() -- map a service name and a protocol name to a port numbergetprotobyname() -- map a protocol name (e.g. 'tcp') to a",
+   "bbox": [
+    113,
+    382,
+    1469,
+    396
+   ]
+  },
+  {
+   "text": "numberntohs(), ntohl() -- convert 16, 32 bit int from network to host byte orderhtons(), htonl() -- convert 16, 32 bit int from host to network byte orderinet_aton() -- convert IP addr string (123.45.67.89) to 32-bit",
+   "bbox": [
+    113,
+    402,
+    1448,
+    416
+   ]
+  },
+  {
+   "text": "packed formatinet_ntoa() -- convert 32-bit packed format IP to string (123.45.67.89)socket.getdefaulttimeout() -- get the default timeout valuesocket.setdefaulttimeout() -- set the default timeout",
+   "bbox": [
+    113,
+    422,
+    1352,
+    436
+   ]
+  },
+  {
+   "text": "valuecreate_connection() -- connects to an address, with an optional timeout and optional source address.create_server() -- create a TCP socket and bind it to a specified address.",
+   "bbox": [
+    113,
+    442,
+    1276,
+    456
+   ]
+  },
+  {
+   "text": "SocketType -- type object for socket objectserror -- exception raised for I/O errorshas_ipv6 -- boolean value indicating if IPv6 is supported",
+   "bbox": [
+    113,
+    472,
+    1006,
+    486
+   ]
+  },
+  {
+   "text": "AF_INET, AF_UNIX -- socket domains (first argument to socket() call)SOCK_STREAM, SOCK_DGRAM, SOCK_RAW -- socket types (second argument)",
+   "bbox": [
+    113,
+    502,
+    1125,
+    516
+   ]
+  },
+  {
+   "text": "Many other constants may be defined; these may be used in calls tothe setsockopt() and getsockopt() methods.",
+   "bbox": [
+    113,
+    532,
+    842,
+    546
+   ]
+  },
+  {
+   "text": "This class supports the makefile() method on sockets. It providesthe raw I/O interface on top of a socket object.",
+   "bbox": [
+    113,
+    562,
+    838,
+    576
+   ]
+  },
+  {
+   "text": "Convenience function. Connect to *address* (a 2-tuple ``(host,port)``) and return the socket object. Passing the optional*timeout* parameter will set the timeout on the socket instancebefore attempting to connect.",
+   "bbox": [
+    113,
+    592,
+    1482,
+    606
+   ]
+  },
+  {
+   "text": "If no *timeout* is supplied, theglobal default timeout setting returned by :func:`getdefaulttimeout`is used. If *source_address* is set it must be a tuple of (host, port)for the socket to bind as a source address before",
+   "bbox": [
+    113,
+    612,
+    1478,
+    626
+   ]
+  },
+  {
+   "text": "making the connection.A host of '' or port 0 tells the OS to use the default. When a connectioncannot be created, raises the last error if *all_errors* is False,and an ExceptionGroup of all errors if *all_errors* is",
+   "bbox": [
+    113,
+    632,
+    1450,
+    646
+   ]
+  },
+  {
+   "text": "True.",
+   "bbox": [
+    113,
+    652,
+    147,
+    663
+   ]
+  },
+  {
+   "text": "Convenience function which creates a SOCK_STREAM type socketbound to *address* (a 2-tuple (host, port)) and return the socketobject.",
+   "bbox": [
+    113,
+    682,
+    1014,
+    696
+   ]
+  }
+ ],
+ "text": "If timeout (seconds)\nThere is an optional argument \"input\", allowing you topass bytes or a string to the subprocess's stdin. If you use this argumentyou may not also use the Popen constructor's \"stdin\" argument, asit will be used\ninternally.\nBy default, all communication is in bytes, and therefore any \"input\" shouldbe bytes, and the stdout and stderr will be bytes. If in text mode, any\"input\" should be a string, and stdout and stderr will be strings\ndecodedaccording to locale encoding, or by \"encoding\" if set. Text mode istriggered by setting any of text, encoding, errors or universal_newlines.\nThe other arguments are the same as for the Popen constructor.\nThis module provides socket operations and some related functions.On Unix, it supports IP (Internet Protocol) and Unix domain sockets.On other systems, it only supports IP. Functions specific for asocket are\navailable as methods of the socket object.\nsocket() -- create a new socket objectsocketpair() -- create a pair of new socket objects [*]fromfd() -- create a socket object from an open file descriptor [*]send_fds() -- Send file descriptor to the socket.recv_fds()\n-- Receive file descriptors from the socket.fromshare() -- create a socket object from data received from socket.share() [*]gethostname() -- return the current hostnamegethostbyname() -- map a hostname to its\nIP numbergethostbyaddr() -- map an IP number or hostname to DNS infogetservbyname() -- map a service name and a protocol name to a port numbergetprotobyname() -- map a protocol name (e.g. 'tcp') to a\nnumberntohs(), ntohl() -- convert 16, 32 bit int from network to host byte orderhtons(), htonl() -- convert 16, 32 bit int from host to network byte orderinet_aton() -- convert IP addr string (123.45.67.89) to 32-bit\npacked formatinet_ntoa() -- convert 32-bit packed format IP to string (123.45.67.89)socket.getdefaulttimeout() -- get the default timeout valuesocket.setdefaulttimeout() -- set the default timeout\nvaluecreate_connection() -- connects to an address, with an optional timeout and optional source address.create_server() -- create a TCP socket and bind it to a specified address.\nSocketType -- type object for socket objectserror -- exception raised for I/O errorshas_ipv6 -- boolean value indicating if IPv6 is supported\nAF_INET, AF_UNIX -- socket domains (first argument to socket() call)SOCK_STREAM, SOCK_DGRAM, SOCK_RAW -- socket types (second argument)\nMany other constants may be defined; these may be used in calls tothe setsockopt() and getsockopt() methods.\nThis class supports the makefile() method on sockets. It providesthe raw I/O interface on top of a socket object.\nConvenience function. Connect to *address* (a 2-tuple ``(host,port)``) and return the socket object. Passing the optional*timeout* parameter will set the timeout on the socket instancebefore attempting to connect.\nIf no *timeout* is supplied, theglobal default timeout setting returned by :func:`getdefaulttimeout`is used. If *source_address* is set it must be a tuple of (host, port)for the socket to bind as a source address before\nmaking the connection.A host of '' or port 0 tells the OS to use the default. When a connectioncannot be created, raises the last error if *all_errors* is False,and an ExceptionGroup of all errors if *all_errors* is\nTrue.\nConvenience function which creates a SOCK_STREAM type socketbound to *address* (a 2-tuple (host, port)) and return the socketobject.",
+ "page_id": "P03",
+ "screen": "dell",
+ "polarity": "light",
+ "subset": "tuning"
+}

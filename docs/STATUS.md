@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-11-15. Update this file whenever you finish a piece of work.
+Last updated: 2026-12-04. Update this file whenever you finish a piece of work.
 
 ## Team and repository
 | Member | Artifact | Name |
@@ -96,6 +96,22 @@ into `capture_kit/pages/<screen>/`. Show one full-screen, photograph it, and sco
 runs none / four detectors / illumination / deblurring and writes `results/real/spot_check.csv` and
 images in `scratch/real_check/`. It was tested on simulated JPEG and HEIC photos. The full kit below
 is still not started.
+
+**Capture set for the final presentation (2026-12-04, Jiawei).** `capture_kit/make_pages.py` now also
+renders 30 pages P01-P30 (every theme; 12 dark, 18 light, interleaved; test-split text, seeds from
+7,100,000, each page's text clearly different from every other page) for four screen shapes: `mbp`
+1512x982, `dell` 1600x900, `r16x10` 1440x900, `r3x2` 1500x1000 (`--screen NAME WxH` adds one). P01-P06
+are the **tuning** pages (methods may be adapted on their photos), P07-P30 the **evaluation** pages.
+P1/P2 are unchanged (byte-identical PNGs). A page shows more lines on taller shapes, so the GT text
+depends on the shape: score photos with `eval_photo.py --screen <shape>`. `capture_kit/viewer.html`
+shows the pages full screen (shape preselected from the screen's aspect; arrows/click, F, page id for
+1.5 s). `capture_kit/PROTOCOL.md` is the one-hour shooting plan (about 20 photos per member: A angles,
+B defocus/shake, C window/lamp/ceiling/low brightness, 4 combined each), folders
+`<member>/<condition>/` and a `notes.txt` with the page shape. `eval_photo.identify` now adds a
+text-layout match to the OCR match: OCR alone found the page on 4 of 8 simulated combo photos, the sum
+on 40 of 40 (the aspect tie-break picked the wrong shape once, hence `--screen`). The three Oct 31
+photos are no longer on the Desktop, so the new identification was not re-run on them. Still to do:
+`run_real.py` over the delivered folders, and the shared storage location below.
 
 **First real photos (2026-10-31, iPhone 16 Pro, MacBook screen, page mbp/P1 only;
 `results/real/spot_check.csv`).** Tesseract CER:

@@ -1,0 +1,342 @@
+{
+ "theme": "code_light",
+ "res": [
+  1600,
+  900
+ ],
+ "seed": 7100006,
+ "split": "test",
+ "font": "Supplemental/Courier New.ttf",
+ "font_size": 15,
+ "lines": [
+  {
+   "text": "def quote_from_bytes(bs, safe='/'):",
+   "bbox": [
+    48,
+    54,
+    363,
+    68
+   ]
+  },
+  {
+   "text": "    \"\"\"Like quote(), but accepts a bytes object rather than a str, and does",
+   "bbox": [
+    48,
+    74,
+    723,
+    87
+   ]
+  },
+  {
+   "text": "    not perform string-to-bytes encoding.  It always returns an ASCII string.",
+   "bbox": [
+    48,
+    94,
+    741,
+    107
+   ]
+  },
+  {
+   "text": "    quote_from_bytes(b'abc def\\x3f') -> 'abc%20def%3f'",
+   "bbox": [
+    48,
+    114,
+    534,
+    128
+   ]
+  },
+  {
+   "text": "    \"\"\"",
+   "bbox": [
+    48,
+    135,
+    111,
+    144
+   ]
+  },
+  {
+   "text": "    if not isinstance(bs, (bytes, bytearray)):",
+   "bbox": [
+    48,
+    154,
+    462,
+    167
+   ]
+  },
+  {
+   "text": "        raise TypeError(\"quote_from_bytes() expected bytes\")",
+   "bbox": [
+    48,
+    174,
+    588,
+    188
+   ]
+  },
+  {
+   "text": "    if not bs:",
+   "bbox": [
+    48,
+    194,
+    174,
+    204
+   ]
+  },
+  {
+   "text": "        return ''",
+   "bbox": [
+    48,
+    215,
+    201,
+    224
+   ]
+  },
+  {
+   "text": "    if isinstance(safe, str):",
+   "bbox": [
+    48,
+    234,
+    309,
+    246
+   ]
+  },
+  {
+   "text": "        # Normalize 'safe' by converting to bytes and removing non-ASCII chars",
+   "bbox": [
+    48,
+    254,
+    750,
+    267
+   ]
+  },
+  {
+   "text": "        safe = safe.encode('ascii', 'ignore')",
+   "bbox": [
+    48,
+    274,
+    453,
+    287
+   ]
+  },
+  {
+   "text": "    else:",
+   "bbox": [
+    48,
+    295,
+    129,
+    304
+   ]
+  },
+  {
+   "text": "        # List comprehensions are faster than generator expressions.",
+   "bbox": [
+    48,
+    314,
+    660,
+    327
+   ]
+  },
+  {
+   "text": "        safe = bytes([c for c in safe if c < 128])",
+   "bbox": [
+    48,
+    334,
+    498,
+    347
+   ]
+  },
+  {
+   "text": "    if not bs.rstrip(_ALWAYS_SAFE_BYTES + safe):",
+   "bbox": [
+    48,
+    354,
+    480,
+    368
+   ]
+  },
+  {
+   "text": "        return bs.decode()",
+   "bbox": [
+    48,
+    375,
+    282,
+    386
+   ]
+  },
+  {
+   "text": "    quoter = _byte_quoter_factory(safe)",
+   "bbox": [
+    48,
+    395,
+    399,
+    408
+   ]
+  },
+  {
+   "text": "    if (bs_len := len(bs)) < 200_000:",
+   "bbox": [
+    48,
+    414,
+    381,
+    428
+   ]
+  },
+  {
+   "text": "        return ''.join(map(quoter, bs))",
+   "bbox": [
+    48,
+    434,
+    399,
+    447
+   ]
+  },
+  {
+   "text": "    else:",
+   "bbox": [
+    48,
+    455,
+    129,
+    464
+   ]
+  },
+  {
+   "text": "        # This saves memory - https://github.com/python/cpython/issues/95865",
+   "bbox": [
+    48,
+    474,
+    732,
+    487
+   ]
+  },
+  {
+   "text": "        chunk_size = math.isqrt(bs_len)",
+   "bbox": [
+    48,
+    494,
+    399,
+    508
+   ]
+  },
+  {
+   "text": "        chunks = [''.join(map(quoter, bs[i:i+chunk_size]))",
+   "bbox": [
+    48,
+    514,
+    570,
+    528
+   ]
+  },
+  {
+   "text": "                  for i in range(0, bs_len, chunk_size)]",
+   "bbox": [
+    48,
+    534,
+    552,
+    548
+   ]
+  },
+  {
+   "text": "        return ''.join(chunks)",
+   "bbox": [
+    48,
+    554,
+    318,
+    567
+   ]
+  },
+  {
+   "text": "def urlencode(query, doseq=False, safe='', encoding=None, errors=None,",
+   "bbox": [
+    48,
+    594,
+    678,
+    607
+   ]
+  },
+  {
+   "text": "              quote_via=quote_plus):",
+   "bbox": [
+    48,
+    614,
+    372,
+    628
+   ]
+  },
+  {
+   "text": "    \"\"\"Encode a dict or sequence of two-element tuples into a URL query string.",
+   "bbox": [
+    48,
+    634,
+    759,
+    647
+   ]
+  },
+  {
+   "text": "    If any values in the query arg are sequences and doseq is true, each",
+   "bbox": [
+    48,
+    674,
+    696,
+    687
+   ]
+  },
+  {
+   "text": "    sequence element is converted to a separate parameter.",
+   "bbox": [
+    48,
+    694,
+    570,
+    707
+   ]
+  },
+  {
+   "text": "    If the query arg is a sequence of two-element tuples, the order of the",
+   "bbox": [
+    48,
+    734,
+    714,
+    747
+   ]
+  },
+  {
+   "text": "    parameters in the output will match the order of parameters in the",
+   "bbox": [
+    48,
+    754,
+    678,
+    767
+   ]
+  },
+  {
+   "text": "    input.",
+   "bbox": [
+    48,
+    774,
+    138,
+    787
+   ]
+  },
+  {
+   "text": "    The components of a query arg may each be either a string or a bytes type.",
+   "bbox": [
+    48,
+    814,
+    750,
+    827
+   ]
+  },
+  {
+   "text": "    The safe, encoding, and errors parameters are passed down to the function",
+   "bbox": [
+    48,
+    854,
+    741,
+    867
+   ]
+  }
+ ],
+ "text": "def quote_from_bytes(bs, safe='/'):\n    \"\"\"Like quote(), but accepts a bytes object rather than a str, and does\n    not perform string-to-bytes encoding.  It always returns an ASCII string.\n    quote_from_bytes(b'abc def\\x3f') -> 'abc%20def%3f'\n    \"\"\"\n    if not isinstance(bs, (bytes, bytearray)):\n        raise TypeError(\"quote_from_bytes() expected bytes\")\n    if not bs:\n        return ''\n    if isinstance(safe, str):\n        # Normalize 'safe' by converting to bytes and removing non-ASCII chars\n        safe = safe.encode('ascii', 'ignore')\n    else:\n        # List comprehensions are faster than generator expressions.\n        safe = bytes([c for c in safe if c < 128])\n    if not bs.rstrip(_ALWAYS_SAFE_BYTES + safe):\n        return bs.decode()\n    quoter = _byte_quoter_factory(safe)\n    if (bs_len := len(bs)) < 200_000:\n        return ''.join(map(quoter, bs))\n    else:\n        # This saves memory - https://github.com/python/cpython/issues/95865\n        chunk_size = math.isqrt(bs_len)\n        chunks = [''.join(map(quoter, bs[i:i+chunk_size]))\n                  for i in range(0, bs_len, chunk_size)]\n        return ''.join(chunks)\ndef urlencode(query, doseq=False, safe='', encoding=None, errors=None,\n              quote_via=quote_plus):\n    \"\"\"Encode a dict or sequence of two-element tuples into a URL query string.\n    If any values in the query arg are sequences and doseq is true, each\n    sequence element is converted to a separate parameter.\n    If the query arg is a sequence of two-element tuples, the order of the\n    parameters in the output will match the order of parameters in the\n    input.\n    The components of a query arg may each be either a string or a bytes type.\n    The safe, encoding, and errors parameters are passed down to the function",
+ "page_id": "P07",
+ "screen": "dell",
+ "polarity": "light",
+ "subset": "evaluation"
+}

@@ -1,0 +1,315 @@
+{
+ "theme": "code_dark",
+ "res": [
+  1440,
+  900
+ ],
+ "seed": 7000001,
+ "split": "test",
+ "font": "Monaco.ttf",
+ "font_size": 14,
+ "lines": [
+  {
+   "text": "    def __init__(self, format):",
+   "bbox": [
+    53,
+    52,
+    301,
+    67
+   ]
+  },
+  {
+   "text": "        self.format = format",
+   "bbox": [
+    53,
+    71,
+    277,
+    82
+   ]
+  },
+  {
+   "text": "    def __getitem__(self, i):",
+   "bbox": [
+    53,
+    106,
+    285,
+    121
+   ]
+  },
+  {
+   "text": "        funcs = self._days[i]",
+   "bbox": [
+    53,
+    124,
+    285,
+    139
+   ]
+  },
+  {
+   "text": "        if isinstance(i, slice):",
+   "bbox": [
+    53,
+    142,
+    309,
+    157
+   ]
+  },
+  {
+   "text": "            return [f(self.format) for f in funcs]",
+   "bbox": [
+    53,
+    160,
+    453,
+    174
+   ]
+  },
+  {
+   "text": "        else:",
+   "bbox": [
+    53,
+    179,
+    157,
+    190
+   ]
+  },
+  {
+   "text": "            return funcs(self.format)",
+   "bbox": [
+    53,
+    196,
+    349,
+    210
+   ]
+  },
+  {
+   "text": "    def __len__(self):",
+   "bbox": [
+    53,
+    232,
+    229,
+    246
+   ]
+  },
+  {
+   "text": "        return 7",
+   "bbox": [
+    53,
+    251,
+    181,
+    262
+   ]
+  },
+  {
+   "text": "# Full and abbreviated names of weekdays",
+   "bbox": [
+    53,
+    305,
+    373,
+    319
+   ]
+  },
+  {
+   "text": "day_name = _localized_day('%A')",
+   "bbox": [
+    53,
+    322,
+    301,
+    337
+   ]
+  },
+  {
+   "text": "day_abbr = _localized_day('%a')",
+   "bbox": [
+    53,
+    340,
+    301,
+    355
+   ]
+  },
+  {
+   "text": "# Full and abbreviated names of months (1-based arrays!!!)",
+   "bbox": [
+    53,
+    376,
+    517,
+    391
+   ]
+  },
+  {
+   "text": "month_name = _localized_month('%B')",
+   "bbox": [
+    53,
+    394,
+    333,
+    408
+   ]
+  },
+  {
+   "text": "month_abbr = _localized_month('%b')",
+   "bbox": [
+    53,
+    412,
+    333,
+    426
+   ]
+  },
+  {
+   "text": "def isleap(year):",
+   "bbox": [
+    53,
+    466,
+    189,
+    481
+   ]
+  },
+  {
+   "text": "    \"\"\"Return True for leap years, False for non-leap years.\"\"\"",
+   "bbox": [
+    53,
+    485,
+    557,
+    499
+   ]
+  },
+  {
+   "text": "    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+   "bbox": [
+    53,
+    502,
+    573,
+    517
+   ]
+  },
+  {
+   "text": "def leapdays(y1, y2):",
+   "bbox": [
+    53,
+    556,
+    221,
+    571
+   ]
+  },
+  {
+   "text": "    \"\"\"Return number of leap years in range [y1, y2).",
+   "bbox": [
+    53,
+    574,
+    477,
+    589
+   ]
+  },
+  {
+   "text": "       Assume y1 <= y2.\"\"\"",
+   "bbox": [
+    53,
+    593,
+    261,
+    607
+   ]
+  },
+  {
+   "text": "    y1 -= 1",
+   "bbox": [
+    53,
+    611,
+    141,
+    625
+   ]
+  },
+  {
+   "text": "    y2 -= 1",
+   "bbox": [
+    53,
+    629,
+    141,
+    643
+   ]
+  },
+  {
+   "text": "    return (y2//4 - y1//4) - (y2//100 - y1//100) + (y2//400 - y1//400)",
+   "bbox": [
+    53,
+    646,
+    613,
+    661
+   ]
+  },
+  {
+   "text": "def weekday(year, month, day):",
+   "bbox": [
+    53,
+    700,
+    293,
+    715
+   ]
+  },
+  {
+   "text": "    \"\"\"Return weekday (0-6 ~ Mon-Sun) for year, month (1-12), day (1-31).\"\"\"",
+   "bbox": [
+    53,
+    718,
+    661,
+    733
+   ]
+  },
+  {
+   "text": "    if not datetime.MINYEAR <= year <= datetime.MAXYEAR:",
+   "bbox": [
+    53,
+    737,
+    501,
+    751
+   ]
+  },
+  {
+   "text": "        year = 2000 + year % 400",
+   "bbox": [
+    53,
+    755,
+    309,
+    769
+   ]
+  },
+  {
+   "text": "    return Day(datetime.date(year, month, day).weekday())",
+   "bbox": [
+    53,
+    772,
+    509,
+    787
+   ]
+  },
+  {
+   "text": "def _validate_month(month):",
+   "bbox": [
+    53,
+    826,
+    269,
+    840
+   ]
+  },
+  {
+   "text": "    if not 1 <= month <= 12:",
+   "bbox": [
+    53,
+    845,
+    277,
+    856
+   ]
+  },
+  {
+   "text": "        raise IllegalMonthError(month)",
+   "bbox": [
+    53,
+    862,
+    357,
+    877
+   ]
+  }
+ ],
+ "text": "    def __init__(self, format):\n        self.format = format\n    def __getitem__(self, i):\n        funcs = self._days[i]\n        if isinstance(i, slice):\n            return [f(self.format) for f in funcs]\n        else:\n            return funcs(self.format)\n    def __len__(self):\n        return 7\n# Full and abbreviated names of weekdays\nday_name = _localized_day('%A')\nday_abbr = _localized_day('%a')\n# Full and abbreviated names of months (1-based arrays!!!)\nmonth_name = _localized_month('%B')\nmonth_abbr = _localized_month('%b')\ndef isleap(year):\n    \"\"\"Return True for leap years, False for non-leap years.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\ndef leapdays(y1, y2):\n    \"\"\"Return number of leap years in range [y1, y2).\n       Assume y1 <= y2.\"\"\"\n    y1 -= 1\n    y2 -= 1\n    return (y2//4 - y1//4) - (y2//100 - y1//100) + (y2//400 - y1//400)\ndef weekday(year, month, day):\n    \"\"\"Return weekday (0-6 ~ Mon-Sun) for year, month (1-12), day (1-31).\"\"\"\n    if not datetime.MINYEAR <= year <= datetime.MAXYEAR:\n        year = 2000 + year % 400\n    return Day(datetime.date(year, month, day).weekday())\ndef _validate_month(month):\n    if not 1 <= month <= 12:\n        raise IllegalMonthError(month)",
+ "page_id": "P2",
+ "screen": "r16x10",
+ "polarity": "dark",
+ "subset": "spot"
+}

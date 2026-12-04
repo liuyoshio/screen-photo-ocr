@@ -1,0 +1,297 @@
+{
+ "theme": "code_light",
+ "res": [
+  1500,
+  1000
+ ],
+ "seed": 7100034,
+ "split": "test",
+ "font": "Supplemental/Courier New.ttf",
+ "font_size": 19,
+ "lines": [
+  {
+   "text": "    def get_filename(self, failobj=None):",
+   "bbox": [
+    50,
+    54,
+    501,
+    72
+   ]
+  },
+  {
+   "text": "        \"\"\"Return the filename associated with the payload if present.",
+   "bbox": [
+    50,
+    80,
+    820,
+    97
+   ]
+  },
+  {
+   "text": "        The filename is extracted from the Content-Disposition header's",
+   "bbox": [
+    50,
+    132,
+    831,
+    149
+   ]
+  },
+  {
+   "text": "        `filename' parameter, and it is unquoted.  If that header is missing",
+   "bbox": [
+    50,
+    158,
+    886,
+    175
+   ]
+  },
+  {
+   "text": "        the `filename' parameter, this method falls back to looking for the",
+   "bbox": [
+    50,
+    184,
+    875,
+    201
+   ]
+  },
+  {
+   "text": "        `name' parameter.",
+   "bbox": [
+    50,
+    211,
+    325,
+    227
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    50,
+    237,
+    171,
+    249
+   ]
+  },
+  {
+   "text": "        missing = object()",
+   "bbox": [
+    50,
+    262,
+    336,
+    279
+   ]
+  },
+  {
+   "text": "        filename = self.get_param('filename', missing, 'content-disposition')",
+   "bbox": [
+    50,
+    288,
+    897,
+    306
+   ]
+  },
+  {
+   "text": "        if filename is missing:",
+   "bbox": [
+    50,
+    314,
+    391,
+    331
+   ]
+  },
+  {
+   "text": "            filename = self.get_param('name', missing, 'content-type')",
+   "bbox": [
+    50,
+    340,
+    820,
+    358
+   ]
+  },
+  {
+   "text": "        if filename is missing:",
+   "bbox": [
+    50,
+    366,
+    391,
+    383
+   ]
+  },
+  {
+   "text": "            return failobj",
+   "bbox": [
+    50,
+    392,
+    336,
+    409
+   ]
+  },
+  {
+   "text": "        return utils.collapse_rfc2231_value(filename).strip()",
+   "bbox": [
+    50,
+    418,
+    721,
+    436
+   ]
+  },
+  {
+   "text": "    def get_boundary(self, failobj=None):",
+   "bbox": [
+    50,
+    470,
+    501,
+    488
+   ]
+  },
+  {
+   "text": "        \"\"\"Return the boundary associated with the payload if present.",
+   "bbox": [
+    50,
+    496,
+    820,
+    513
+   ]
+  },
+  {
+   "text": "        The boundary is extracted from the Content-Type header's `boundary'",
+   "bbox": [
+    50,
+    548,
+    875,
+    565
+   ]
+  },
+  {
+   "text": "        parameter, and it is unquoted.",
+   "bbox": [
+    50,
+    574,
+    468,
+    591
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    50,
+    601,
+    171,
+    613
+   ]
+  },
+  {
+   "text": "        missing = object()",
+   "bbox": [
+    50,
+    626,
+    336,
+    643
+   ]
+  },
+  {
+   "text": "        boundary = self.get_param('boundary', missing)",
+   "bbox": [
+    50,
+    652,
+    644,
+    670
+   ]
+  },
+  {
+   "text": "        if boundary is missing:",
+   "bbox": [
+    50,
+    678,
+    391,
+    695
+   ]
+  },
+  {
+   "text": "            return failobj",
+   "bbox": [
+    50,
+    704,
+    336,
+    721
+   ]
+  },
+  {
+   "text": "        # RFC 2046 says that boundaries may begin but not end in w/s",
+   "bbox": [
+    50,
+    730,
+    798,
+    747
+   ]
+  },
+  {
+   "text": "        return utils.collapse_rfc2231_value(boundary).rstrip()",
+   "bbox": [
+    50,
+    756,
+    732,
+    774
+   ]
+  },
+  {
+   "text": "    def set_boundary(self, boundary):",
+   "bbox": [
+    50,
+    809,
+    457,
+    826
+   ]
+  },
+  {
+   "text": "        \"\"\"Set the boundary parameter in Content-Type to 'boundary'.",
+   "bbox": [
+    50,
+    834,
+    798,
+    851
+   ]
+  },
+  {
+   "text": "        This is subtly different than deleting the Content-Type header and",
+   "bbox": [
+    50,
+    886,
+    865,
+    903
+   ]
+  },
+  {
+   "text": "        adding a new one with a new boundary parameter via add_header().  The",
+   "bbox": [
+    50,
+    912,
+    897,
+    930
+   ]
+  },
+  {
+   "text": "        main difference is that using the set_boundary() method preserves the",
+   "bbox": [
+    50,
+    938,
+    897,
+    956
+   ]
+  },
+  {
+   "text": "        order of the Content-Type header in the original message.",
+   "bbox": [
+    50,
+    964,
+    765,
+    981
+   ]
+  }
+ ],
+ "text": "    def get_filename(self, failobj=None):\n        \"\"\"Return the filename associated with the payload if present.\n        The filename is extracted from the Content-Disposition header's\n        `filename' parameter, and it is unquoted.  If that header is missing\n        the `filename' parameter, this method falls back to looking for the\n        `name' parameter.\n        \"\"\"\n        missing = object()\n        filename = self.get_param('filename', missing, 'content-disposition')\n        if filename is missing:\n            filename = self.get_param('name', missing, 'content-type')\n        if filename is missing:\n            return failobj\n        return utils.collapse_rfc2231_value(filename).strip()\n    def get_boundary(self, failobj=None):\n        \"\"\"Return the boundary associated with the payload if present.\n        The boundary is extracted from the Content-Type header's `boundary'\n        parameter, and it is unquoted.\n        \"\"\"\n        missing = object()\n        boundary = self.get_param('boundary', missing)\n        if boundary is missing:\n            return failobj\n        # RFC 2046 says that boundaries may begin but not end in w/s\n        return utils.collapse_rfc2231_value(boundary).rstrip()\n    def set_boundary(self, boundary):\n        \"\"\"Set the boundary parameter in Content-Type to 'boundary'.\n        This is subtly different than deleting the Content-Type header and\n        adding a new one with a new boundary parameter via add_header().  The\n        main difference is that using the set_boundary() method preserves the\n        order of the Content-Type header in the original message.",
+ "page_id": "P25",
+ "screen": "r3x2",
+ "polarity": "light",
+ "subset": "evaluation"
+}

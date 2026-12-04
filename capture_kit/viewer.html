@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Capture pages</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: -apple-system, Helvetica, Arial, sans-serif; }
+  #page { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+  #tag { position: fixed; right: 16px; bottom: 12px; padding: 6px 12px; border-radius: 6px; background: rgba(255, 140, 0, .92);
+         color: #000; font: 600 22px/1 -apple-system, Helvetica, Arial, sans-serif; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  #tag.on { opacity: 1; }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #111; color: #eee; }
+  #start .box { max-width: 640px; padding: 28px 32px; border: 1px solid #444; border-radius: 12px; line-height: 1.5; font-size: 16px; }
+  #start h1 { margin: 0 0 8px; font-size: 22px; }
+  #start select, #start button { font-size: 16px; padding: 6px 10px; margin: 4px 0; }
+  #start kbd { border: 1px solid #666; border-radius: 4px; padding: 0 5px; font-size: 14px; }
+  .muted { color: #aaa; font-size: 14px; }
+  body.running { cursor: none; }
+</style>
+</head>
+<body>
+<img id="page" alt="">
+<div id="tag"></div>
+<div id="start"><div class="box">
+  <h1>ECE 253 capture pages</h1>
+  <div>Your screen: <b id="aspect"></b>. Page shape:
+    <select id="shape"></select></div>
+  <div>First page: <select id="first"></select></div>
+  <p class="muted">Pick the shape closest to your screen's aspect ratio (the closest one is preselected).
+    Keys while showing: <kbd>←</kbd>/<kbd>→</kbd> or click to change page, <kbd>F</kbd> full screen,
+    <kbd>I</kbd> show the page id again, <kbd>Esc</kbd> back here. The page id appears for 1.5 s after each
+    change: take the photo after it has gone.</p>
+  <button id="go">Start (full screen)</button>
+</div></div>
+<script src="pages/manifest.js"></script>
+<script>
+(function () {
+  var pages = window.PAGES || {};
+  var shapes = Object.keys(pages);
+  var sel = document.getElementById('shape'), first = document.getElementById('first');
+  var img = document.getElementById('page'), tag = document.getElementById('tag'), start = document.getElementById('start');
+  var ratio = screen.width / screen.height;
+  document.getElementById('aspect').textContent = screen.width + ' x ' + screen.height + ' (aspect ' + ratio.toFixed(2) + ')';
+  var best = shapes[0], bestErr = 1e9;
+  shapes.forEach(function (s) {
+    var r = pages[s].res, err = Math.abs(Math.log(r[0] / r[1] / ratio));
+    if (err < bestErr) { bestErr = err; best = s; }
+    var o = document.createElement('option');
+    o.value = s; o.textContent = s + '  (' + r[0] + ' x ' + r[1] + ', aspect ' + (r[0] / r[1]).toFixed(2) + ')';
+    sel.appendChild(o);
+  });
+  sel.value = best;
+  function fillFirst() {
+    first.innerHTML = '';
+    pages[sel.value].pages.forEach(function (p) {
+      var o = document.createElement('option'); o.value = p; o.textContent = p; first.appendChild(o);
+    });
+  }
+  fillFirst();
+  sel.onchange = fillFirst;
+  var list = [], i = 0, hideTimer = null;
+  function show() {
+    var id = list[i];
+    img.src = 'pages/' + sel.value + '/' + id + '.png';
+    tag.textContent = id;
+    tag.classList.add('on');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { tag.classList.remove('on'); }, 1500);
+  }
+  function go() {
+    list = pages[sel.value].pages;
+    i = Math.max(0, list.indexOf(first.value));
+    start.style.display = 'none';
+    document.body.classList.add('running');
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+    show();
+  }
+  document.getElementById('go').onclick = go;
+  function step(d) { if (!list.length) return; i = (i + d + list.length) % list.length; show(); }
+  img.onclick = function () { step(1); };
+  document.addEventListener('keydown', function (e) {
+    if (start.style.display !== 'none') { if (e.key === 'Enter') go(); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') step(1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') step(-1);
+    else if (e.key === 'f' || e.key === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+    else if (e.key === 'i' || e.key === 'I') show();
+    else if (e.key === 'Escape') { start.style.display = 'flex'; document.body.classList.remove('running'); first.value = list[i]; }
+  });
+})();
+</script>
+</body>
+</html>

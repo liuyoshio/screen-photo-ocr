@@ -1,0 +1,171 @@
+{
+ "theme": "doc_light",
+ "res": [
+  1500,
+  1000
+ ],
+ "seed": 7000000,
+ "split": "test",
+ "font": "Supplemental/Georgia.ttf",
+ "font_size": 17,
+ "lines": [
+  {
+   "text": "Encode bytes using the URL- and",
+   "bbox": [
+    105,
+    95,
+    459,
+    118
+   ]
+  },
+  {
+   "text": "Argument s is a bytes-like object to encode. The result is returned as abytes object. The alphabet uses '-' instead of '+' and '_' instead of'/'.",
+   "bbox": [
+    104,
+    142,
+    1135,
+    159
+   ]
+  },
+  {
+   "text": "new(name, data=b'', **kwargs) - returns a new hash object implementing the given hash function; initializing the hash using the given binary data.",
+   "bbox": [
+    105,
+    181,
+    1210,
+    198
+   ]
+  },
+  {
+   "text": "Named constructor functions are also available, these are fasterthan using new(name):",
+   "bbox": [
+    105,
+    220,
+    757,
+    237
+   ]
+  },
+  {
+   "text": "More algorithms may be available on your platform but the above are guaranteedto exist. See the algorithms_guaranteed and algorithms_available attributesto find out",
+   "bbox": [
+    105,
+    259,
+    1372,
+    276
+   ]
+  },
+  {
+   "text": "what algorithm names can be passed to new().",
+   "bbox": [
+    104,
+    285,
+    454,
+    302
+   ]
+  },
+  {
+   "text": "NOTE: If you want the adler32 or crc32 hash functions they are available inthe zlib module.",
+   "bbox": [
+    105,
+    324,
+    796,
+    341
+   ]
+  },
+  {
+   "text": "Choose your hash function wisely. Some have known collision weaknesses.sha384 and sha512 will be slow on 32 bit platforms.",
+   "bbox": [
+    105,
+    363,
+    1052,
+    380
+   ]
+  },
+  {
+   "text": "Hash objects have these methods: - update(data): Update the hash object with the bytes in data. Repeated calls are equivalent to a single call with the concatenation of all",
+   "bbox": [
+    105,
+    402,
+    1379,
+    419
+   ]
+  },
+  {
+   "text": "the arguments. - digest(): Return the digest of the bytes passed to the update() method so far as a bytes object. - hexdigest(): Like digest() except the digest is returned as a",
+   "bbox": [
+    105,
+    428,
+    1378,
+    445
+   ]
+  },
+  {
+   "text": "string of double length, containing only hexadecimal digits. - copy(): Return a copy (clone) of the hash object. This can be used to efficiently compute the digests of datas",
+   "bbox": [
+    105,
+    454,
+    1371,
+    471
+   ]
+  },
+  {
+   "text": "that share a common initial substring.",
+   "bbox": [
+    105,
+    480,
+    393,
+    497
+   ]
+  },
+  {
+   "text": "For example, to obtain the digest of the byte string 'Nobody inspects thespammish repetition':",
+   "bbox": [
+    105,
+    519,
+    809,
+    536
+   ]
+  },
+  {
+   "text": "Hash the contents of a file-like object. Returns a digest object.",
+   "bbox": [
+    105,
+    558,
+    570,
+    575
+   ]
+  },
+  {
+   "text": "*fileobj* must be a file-like object opened for reading in binary mode.It accepts file objects from open(), io.BytesIO(), and SocketIO objects.The function may bypass",
+   "bbox": [
+    105,
+    597,
+    1341,
+    614
+   ]
+  },
+  {
+   "text": "Python's I/O and use the file descriptor *fileno*directly.",
+   "bbox": [
+    105,
+    623,
+    525,
+    640
+   ]
+  },
+  {
+   "text": "*digest* must either be a hash algorithm name as a *str*, a hashconstructor, or a callable that returns a hash object.",
+   "bbox": [
+    105,
+    662,
+    977,
+    679
+   ]
+  }
+ ],
+ "text": "Encode bytes using the URL- and\nArgument s is a bytes-like object to encode. The result is returned as abytes object. The alphabet uses '-' instead of '+' and '_' instead of'/'.\nnew(name, data=b'', **kwargs) - returns a new hash object implementing the given hash function; initializing the hash using the given binary data.\nNamed constructor functions are also available, these are fasterthan using new(name):\nMore algorithms may be available on your platform but the above are guaranteedto exist. See the algorithms_guaranteed and algorithms_available attributesto find out\nwhat algorithm names can be passed to new().\nNOTE: If you want the adler32 or crc32 hash functions they are available inthe zlib module.\nChoose your hash function wisely. Some have known collision weaknesses.sha384 and sha512 will be slow on 32 bit platforms.\nHash objects have these methods: - update(data): Update the hash object with the bytes in data. Repeated calls are equivalent to a single call with the concatenation of all\nthe arguments. - digest(): Return the digest of the bytes passed to the update() method so far as a bytes object. - hexdigest(): Like digest() except the digest is returned as a\nstring of double length, containing only hexadecimal digits. - copy(): Return a copy (clone) of the hash object. This can be used to efficiently compute the digests of datas\nthat share a common initial substring.\nFor example, to obtain the digest of the byte string 'Nobody inspects thespammish repetition':\nHash the contents of a file-like object. Returns a digest object.\n*fileobj* must be a file-like object opened for reading in binary mode.It accepts file objects from open(), io.BytesIO(), and SocketIO objects.The function may bypass\nPython's I/O and use the file descriptor *fileno*directly.\n*digest* must either be a hash algorithm name as a *str*, a hashconstructor, or a callable that returns a hash object.",
+ "page_id": "P1",
+ "screen": "r3x2",
+ "polarity": "light",
+ "subset": "spot"
+}

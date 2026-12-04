@@ -1,0 +1,333 @@
+{
+ "theme": "code_dark",
+ "res": [
+  1500,
+  1000
+ ],
+ "seed": 7100007,
+ "split": "test",
+ "font": "Supplemental/Courier New.ttf",
+ "font_size": 18,
+ "lines": [
+  {
+   "text": "    def _pprint_tuple(self, object, stream, indent, allowance, context, level):",
+   "bbox": [
+    272,
+    53,
+    1141,
+    70
+   ]
+  },
+  {
+   "text": "        stream.write('(')",
+   "bbox": [
+    272,
+    77,
+    547,
+    91
+   ]
+  },
+  {
+   "text": "        endchar = ',)' if len(object) == 1 else ')'",
+   "bbox": [
+    272,
+    101,
+    833,
+    116
+   ]
+  },
+  {
+   "text": "        self._format_items(object, stream, indent, allowance + len(endchar),",
+   "bbox": [
+    272,
+    125,
+    1108,
+    142
+   ]
+  },
+  {
+   "text": "                           context, level)",
+   "bbox": [
+    272,
+    150,
+    734,
+    164
+   ]
+  },
+  {
+   "text": "        stream.write(endchar)",
+   "bbox": [
+    272,
+    173,
+    591,
+    187
+   ]
+  },
+  {
+   "text": "    _dispatch[tuple.__repr__] = _pprint_tuple",
+   "bbox": [
+    272,
+    221,
+    767,
+    238
+   ]
+  },
+  {
+   "text": "    def _pprint_set(self, object, stream, indent, allowance, context, level):",
+   "bbox": [
+    272,
+    269,
+    1119,
+    286
+   ]
+  },
+  {
+   "text": "        if not len(object):",
+   "bbox": [
+    272,
+    293,
+    569,
+    308
+   ]
+  },
+  {
+   "text": "            stream.write(repr(object))",
+   "bbox": [
+    272,
+    317,
+    690,
+    332
+   ]
+  },
+  {
+   "text": "            return",
+   "bbox": [
+    272,
+    343,
+    470,
+    353
+   ]
+  },
+  {
+   "text": "        typ = object.__class__",
+   "bbox": [
+    272,
+    365,
+    602,
+    382
+   ]
+  },
+  {
+   "text": "        if typ is set:",
+   "bbox": [
+    272,
+    389,
+    514,
+    404
+   ]
+  },
+  {
+   "text": "            stream.write('{')",
+   "bbox": [
+    272,
+    413,
+    591,
+    427
+   ]
+  },
+  {
+   "text": "            endchar = '}'",
+   "bbox": [
+    272,
+    438,
+    547,
+    451
+   ]
+  },
+  {
+   "text": "        else:",
+   "bbox": [
+    272,
+    462,
+    415,
+    473
+   ]
+  },
+  {
+   "text": "            stream.write(typ.__name__ + '({')",
+   "bbox": [
+    272,
+    485,
+    767,
+    502
+   ]
+  },
+  {
+   "text": "            endchar = '})'",
+   "bbox": [
+    272,
+    510,
+    558,
+    523
+   ]
+  },
+  {
+   "text": "            indent += len(typ.__name__) + 1",
+   "bbox": [
+    272,
+    533,
+    745,
+    550
+   ]
+  },
+  {
+   "text": "        object = sorted(object, key=_safe_key)",
+   "bbox": [
+    272,
+    557,
+    778,
+    574
+   ]
+  },
+  {
+   "text": "        self._format_items(object, stream, indent, allowance + len(endchar),",
+   "bbox": [
+    272,
+    581,
+    1108,
+    598
+   ]
+  },
+  {
+   "text": "                           context, level)",
+   "bbox": [
+    272,
+    606,
+    734,
+    620
+   ]
+  },
+  {
+   "text": "        stream.write(endchar)",
+   "bbox": [
+    272,
+    629,
+    591,
+    643
+   ]
+  },
+  {
+   "text": "    _dispatch[set.__repr__] = _pprint_set",
+   "bbox": [
+    272,
+    677,
+    723,
+    694
+   ]
+  },
+  {
+   "text": "    _dispatch[frozenset.__repr__] = _pprint_set",
+   "bbox": [
+    272,
+    701,
+    789,
+    718
+   ]
+  },
+  {
+   "text": "    def _pprint_str(self, object, stream, indent, allowance, context, level):",
+   "bbox": [
+    272,
+    749,
+    1119,
+    766
+   ]
+  },
+  {
+   "text": "        write = stream.write",
+   "bbox": [
+    272,
+    773,
+    580,
+    785
+   ]
+  },
+  {
+   "text": "        if not len(object):",
+   "bbox": [
+    272,
+    797,
+    569,
+    812
+   ]
+  },
+  {
+   "text": "            write(repr(object))",
+   "bbox": [
+    272,
+    821,
+    613,
+    836
+   ]
+  },
+  {
+   "text": "            return",
+   "bbox": [
+    272,
+    847,
+    470,
+    857
+   ]
+  },
+  {
+   "text": "        chunks = []",
+   "bbox": [
+    272,
+    870,
+    481,
+    883
+   ]
+  },
+  {
+   "text": "        lines = object.splitlines(True)",
+   "bbox": [
+    272,
+    893,
+    701,
+    908
+   ]
+  },
+  {
+   "text": "        if level == 1:",
+   "bbox": [
+    272,
+    917,
+    514,
+    929
+   ]
+  },
+  {
+   "text": "            indent += 1",
+   "bbox": [
+    272,
+    941,
+    525,
+    953
+   ]
+  },
+  {
+   "text": "            allowance += 1",
+   "bbox": [
+    272,
+    966,
+    558,
+    977
+   ]
+  }
+ ],
+ "text": "    def _pprint_tuple(self, object, stream, indent, allowance, context, level):\n        stream.write('(')\n        endchar = ',)' if len(object) == 1 else ')'\n        self._format_items(object, stream, indent, allowance + len(endchar),\n                           context, level)\n        stream.write(endchar)\n    _dispatch[tuple.__repr__] = _pprint_tuple\n    def _pprint_set(self, object, stream, indent, allowance, context, level):\n        if not len(object):\n            stream.write(repr(object))\n            return\n        typ = object.__class__\n        if typ is set:\n            stream.write('{')\n            endchar = '}'\n        else:\n            stream.write(typ.__name__ + '({')\n            endchar = '})'\n            indent += len(typ.__name__) + 1\n        object = sorted(object, key=_safe_key)\n        self._format_items(object, stream, indent, allowance + len(endchar),\n                           context, level)\n        stream.write(endchar)\n    _dispatch[set.__repr__] = _pprint_set\n    _dispatch[frozenset.__repr__] = _pprint_set\n    def _pprint_str(self, object, stream, indent, allowance, context, level):\n        write = stream.write\n        if not len(object):\n            write(repr(object))\n            return\n        chunks = []\n        lines = object.splitlines(True)\n        if level == 1:\n            indent += 1\n            allowance += 1",
+ "page_id": "P08",
+ "screen": "r3x2",
+ "polarity": "dark",
+ "subset": "evaluation"
+}

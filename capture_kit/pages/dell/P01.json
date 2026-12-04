@@ -1,0 +1,180 @@
+{
+ "theme": "doc_light",
+ "res": [
+  1600,
+  900
+ ],
+ "seed": 7100000,
+ "split": "test",
+ "font": "Supplemental/Georgia.ttf",
+ "font_size": 22,
+ "lines": [
+  {
+   "text": "The unidiff format",
+   "bbox": [
+    81,
+    83,
+    333,
+    106
+   ]
+  },
+  {
+   "text": "This is an implementation of decimal floating-point arithmetic based onthe General Decimal Arithmetic Specification:",
+   "bbox": [
+    81,
+    143,
+    1222,
+    165
+   ]
+  },
+  {
+   "text": "Decimal floating point has finite precision with arbitrarily large bounds.",
+   "bbox": [
+    81,
+    192,
+    774,
+    214
+   ]
+  },
+  {
+   "text": "The purpose of this module is to support arithmetic using familiar\"schoolhouse\" rules and to avoid some of the tricky representationissues",
+   "bbox": [
+    81,
+    241,
+    1431,
+    263
+   ]
+  },
+  {
+   "text": "associated with binary floating point. The package is especiallyuseful for financial applications or for contexts where users haveexpectations that are",
+   "bbox": [
+    81,
+    274,
+    1519,
+    296
+   ]
+  },
+  {
+   "text": "at odds with binary floating point (for instance,in binary floating point, 1.00 % 0.1 gives 0.09999999999999995 insteadof 0.0; Decimal('1.00') %",
+   "bbox": [
+    81,
+    307,
+    1474,
+    329
+   ]
+  },
+  {
+   "text": "Decimal('0.1') returns the expectedDecimal('0.00')).",
+   "bbox": [
+    81,
+    340,
+    590,
+    362
+   ]
+  },
+  {
+   "text": "The context affects almost all operations and controls rounding,Over/Underflow, raising of exceptions and much more. A new contextcan be",
+   "bbox": [
+    81,
+    389,
+    1444,
+    411
+   ]
+  },
+  {
+   "text": "constructed as follows:",
+   "bbox": [
+    81,
+    422,
+    305,
+    439
+   ]
+  },
+  {
+   "text": "Construct a new Decimal object. 'value' can be an integer, string, tuple,or another Decimal object. If no value is given, return Decimal('0').",
+   "bbox": [
+    81,
+    471,
+    1413,
+    493
+   ]
+  },
+  {
+   "text": "Thecontext does not affect the conversion and is only passed to determine ifthe InvalidOperation trap is active.",
+   "bbox": [
+    81,
+    504,
+    1161,
+    526
+   ]
+  },
+  {
+   "text": "In the two-argument form of the constructor, Fraction(8, 6) willproduce a rational number equivalent to 4/3. Both arguments mustbe Rational. The",
+   "bbox": [
+    81,
+    553,
+    1513,
+    575
+   ]
+  },
+  {
+   "text": "numerator defaults to 0 and the denominatordefaults to 1 so that Fraction(3) == 3 and Fraction() == 0.",
+   "bbox": [
+    81,
+    586,
+    1083,
+    607
+   ]
+  },
+  {
+   "text": "Round a rational number to the nearest multiple of a given power of 10.",
+   "bbox": [
+    81,
+    635,
+    774,
+    657
+   ]
+  },
+  {
+   "text": "Rounds the rational number n/d to the nearest integer multiple of10**exponent, rounding to the nearest even integer multiple in the case ofa tie.",
+   "bbox": [
+    81,
+    684,
+    1490,
+    706
+   ]
+  },
+  {
+   "text": "Returns a pair (sign: bool, significand: int) representing therounded value (-1)**sign * significand * 10**exponent.",
+   "bbox": [
+    81,
+    717,
+    1184,
+    739
+   ]
+  },
+  {
+   "text": "If no_neg_zero is true, then the returned sign will always be False whenthe significand is zero. Otherwise, the sign reflects the sign of theinput.",
+   "bbox": [
+    81,
+    766,
+    1469,
+    788
+   ]
+  },
+  {
+   "text": "d must be positive, but n and d need not be relatively prime.",
+   "bbox": [
+    81,
+    815,
+    664,
+    837
+   ]
+  }
+ ],
+ "text": "The unidiff format\nThis is an implementation of decimal floating-point arithmetic based onthe General Decimal Arithmetic Specification:\nDecimal floating point has finite precision with arbitrarily large bounds.\nThe purpose of this module is to support arithmetic using familiar\"schoolhouse\" rules and to avoid some of the tricky representationissues\nassociated with binary floating point. The package is especiallyuseful for financial applications or for contexts where users haveexpectations that are\nat odds with binary floating point (for instance,in binary floating point, 1.00 % 0.1 gives 0.09999999999999995 insteadof 0.0; Decimal('1.00') %\nDecimal('0.1') returns the expectedDecimal('0.00')).\nThe context affects almost all operations and controls rounding,Over/Underflow, raising of exceptions and much more. A new contextcan be\nconstructed as follows:\nConstruct a new Decimal object. 'value' can be an integer, string, tuple,or another Decimal object. If no value is given, return Decimal('0').\nThecontext does not affect the conversion and is only passed to determine ifthe InvalidOperation trap is active.\nIn the two-argument form of the constructor, Fraction(8, 6) willproduce a rational number equivalent to 4/3. Both arguments mustbe Rational. The\nnumerator defaults to 0 and the denominatordefaults to 1 so that Fraction(3) == 3 and Fraction() == 0.\nRound a rational number to the nearest multiple of a given power of 10.\nRounds the rational number n/d to the nearest integer multiple of10**exponent, rounding to the nearest even integer multiple in the case ofa tie.\nReturns a pair (sign: bool, significand: int) representing therounded value (-1)**sign * significand * 10**exponent.\nIf no_neg_zero is true, then the returned sign will always be False whenthe significand is zero. Otherwise, the sign reflects the sign of theinput.\nd must be positive, but n and d need not be relatively prime.",
+ "page_id": "P01",
+ "screen": "dell",
+ "polarity": "light",
+ "subset": "tuning"
+}

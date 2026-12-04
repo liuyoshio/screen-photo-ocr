@@ -1,0 +1,126 @@
+{
+ "theme": "slide",
+ "res": [
+  1440,
+  900
+ ],
+ "seed": 7100025,
+ "split": "test",
+ "font": "Supplemental/Georgia.ttf",
+ "font_size": 35,
+ "lines": [
+  {
+   "text": "Set a profile function for all",
+   "bbox": [
+    80,
+    35,
+    682,
+    84
+   ]
+  },
+  {
+   "text": "The func will be passed to sys.setprofile() for each thread, before itsrun() method",
+   "bbox": [
+    120,
+    127,
+    1359,
+    161
+   ]
+  },
+  {
+   "text": "is called.",
+   "bbox": [
+    120,
+    176,
+    253,
+    202
+   ]
+  },
+  {
+   "text": "Set a profile function for all threads started from the threading moduleand all",
+   "bbox": [
+    120,
+    249,
+    1308,
+    283
+   ]
+  },
+  {
+   "text": "Python threads that are currently executing.",
+   "bbox": [
+    120,
+    298,
+    796,
+    332
+   ]
+  },
+  {
+   "text": "The func will be passed to sys.setprofile() for each thread, before itsrun() method",
+   "bbox": [
+    120,
+    371,
+    1359,
+    405
+   ]
+  },
+  {
+   "text": "is called.",
+   "bbox": [
+    120,
+    420,
+    253,
+    446
+   ]
+  },
+  {
+   "text": "Set a trace function for all threads started from the threading module.",
+   "bbox": [
+    120,
+    493,
+    1188,
+    527
+   ]
+  },
+  {
+   "text": "The func will be passed to sys.settrace() for each thread, before its run()method",
+   "bbox": [
+    120,
+    566,
+    1335,
+    600
+   ]
+  },
+  {
+   "text": "is called.",
+   "bbox": [
+    120,
+    615,
+    253,
+    641
+   ]
+  },
+  {
+   "text": "Set a trace function for all threads started from the threading moduleand all",
+   "bbox": [
+    120,
+    688,
+    1284,
+    722
+   ]
+  },
+  {
+   "text": "Python threads that are currently executing.",
+   "bbox": [
+    120,
+    737,
+    796,
+    771
+   ]
+  }
+ ],
+ "text": "Set a profile function for all\nThe func will be passed to sys.setprofile() for each thread, before itsrun() method\nis called.\nSet a profile function for all threads started from the threading moduleand all\nPython threads that are currently executing.\nThe func will be passed to sys.setprofile() for each thread, before itsrun() method\nis called.\nSet a trace function for all threads started from the threading module.\nThe func will be passed to sys.settrace() for each thread, before its run()method\nis called.\nSet a trace function for all threads started from the threading moduleand all\nPython threads that are currently executing.",
+ "page_id": "P18",
+ "screen": "r16x10",
+ "polarity": "dark",
+ "subset": "evaluation"
+}

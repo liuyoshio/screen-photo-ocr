@@ -1,0 +1,324 @@
+{
+ "theme": "terminal",
+ "res": [
+  1440,
+  900
+ ],
+ "seed": 7100012,
+ "split": "test",
+ "font": "Supplemental/Courier New.ttf",
+ "font_size": 16,
+ "lines": [
+  {
+   "text": "user@devbox:~/app$ tail -n 40 logs/server.log",
+   "bbox": [
+    28,
+    58,
+    478,
+    72
+   ]
+  },
+  {
+   "text": "04:31:29 ERROR [backup] queue ingest gamma refund export id=84000 took 193ms",
+   "bbox": [
+    28,
+    82,
+    788,
+    96
+   ]
+  },
+  {
+   "text": "00:03:59 INFO [backup] invoice cache id=39951 took 23ms",
+   "bbox": [
+    28,
+    106,
+    578,
+    120
+   ]
+  },
+  {
+   "text": "12:02:09 ERROR [client] queue gamma id=45964 took 467ms",
+   "bbox": [
+    28,
+    130,
+    578,
+    144
+   ]
+  },
+  {
+   "text": "22:23:03 DEBUG [server] server gamma delta session ingest id=26804 took 783ms",
+   "bbox": [
+    28,
+    154,
+    798,
+    168
+   ]
+  },
+  {
+   "text": "09:34:22 INFO [token] alpha user id=72343 took 428ms",
+   "bbox": [
+    28,
+    178,
+    548,
+    192
+   ]
+  },
+  {
+   "text": "14:15:58 DEBUG [server] backup ingest id=98233 took 539ms",
+   "bbox": [
+    28,
+    202,
+    598,
+    216
+   ]
+  },
+  {
+   "text": "07:05:47 WARN [worker] alpha delta server id=9520 took 196ms",
+   "bbox": [
+    28,
+    226,
+    628,
+    240
+   ]
+  },
+  {
+   "text": "20:56:30 WARN [token] session refund id=77411 took 474ms",
+   "bbox": [
+    28,
+    250,
+    588,
+    263
+   ]
+  },
+  {
+   "text": "07:53:29 WARN [worker] beta backup beta delta id=84420 took 455ms",
+   "bbox": [
+    28,
+    274,
+    678,
+    288
+   ]
+  },
+  {
+   "text": "14:52:24 WARN [token] session cache delta user queue id=12931 took 644ms",
+   "bbox": [
+    28,
+    298,
+    748,
+    312
+   ]
+  },
+  {
+   "text": "11:33:52 INFO [upload] backup server alpha id=71289 took 599ms",
+   "bbox": [
+    28,
+    322,
+    648,
+    336
+   ]
+  },
+  {
+   "text": "07:33:41 INFO [beta] export ingest client id=36460 took 660ms",
+   "bbox": [
+    28,
+    346,
+    638,
+    360
+   ]
+  },
+  {
+   "text": "07:49:00 ERROR [beta] delta invoice refund backup beta id=5762 took 361ms",
+   "bbox": [
+    28,
+    370,
+    758,
+    384
+   ]
+  },
+  {
+   "text": "23:25:09 INFO [alpha] alpha worker session delta id=68246 took 133ms",
+   "bbox": [
+    28,
+    394,
+    708,
+    408
+   ]
+  },
+  {
+   "text": "03:36:18 WARN [session] server report server id=96522 took 79ms",
+   "bbox": [
+    28,
+    418,
+    658,
+    432
+   ]
+  },
+  {
+   "text": "12:31:42 INFO [token] server cache delta beta id=88270 took 108ms",
+   "bbox": [
+    28,
+    442,
+    678,
+    455
+   ]
+  },
+  {
+   "text": "23:39:17 INFO [worker] ingest upload id=814 took 520ms",
+   "bbox": [
+    28,
+    466,
+    568,
+    480
+   ]
+  },
+  {
+   "text": "21:13:15 DEBUG [refund] alpha queue delta delta order id=74888 took 387ms",
+   "bbox": [
+    28,
+    490,
+    758,
+    504
+   ]
+  },
+  {
+   "text": "05:21:30 INFO [gamma] export invoice export user server id=97050 took 798ms",
+   "bbox": [
+    28,
+    514,
+    778,
+    528
+   ]
+  },
+  {
+   "text": "06:32:19 WARN [refund] report queue backup delta id=45717 took 114ms",
+   "bbox": [
+    28,
+    538,
+    708,
+    552
+   ]
+  },
+  {
+   "text": "08:05:58 INFO [token] export gamma id=91416 took 833ms",
+   "bbox": [
+    28,
+    562,
+    568,
+    576
+   ]
+  },
+  {
+   "text": "19:26:26 INFO [beta] worker gamma id=91452 took 28ms",
+   "bbox": [
+    28,
+    586,
+    548,
+    600
+   ]
+  },
+  {
+   "text": "20:54:26 ERROR [gamma] refund export id=5734 took 700ms",
+   "bbox": [
+    28,
+    610,
+    578,
+    624
+   ]
+  },
+  {
+   "text": "07:33:45 WARN [gamma] alpha ingest id=54186 took 662ms",
+   "bbox": [
+    28,
+    634,
+    568,
+    648
+   ]
+  },
+  {
+   "text": "15:52:00 DEBUG [gamma] alpha client ingest id=35049 took 461ms",
+   "bbox": [
+    28,
+    658,
+    648,
+    672
+   ]
+  },
+  {
+   "text": "17:42:11 INFO [delta] backup export report id=38231 took 285ms",
+   "bbox": [
+    28,
+    682,
+    648,
+    696
+   ]
+  },
+  {
+   "text": "10:38:40 ERROR [worker] invoice beta token refund export id=82247 took 224ms",
+   "bbox": [
+    28,
+    706,
+    788,
+    720
+   ]
+  },
+  {
+   "text": "03:29:31 DEBUG [worker] gamma worker backup delta id=26703 took 229ms",
+   "bbox": [
+    28,
+    730,
+    718,
+    744
+   ]
+  },
+  {
+   "text": "08:35:22 INFO [session] backup delta export export alpha id=48601 took 517ms",
+   "bbox": [
+    28,
+    754,
+    788,
+    768
+   ]
+  },
+  {
+   "text": "16:32:05 WARN [session] gamma invoice id=80039 took 829ms",
+   "bbox": [
+    28,
+    778,
+    598,
+    792
+   ]
+  },
+  {
+   "text": "18:46:22 DEBUG [delta] export user id=31318 took 311ms",
+   "bbox": [
+    28,
+    802,
+    568,
+    816
+   ]
+  },
+  {
+   "text": "02:39:05 DEBUG [order] invoice refund session gamma queue id=90219 took 837ms",
+   "bbox": [
+    28,
+    826,
+    798,
+    840
+   ]
+  },
+  {
+   "text": "01:28:31 DEBUG [beta] alpha queue export beta id=91221 took 740ms",
+   "bbox": [
+    28,
+    850,
+    678,
+    864
+   ]
+  }
+ ],
+ "text": "user@devbox:~/app$ tail -n 40 logs/server.log\n04:31:29 ERROR [backup] queue ingest gamma refund export id=84000 took 193ms\n00:03:59 INFO [backup] invoice cache id=39951 took 23ms\n12:02:09 ERROR [client] queue gamma id=45964 took 467ms\n22:23:03 DEBUG [server] server gamma delta session ingest id=26804 took 783ms\n09:34:22 INFO [token] alpha user id=72343 took 428ms\n14:15:58 DEBUG [server] backup ingest id=98233 took 539ms\n07:05:47 WARN [worker] alpha delta server id=9520 took 196ms\n20:56:30 WARN [token] session refund id=77411 took 474ms\n07:53:29 WARN [worker] beta backup beta delta id=84420 took 455ms\n14:52:24 WARN [token] session cache delta user queue id=12931 took 644ms\n11:33:52 INFO [upload] backup server alpha id=71289 took 599ms\n07:33:41 INFO [beta] export ingest client id=36460 took 660ms\n07:49:00 ERROR [beta] delta invoice refund backup beta id=5762 took 361ms\n23:25:09 INFO [alpha] alpha worker session delta id=68246 took 133ms\n03:36:18 WARN [session] server report server id=96522 took 79ms\n12:31:42 INFO [token] server cache delta beta id=88270 took 108ms\n23:39:17 INFO [worker] ingest upload id=814 took 520ms\n21:13:15 DEBUG [refund] alpha queue delta delta order id=74888 took 387ms\n05:21:30 INFO [gamma] export invoice export user server id=97050 took 798ms\n06:32:19 WARN [refund] report queue backup delta id=45717 took 114ms\n08:05:58 INFO [token] export gamma id=91416 took 833ms\n19:26:26 INFO [beta] worker gamma id=91452 took 28ms\n20:54:26 ERROR [gamma] refund export id=5734 took 700ms\n07:33:45 WARN [gamma] alpha ingest id=54186 took 662ms\n15:52:00 DEBUG [gamma] alpha client ingest id=35049 took 461ms\n17:42:11 INFO [delta] backup export report id=38231 took 285ms\n10:38:40 ERROR [worker] invoice beta token refund export id=82247 took 224ms\n03:29:31 DEBUG [worker] gamma worker backup delta id=26703 took 229ms\n08:35:22 INFO [session] backup delta export export alpha id=48601 took 517ms\n16:32:05 WARN [session] gamma invoice id=80039 took 829ms\n18:46:22 DEBUG [delta] export user id=31318 took 311ms\n02:39:05 DEBUG [order] invoice refund session gamma queue id=90219 took 837ms\n01:28:31 DEBUG [beta] alpha queue export beta id=91221 took 740ms",
+ "page_id": "P12",
+ "screen": "r16x10",
+ "polarity": "dark",
+ "subset": "evaluation"
+}

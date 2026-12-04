@@ -1,0 +1,279 @@
+{
+ "theme": "code_dark",
+ "res": [
+  1512,
+  982
+ ],
+ "seed": 7100001,
+ "split": "test",
+ "font": "Monaco.ttf",
+ "font_size": 14,
+ "lines": [
+  {
+   "text": "The sqlite3 extension module provides a DB-API 2.0 (PEP 249) compliant",
+   "bbox": [
+    302,
+    47,
+    862,
+    62
+   ]
+  },
+  {
+   "text": "interface to the SQLite library, and requires SQLite 3.7.15 or newer.",
+   "bbox": [
+    302,
+    69,
+    854,
+    83
+   ]
+  },
+  {
+   "text": "To use the module, start by creating a database Connection object:",
+   "bbox": [
+    302,
+    111,
+    830,
+    125
+   ]
+  },
+  {
+   "text": "    import sqlite3",
+   "bbox": [
+    302,
+    153,
+    446,
+    167
+   ]
+  },
+  {
+   "text": "    cx = sqlite3.connect(\"test.db\")  # test.db will be created or opened",
+   "bbox": [
+    302,
+    173,
+    878,
+    188
+   ]
+  },
+  {
+   "text": "The special path name \":memory:\" can be provided to connect to a transient",
+   "bbox": [
+    302,
+    216,
+    894,
+    230
+   ]
+  },
+  {
+   "text": "in-memory database:",
+   "bbox": [
+    302,
+    237,
+    454,
+    251
+   ]
+  },
+  {
+   "text": "    cx = sqlite3.connect(\":memory:\")  # connect to a database in RAM",
+   "bbox": [
+    302,
+    278,
+    846,
+    293
+   ]
+  },
+  {
+   "text": "Once a connection has been established, create a Cursor object and call",
+   "bbox": [
+    302,
+    321,
+    870,
+    335
+   ]
+  },
+  {
+   "text": "its execute() method to perform SQL queries:",
+   "bbox": [
+    302,
+    341,
+    654,
+    356
+   ]
+  },
+  {
+   "text": "    cu = cx.cursor()",
+   "bbox": [
+    302,
+    383,
+    462,
+    397
+   ]
+  },
+  {
+   "text": "    # create a table",
+   "bbox": [
+    302,
+    426,
+    462,
+    437
+   ]
+  },
+  {
+   "text": "    cu.execute(\"create table lang(name, first_appeared)\")",
+   "bbox": [
+    302,
+    446,
+    758,
+    461
+   ]
+  },
+  {
+   "text": "    # insert values into a table",
+   "bbox": [
+    302,
+    489,
+    558,
+    500
+   ]
+  },
+  {
+   "text": "    cu.execute(\"insert into lang values (?, ?)\", (\"C\", 1972))",
+   "bbox": [
+    302,
+    509,
+    790,
+    524
+   ]
+  },
+  {
+   "text": "    # execute a query and iterate over the result",
+   "bbox": [
+    302,
+    552,
+    694,
+    566
+   ]
+  },
+  {
+   "text": "    for row in cu.execute(\"select * from lang\"):",
+   "bbox": [
+    302,
+    572,
+    686,
+    587
+   ]
+  },
+  {
+   "text": "        print(row)",
+   "bbox": [
+    302,
+    593,
+    446,
+    608
+   ]
+  },
+  {
+   "text": "    cx.close()",
+   "bbox": [
+    302,
+    635,
+    414,
+    649
+   ]
+  },
+  {
+   "text": "The sqlite3 module is written by Gerhard Hring <gh@ghaering.de>.",
+   "bbox": [
+    302,
+    678,
+    814,
+    692
+   ]
+  },
+  {
+   "text": "\"\"\"",
+   "bbox": [
+    302,
+    699,
+    326,
+    710
+   ]
+  },
+  {
+   "text": "from sqlite3.dbapi2 import *",
+   "bbox": [
+    302,
+    741,
+    526,
+    755
+   ]
+  },
+  {
+   "text": "from sqlite3.dbapi2 import (_deprecated_names,",
+   "bbox": [
+    302,
+    761,
+    670,
+    776
+   ]
+  },
+  {
+   "text": "                            _deprecated_version_info,",
+   "bbox": [
+    302,
+    783,
+    726,
+    797
+   ]
+  },
+  {
+   "text": "                            _deprecated_version)",
+   "bbox": [
+    302,
+    803,
+    686,
+    818
+   ]
+  },
+  {
+   "text": "def __getattr__(name):",
+   "bbox": [
+    302,
+    866,
+    478,
+    881
+   ]
+  },
+  {
+   "text": "    if name in _deprecated_names:",
+   "bbox": [
+    302,
+    888,
+    566,
+    902
+   ]
+  },
+  {
+   "text": "        from warnings import warn",
+   "bbox": [
+    302,
+    909,
+    566,
+    923
+   ]
+  },
+  {
+   "text": "        warn(f\"{name} is deprecated and will be removed in Python 3.14\",",
+   "bbox": [
+    302,
+    950,
+    878,
+    965
+   ]
+  }
+ ],
+ "text": "The sqlite3 extension module provides a DB-API 2.0 (PEP 249) compliant\ninterface to the SQLite library, and requires SQLite 3.7.15 or newer.\nTo use the module, start by creating a database Connection object:\n    import sqlite3\n    cx = sqlite3.connect(\"test.db\")  # test.db will be created or opened\nThe special path name \":memory:\" can be provided to connect to a transient\nin-memory database:\n    cx = sqlite3.connect(\":memory:\")  # connect to a database in RAM\nOnce a connection has been established, create a Cursor object and call\nits execute() method to perform SQL queries:\n    cu = cx.cursor()\n    # create a table\n    cu.execute(\"create table lang(name, first_appeared)\")\n    # insert values into a table\n    cu.execute(\"insert into lang values (?, ?)\", (\"C\", 1972))\n    # execute a query and iterate over the result\n    for row in cu.execute(\"select * from lang\"):\n        print(row)\n    cx.close()\nThe sqlite3 module is written by Gerhard Hring <gh@ghaering.de>.\n\"\"\"\nfrom sqlite3.dbapi2 import *\nfrom sqlite3.dbapi2 import (_deprecated_names,\n                            _deprecated_version_info,\n                            _deprecated_version)\ndef __getattr__(name):\n    if name in _deprecated_names:\n        from warnings import warn\n        warn(f\"{name} is deprecated and will be removed in Python 3.14\",",
+ "page_id": "P02",
+ "screen": "mbp",
+ "polarity": "dark",
+ "subset": "tuning"
+}

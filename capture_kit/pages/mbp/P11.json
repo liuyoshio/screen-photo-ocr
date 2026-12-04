@@ -1,0 +1,144 @@
+{
+ "theme": "doc_light",
+ "res": [
+  1512,
+  982
+ ],
+ "seed": 7100011,
+ "split": "test",
+ "font": "Supplemental/Georgia.ttf",
+ "font_size": 16,
+ "lines": [
+  {
+   "text": "keep_blank_values: flag indicating whether blank values in",
+   "bbox": [
+    127,
+    80,
+    736,
+    102
+   ]
+  },
+  {
+   "text": "strict_parsing: flag indicating what to do with parsing errors. If false (the default), errors are silently ignored. If true, errors raise a ValueError exception.",
+   "bbox": [
+    127,
+    125,
+    1224,
+    140
+   ]
+  },
+  {
+   "text": "encoding and errors: specify how to decode percent-encoded sequences into Unicode characters, as accepted by the bytes.decode() method.",
+   "bbox": [
+    127,
+    162,
+    1116,
+    177
+   ]
+  },
+  {
+   "text": "max_num_fields: int. If set, then throws a ValueError if there are more than n fields read by parse_qsl().",
+   "bbox": [
+    127,
+    199,
+    876,
+    214
+   ]
+  },
+  {
+   "text": "separator: str. The symbol to use for separating the query arguments. Defaults to &.",
+   "bbox": [
+    127,
+    236,
+    725,
+    251
+   ]
+  },
+  {
+   "text": "keep_blank_values: flag indicating whether blank values in percent-encoded queries should be treated as blank strings. A true value indicates that blanks should be retained as",
+   "bbox": [
+    127,
+    273,
+    1378,
+    288
+   ]
+  },
+  {
+   "text": "blank strings. The default false value indicates that blank values are to be ignored and treated as if they were not included.",
+   "bbox": [
+    126,
+    298,
+    998,
+    313
+   ]
+  },
+  {
+   "text": "strict_parsing: flag indicating what to do with parsing errors. If false (the default), errors are silently ignored. If true, errors raise a ValueError exception.",
+   "bbox": [
+    127,
+    335,
+    1224,
+    350
+   ]
+  },
+  {
+   "text": "encoding and errors: specify how to decode percent-encoded sequences into Unicode characters, as accepted by the bytes.decode() method.",
+   "bbox": [
+    127,
+    372,
+    1116,
+    387
+   ]
+  },
+  {
+   "text": "max_num_fields: int. If set, then throws a ValueError if there are more than n fields read by parse_qsl().",
+   "bbox": [
+    127,
+    409,
+    876,
+    424
+   ]
+  },
+  {
+   "text": "separator: str. The symbol to use for separating the query arguments. Defaults to &.",
+   "bbox": [
+    127,
+    446,
+    725,
+    461
+   ]
+  },
+  {
+   "text": "Each part of a URL, e.g. the path info, the query, etc., has adifferent set of reserved characters that must be quoted. Thequote function offers a cautious (not minimal) way to",
+   "bbox": [
+    127,
+    483,
+    1354,
+    498
+   ]
+  },
+  {
+   "text": "quote astring for most of these parts.",
+   "bbox": [
+    127,
+    508,
+    392,
+    523
+   ]
+  },
+  {
+   "text": "RFC 3986 Uniform Resource Identifier (URI): Generic Syntax liststhe following (un)reserved characters.",
+   "bbox": [
+    127,
+    545,
+    874,
+    560
+   ]
+  }
+ ],
+ "text": "keep_blank_values: flag indicating whether blank values in\nstrict_parsing: flag indicating what to do with parsing errors. If false (the default), errors are silently ignored. If true, errors raise a ValueError exception.\nencoding and errors: specify how to decode percent-encoded sequences into Unicode characters, as accepted by the bytes.decode() method.\nmax_num_fields: int. If set, then throws a ValueError if there are more than n fields read by parse_qsl().\nseparator: str. The symbol to use for separating the query arguments. Defaults to &.\nkeep_blank_values: flag indicating whether blank values in percent-encoded queries should be treated as blank strings. A true value indicates that blanks should be retained as\nblank strings. The default false value indicates that blank values are to be ignored and treated as if they were not included.\nstrict_parsing: flag indicating what to do with parsing errors. If false (the default), errors are silently ignored. If true, errors raise a ValueError exception.\nencoding and errors: specify how to decode percent-encoded sequences into Unicode characters, as accepted by the bytes.decode() method.\nmax_num_fields: int. If set, then throws a ValueError if there are more than n fields read by parse_qsl().\nseparator: str. The symbol to use for separating the query arguments. Defaults to &.\nEach part of a URL, e.g. the path info, the query, etc., has adifferent set of reserved characters that must be quoted. Thequote function offers a cautious (not minimal) way to\nquote astring for most of these parts.\nRFC 3986 Uniform Resource Identifier (URI): Generic Syntax liststhe following (un)reserved characters.",
+ "page_id": "P11",
+ "screen": "mbp",
+ "polarity": "light",
+ "subset": "evaluation"
+}

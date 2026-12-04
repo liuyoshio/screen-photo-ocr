@@ -1,0 +1,99 @@
+{
+ "theme": "slide",
+ "res": [
+  1600,
+  900
+ ],
+ "seed": 7100040,
+ "split": "test",
+ "font": "Supplemental/Tahoma.ttf",
+ "font_size": 36,
+ "lines": [
+  {
+   "text": "Receive up to maxfds file",
+   "bbox": [
+    108,
+    70,
+    684,
+    120
+   ]
+  },
+  {
+   "text": "Send the list of file descriptors fds over an AF_UNIX socket.",
+   "bbox": [
+    148,
+    175,
+    1095,
+    209
+   ]
+  },
+  {
+   "text": "socketpair([family[, type[, proto]]]) -> (socket object, socket object)Create a pair",
+   "bbox": [
+    148,
+    260,
+    1452,
+    294
+   ]
+  },
+  {
+   "text": "of socket objects from the sockets returned by the platformsocketpair()",
+   "bbox": [
+    148,
+    317,
+    1285,
+    351
+   ]
+  },
+  {
+   "text": "Python unit testing framework, based on Erich Gamma's JUnit and Kent",
+   "bbox": [
+    148,
+    402,
+    1284,
+    436
+   ]
+  },
+  {
+   "text": "Beck'sSmalltalk testing framework (used with permission).",
+   "bbox": [
+    148,
+    459,
+    1072,
+    493
+   ]
+  },
+  {
+   "text": "This module contains the core framework classes that form the basis ofspecific test",
+   "bbox": [
+    147,
+    544,
+    1468,
+    578
+   ]
+  },
+  {
+   "text": "cases and suites (TestCase, TestSuite etc.), and also atext-based utility class for",
+   "bbox": [
+    148,
+    601,
+    1421,
+    635
+   ]
+  },
+  {
+   "text": "Further information is available in the bundled documentation, and from",
+   "bbox": [
+    148,
+    686,
+    1293,
+    720
+   ]
+  }
+ ],
+ "text": "Receive up to maxfds file\nSend the list of file descriptors fds over an AF_UNIX socket.\nsocketpair([family[, type[, proto]]]) -> (socket object, socket object)Create a pair\nof socket objects from the sockets returned by the platformsocketpair()\nPython unit testing framework, based on Erich Gamma's JUnit and Kent\nBeck'sSmalltalk testing framework (used with permission).\nThis module contains the core framework classes that form the basis ofspecific test\ncases and suites (TestCase, TestSuite etc.), and also atext-based utility class for\nFurther information is available in the bundled documentation, and from",
+ "page_id": "P28",
+ "screen": "dell",
+ "polarity": "light",
+ "subset": "evaluation"
+}

@@ -1,0 +1,126 @@
+{
+ "theme": "web_light",
+ "res": [
+  1512,
+  982
+ ],
+ "seed": 7100032,
+ "split": "test",
+ "font": "Supplemental/Verdana.ttf",
+ "font_size": 19,
+ "lines": [
+  {
+   "text": "A 2-tuple that contains the url",
+   "bbox": [
+    55,
+    156,
+    467,
+    182
+   ]
+  },
+  {
+   "text": "Shared methods for the parsed result objects containing a netloc element",
+   "bbox": [
+    55,
+    209,
+    759,
+    228
+   ]
+  },
+  {
+   "text": "A 5-tuple that contains the different components of a URL. Similar toParseResult, but does not split params.",
+   "bbox": [
+    55,
+    252,
+    1088,
+    271
+   ]
+  },
+  {
+   "text": "A 5-tuple that contains the different components of a URL. Similar toParseResult, but does not split params.",
+   "bbox": [
+    55,
+    295,
+    1088,
+    314
+   ]
+  },
+  {
+   "text": "A 2-tuple that contains the url without fragment identifier and the fragmentidentifier as a separate argument.",
+   "bbox": [
+    55,
+    338,
+    1097,
+    357
+   ]
+  },
+  {
+   "text": "Shared methods for the parsed result objects containing a netloc element",
+   "bbox": [
+    55,
+    381,
+    759,
+    400
+   ]
+  },
+  {
+   "text": "Shared methods for the parsed result objects containing a netloc element",
+   "bbox": [
+    55,
+    424,
+    759,
+    443
+   ]
+  },
+  {
+   "text": "Shared methods for the parsed result objects containing a netloc element",
+   "bbox": [
+    55,
+    467,
+    759,
+    486
+   ]
+  },
+  {
+   "text": "String values are percent-encoded byte values, unless the key < 128, andin either of the specified safe set, or the always safe set.",
+   "bbox": [
+    55,
+    510,
+    1306,
+    529
+   ]
+  },
+  {
+   "text": "Standard approach to decoding parsed results from bytes to str",
+   "bbox": [
+    55,
+    553,
+    665,
+    572
+   ]
+  },
+  {
+   "text": "Standard approach to encoding parsed results from str to bytes",
+   "bbox": [
+    55,
+    596,
+    664,
+    615
+   ]
+  },
+  {
+   "text": "A 5-tuple that contains the different components of a URL. Similar toParseResult, but does not split params.",
+   "bbox": [
+    55,
+    639,
+    1088,
+    658
+   ]
+  }
+ ],
+ "text": "A 2-tuple that contains the url\nShared methods for the parsed result objects containing a netloc element\nA 5-tuple that contains the different components of a URL. Similar toParseResult, but does not split params.\nA 5-tuple that contains the different components of a URL. Similar toParseResult, but does not split params.\nA 2-tuple that contains the url without fragment identifier and the fragmentidentifier as a separate argument.\nShared methods for the parsed result objects containing a netloc element\nShared methods for the parsed result objects containing a netloc element\nShared methods for the parsed result objects containing a netloc element\nString values are percent-encoded byte values, unless the key < 128, andin either of the specified safe set, or the always safe set.\nStandard approach to decoding parsed results from bytes to str\nStandard approach to encoding parsed results from str to bytes\nA 5-tuple that contains the different components of a URL. Similar toParseResult, but does not split params.",
+ "page_id": "P23",
+ "screen": "mbp",
+ "polarity": "light",
+ "subset": "evaluation"
+}

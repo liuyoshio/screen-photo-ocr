@@ -1,0 +1,360 @@
+{
+ "theme": "code_dark",
+ "res": [
+  1500,
+  1000
+ ],
+ "seed": 7100027,
+ "split": "test",
+ "font": "Monaco.ttf",
+ "font_size": 15,
+ "lines": [
+  {
+   "text": "    def noop(self):",
+   "bbox": [
+    243,
+    51,
+    414,
+    66
+   ]
+  },
+  {
+   "text": "        \"\"\"SMTP 'noop' command -- doesn't do anything :>\"\"\"",
+   "bbox": [
+    243,
+    72,
+    774,
+    87
+   ]
+  },
+  {
+   "text": "        return self.docmd(\"noop\")",
+   "bbox": [
+    243,
+    93,
+    540,
+    108
+   ]
+  },
+  {
+   "text": "    def mail(self, sender, options=()):",
+   "bbox": [
+    243,
+    135,
+    594,
+    150
+   ]
+  },
+  {
+   "text": "        \"\"\"SMTP 'mail' command -- begins mail xfer session.",
+   "bbox": [
+    243,
+    156,
+    774,
+    171
+   ]
+  },
+  {
+   "text": "        This method may raise the following exceptions:",
+   "bbox": [
+    243,
+    198,
+    738,
+    213
+   ]
+  },
+  {
+   "text": "         SMTPNotSupportedError  The options parameter includes 'SMTPUTF8'",
+   "bbox": [
+    243,
+    240,
+    900,
+    255
+   ]
+  },
+  {
+   "text": "                                but the SMTPUTF8 extension is not supported by",
+   "bbox": [
+    243,
+    261,
+    945,
+    276
+   ]
+  },
+  {
+   "text": "                                the server.",
+   "bbox": [
+    243,
+    282,
+    630,
+    294
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    243,
+    303,
+    342,
+    315
+   ]
+  },
+  {
+   "text": "        optionlist = ''",
+   "bbox": [
+    243,
+    324,
+    450,
+    339
+   ]
+  },
+  {
+   "text": "        if options and self.does_esmtp:",
+   "bbox": [
+    243,
+    345,
+    594,
+    360
+   ]
+  },
+  {
+   "text": "            if any(x.lower()=='smtputf8' for x in options):",
+   "bbox": [
+    243,
+    366,
+    774,
+    381
+   ]
+  },
+  {
+   "text": "                if self.has_extn('smtputf8'):",
+   "bbox": [
+    243,
+    387,
+    648,
+    402
+   ]
+  },
+  {
+   "text": "                    self.command_encoding = 'utf-8'",
+   "bbox": [
+    243,
+    408,
+    702,
+    423
+   ]
+  },
+  {
+   "text": "                else:",
+   "bbox": [
+    243,
+    429,
+    432,
+    441
+   ]
+  },
+  {
+   "text": "                    raise SMTPNotSupportedError(",
+   "bbox": [
+    243,
+    450,
+    675,
+    465
+   ]
+  },
+  {
+   "text": "                        'SMTPUTF8 not supported by server')",
+   "bbox": [
+    243,
+    471,
+    774,
+    486
+   ]
+  },
+  {
+   "text": "            optionlist = ' ' + ' '.join(options)",
+   "bbox": [
+    243,
+    492,
+    675,
+    507
+   ]
+  },
+  {
+   "text": "        self.putcmd(\"mail\", \"FROM:%s%s\" % (quoteaddr(sender), optionlist))",
+   "bbox": [
+    243,
+    513,
+    909,
+    528
+   ]
+  },
+  {
+   "text": "        return self.getreply()",
+   "bbox": [
+    243,
+    534,
+    513,
+    549
+   ]
+  },
+  {
+   "text": "    def rcpt(self, recip, options=()):",
+   "bbox": [
+    243,
+    576,
+    585,
+    591
+   ]
+  },
+  {
+   "text": "        \"\"\"SMTP 'rcpt' command -- indicates 1 recipient for this mail.\"\"\"",
+   "bbox": [
+    243,
+    597,
+    900,
+    612
+   ]
+  },
+  {
+   "text": "        optionlist = ''",
+   "bbox": [
+    243,
+    618,
+    450,
+    633
+   ]
+  },
+  {
+   "text": "        if options and self.does_esmtp:",
+   "bbox": [
+    243,
+    639,
+    594,
+    654
+   ]
+  },
+  {
+   "text": "            optionlist = ' ' + ' '.join(options)",
+   "bbox": [
+    243,
+    660,
+    675,
+    675
+   ]
+  },
+  {
+   "text": "        self.putcmd(\"rcpt\", \"TO:%s%s\" % (quoteaddr(recip), optionlist))",
+   "bbox": [
+    243,
+    681,
+    882,
+    696
+   ]
+  },
+  {
+   "text": "        return self.getreply()",
+   "bbox": [
+    243,
+    702,
+    513,
+    717
+   ]
+  },
+  {
+   "text": "    def data(self, msg):",
+   "bbox": [
+    243,
+    744,
+    459,
+    759
+   ]
+  },
+  {
+   "text": "        \"\"\"SMTP 'DATA' command -- sends message data to server.",
+   "bbox": [
+    243,
+    765,
+    810,
+    780
+   ]
+  },
+  {
+   "text": "        Automatically quotes lines beginning with a period per rfc821.",
+   "bbox": [
+    243,
+    807,
+    873,
+    822
+   ]
+  },
+  {
+   "text": "        Raises SMTPDataError if there is an unexpected reply to the",
+   "bbox": [
+    243,
+    828,
+    846,
+    843
+   ]
+  },
+  {
+   "text": "        DATA command; the return value from this method is the final",
+   "bbox": [
+    243,
+    849,
+    855,
+    864
+   ]
+  },
+  {
+   "text": "        response code received when the all data is sent.  If msg",
+   "bbox": [
+    243,
+    870,
+    828,
+    885
+   ]
+  },
+  {
+   "text": "        is a string, lone '\\\\r' and '\\\\n' characters are converted to",
+   "bbox": [
+    243,
+    891,
+    864,
+    906
+   ]
+  },
+  {
+   "text": "        '\\\\r\\\\n' characters.  If msg is bytes, it is transmitted as is.",
+   "bbox": [
+    243,
+    912,
+    882,
+    927
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    243,
+    933,
+    342,
+    945
+   ]
+  },
+  {
+   "text": "        self.putcmd(\"data\")",
+   "bbox": [
+    243,
+    954,
+    486,
+    969
+   ]
+  }
+ ],
+ "text": "    def noop(self):\n        \"\"\"SMTP 'noop' command -- doesn't do anything :>\"\"\"\n        return self.docmd(\"noop\")\n    def mail(self, sender, options=()):\n        \"\"\"SMTP 'mail' command -- begins mail xfer session.\n        This method may raise the following exceptions:\n         SMTPNotSupportedError  The options parameter includes 'SMTPUTF8'\n                                but the SMTPUTF8 extension is not supported by\n                                the server.\n        \"\"\"\n        optionlist = ''\n        if options and self.does_esmtp:\n            if any(x.lower()=='smtputf8' for x in options):\n                if self.has_extn('smtputf8'):\n                    self.command_encoding = 'utf-8'\n                else:\n                    raise SMTPNotSupportedError(\n                        'SMTPUTF8 not supported by server')\n            optionlist = ' ' + ' '.join(options)\n        self.putcmd(\"mail\", \"FROM:%s%s\" % (quoteaddr(sender), optionlist))\n        return self.getreply()\n    def rcpt(self, recip, options=()):\n        \"\"\"SMTP 'rcpt' command -- indicates 1 recipient for this mail.\"\"\"\n        optionlist = ''\n        if options and self.does_esmtp:\n            optionlist = ' ' + ' '.join(options)\n        self.putcmd(\"rcpt\", \"TO:%s%s\" % (quoteaddr(recip), optionlist))\n        return self.getreply()\n    def data(self, msg):\n        \"\"\"SMTP 'DATA' command -- sends message data to server.\n        Automatically quotes lines beginning with a period per rfc821.\n        Raises SMTPDataError if there is an unexpected reply to the\n        DATA command; the return value from this method is the final\n        response code received when the all data is sent.  If msg\n        is a string, lone '\\\\r' and '\\\\n' characters are converted to\n        '\\\\r\\\\n' characters.  If msg is bytes, it is transmitted as is.\n        \"\"\"\n        self.putcmd(\"data\")",
+ "page_id": "P20",
+ "screen": "r3x2",
+ "polarity": "dark",
+ "subset": "evaluation"
+}

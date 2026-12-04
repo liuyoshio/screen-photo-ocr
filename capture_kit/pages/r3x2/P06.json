@@ -1,0 +1,144 @@
+{
+ "theme": "slide",
+ "res": [
+  1500,
+  1000
+ ],
+ "seed": 7100005,
+ "split": "test",
+ "font": "Supplemental/Verdana.ttf",
+ "font_size": 31,
+ "lines": [
+  {
+   "text": "Support to pretty-print",
+   "bbox": [
+    92,
+    66,
+    596,
+    108
+   ]
+  },
+  {
+   "text": "Very simple, but useful, especially in debugging data structures.",
+   "bbox": [
+    132,
+    145,
+    1136,
+    175
+   ]
+  },
+  {
+   "text": "PrettyPrinter() Handle pretty-printing operations onto a stream using a",
+   "bbox": [
+    132,
+    211,
+    1243,
+    241
+   ]
+  },
+  {
+   "text": "configured set of formatting parameters.",
+   "bbox": [
+    132,
+    255,
+    768,
+    285
+   ]
+  },
+  {
+   "text": "pformat() Format a Python object into a pretty-printed representation.",
+   "bbox": [
+    132,
+    321,
+    1236,
+    351
+   ]
+  },
+  {
+   "text": "pprint() Pretty-print a Python object to a stream [default is sys.stdout].",
+   "bbox": [
+    132,
+    387,
+    1252,
+    417
+   ]
+  },
+  {
+   "text": "saferepr() Generate a 'standard' repr()-like value, but protect against recursive",
+   "bbox": [
+    132,
+    453,
+    1369,
+    483
+   ]
+  },
+  {
+   "text": "data structures.",
+   "bbox": [
+    132,
+    497,
+    379,
+    521
+   ]
+  },
+  {
+   "text": "Helper function for key functions when sorting unorderable objects.",
+   "bbox": [
+    132,
+    563,
+    1187,
+    593
+   ]
+  },
+  {
+   "text": "The wrapped-object will fallback to a Py2.x style comparison forunorderable",
+   "bbox": [
+    132,
+    629,
+    1320,
+    659
+   ]
+  },
+  {
+   "text": "types (sorting first comparing the type name and then bythe obj ids)",
+   "bbox": [
+    132,
+    673,
+    1209,
+    703
+   ]
+  },
+  {
+   "text": "Pretty-print a Python object to a stream [default is sys.stdout].",
+   "bbox": [
+    132,
+    739,
+    1121,
+    769
+   ]
+  },
+  {
+   "text": "Version of repr() which can handle recursive data structures.",
+   "bbox": [
+    132,
+    805,
+    1084,
+    835
+   ]
+  },
+  {
+   "text": "tokenize(readline) is a generator that breaks a stream of bytes intoPython tokens",
+   "bbox": [
+    132,
+    871,
+    1408,
+    901
+   ]
+  }
+ ],
+ "text": "Support to pretty-print\nVery simple, but useful, especially in debugging data structures.\nPrettyPrinter() Handle pretty-printing operations onto a stream using a\nconfigured set of formatting parameters.\npformat() Format a Python object into a pretty-printed representation.\npprint() Pretty-print a Python object to a stream [default is sys.stdout].\nsaferepr() Generate a 'standard' repr()-like value, but protect against recursive\ndata structures.\nHelper function for key functions when sorting unorderable objects.\nThe wrapped-object will fallback to a Py2.x style comparison forunorderable\ntypes (sorting first comparing the type name and then bythe obj ids)\nPretty-print a Python object to a stream [default is sys.stdout].\nVersion of repr() which can handle recursive data structures.\ntokenize(readline) is a generator that breaks a stream of bytes intoPython tokens",
+ "page_id": "P06",
+ "screen": "r3x2",
+ "polarity": "dark",
+ "subset": "tuning"
+}

@@ -1,0 +1,108 @@
+{
+ "theme": "slide",
+ "res": [
+  1512,
+  982
+ ],
+ "seed": 7100004,
+ "split": "test",
+ "font": "Supplemental/Georgia.ttf",
+ "font_size": 41,
+ "lines": [
+  {
+   "text": "Message objects implement part of the",
+   "bbox": [
+    86,
+    67,
+    1092,
+    125
+   ]
+  },
+  {
+   "text": "The main difference with RawIOBase is that the read() methodsupports",
+   "bbox": [
+    126,
+    181,
+    1425,
+    221
+   ]
+  },
+  {
+   "text": "omitting the size argument, and does not have a defaultimplementation",
+   "bbox": [
+    126,
+    243,
+    1422,
+    283
+   ]
+  },
+  {
+   "text": "In addition, read(), readinto() and write() may raiseBlockingIOError if",
+   "bbox": [
+    126,
+    336,
+    1409,
+    376
+   ]
+  },
+  {
+   "text": "the underlying raw stream is in non-blockingmode and not ready;",
+   "bbox": [
+    126,
+    398,
+    1318,
+    438
+   ]
+  },
+  {
+   "text": "A typical implementation should not inherit from a",
+   "bbox": [
+    125,
+    491,
+    1051,
+    531
+   ]
+  },
+  {
+   "text": "RawIOBaseimplementation, but wrap one.",
+   "bbox": [
+    126,
+    553,
+    899,
+    593
+   ]
+  },
+  {
+   "text": "email Parser wants to see strings rather than bytes.But a",
+   "bbox": [
+    126,
+    646,
+    1148,
+    686
+   ]
+  },
+  {
+   "text": "TextIOWrapper around self.rfile would buffer too many bytesfrom the",
+   "bbox": [
+    126,
+    708,
+    1396,
+    748
+   ]
+  },
+  {
+   "text": "Reads potential header lines into a list from a file pointer.",
+   "bbox": [
+    126,
+    801,
+    1170,
+    841
+   ]
+  }
+ ],
+ "text": "Message objects implement part of the\nThe main difference with RawIOBase is that the read() methodsupports\nomitting the size argument, and does not have a defaultimplementation\nIn addition, read(), readinto() and write() may raiseBlockingIOError if\nthe underlying raw stream is in non-blockingmode and not ready;\nA typical implementation should not inherit from a\nRawIOBaseimplementation, but wrap one.\nemail Parser wants to see strings rather than bytes.But a\nTextIOWrapper around self.rfile would buffer too many bytesfrom the\nReads potential header lines into a list from a file pointer.",
+ "page_id": "P05",
+ "screen": "mbp",
+ "polarity": "light",
+ "subset": "tuning"
+}

@@ -1,0 +1,126 @@
+{
+ "theme": "slide",
+ "res": [
+  1512,
+  982
+ ],
+ "seed": 7100009,
+ "split": "test",
+ "font": "Supplemental/Georgia.ttf",
+ "font_size": 34,
+ "lines": [
+  {
+   "text": "Decode the Base16 encoded bytes-like",
+   "bbox": [
+    82,
+    39,
+    902,
+    87
+   ]
+  },
+  {
+   "text": "Optional casefold is a flag specifying whether a lowercase alphabet isacceptable as input",
+   "bbox": [
+    122,
+    130,
+    1428,
+    163
+   ]
+  },
+  {
+   "text": "The result is returned as a bytes object",
+   "bbox": [
+    122,
+    203,
+    697,
+    236
+   ]
+  },
+  {
+   "text": "Encode the bytes-like object s using Base16 and return a bytes object.",
+   "bbox": [
+    122,
+    276,
+    1154,
+    309
+   ]
+  },
+  {
+   "text": "Decode the base32 encoded bytes-like object or ASCII string s.",
+   "bbox": [
+    122,
+    349,
+    1052,
+    382
+   ]
+  },
+  {
+   "text": "Optional casefold is a flag specifying whether a lowercase alphabet isacceptable as input",
+   "bbox": [
+    122,
+    422,
+    1428,
+    455
+   ]
+  },
+  {
+   "text": "RFC 3548 allows for optional mapping of the digit 0 (zero) to theletter O (oh), and for",
+   "bbox": [
+    122,
+    495,
+    1398,
+    528
+   ]
+  },
+  {
+   "text": "optional mapping of the digit 1 (one) toeither the letter I (eye) or letter L (el)",
+   "bbox": [
+    122,
+    544,
+    1258,
+    577
+   ]
+  },
+  {
+   "text": "The result is returned as a bytes object",
+   "bbox": [
+    122,
+    617,
+    697,
+    650
+   ]
+  },
+  {
+   "text": "Encode the bytes-like objects using base32 and return a bytes object.",
+   "bbox": [
+    122,
+    690,
+    1147,
+    723
+   ]
+  },
+  {
+   "text": "Decode the base32hex encoded bytes-like object or ASCII string s.",
+   "bbox": [
+    122,
+    763,
+    1105,
+    796
+   ]
+  },
+  {
+   "text": "Optional casefold is a flag specifying whether a lowercase alphabet isacceptable as input",
+   "bbox": [
+    122,
+    836,
+    1428,
+    869
+   ]
+  }
+ ],
+ "text": "Decode the Base16 encoded bytes-like\nOptional casefold is a flag specifying whether a lowercase alphabet isacceptable as input\nThe result is returned as a bytes object\nEncode the bytes-like object s using Base16 and return a bytes object.\nDecode the base32 encoded bytes-like object or ASCII string s.\nOptional casefold is a flag specifying whether a lowercase alphabet isacceptable as input\nRFC 3548 allows for optional mapping of the digit 0 (zero) to theletter O (oh), and for\noptional mapping of the digit 1 (one) toeither the letter I (eye) or letter L (el)\nThe result is returned as a bytes object\nEncode the bytes-like objects using base32 and return a bytes object.\nDecode the base32hex encoded bytes-like object or ASCII string s.\nOptional casefold is a flag specifying whether a lowercase alphabet isacceptable as input",
+ "page_id": "P10",
+ "screen": "mbp",
+ "polarity": "dark",
+ "subset": "evaluation"
+}

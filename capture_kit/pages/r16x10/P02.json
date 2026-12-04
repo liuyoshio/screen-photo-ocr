@@ -1,0 +1,252 @@
+{
+ "theme": "code_dark",
+ "res": [
+  1440,
+  900
+ ],
+ "seed": 7100001,
+ "split": "test",
+ "font": "Monaco.ttf",
+ "font_size": 14,
+ "lines": [
+  {
+   "text": "To use the module, start by creating a database Connection object:",
+   "bbox": [
+    302,
+    48,
+    830,
+    62
+   ]
+  },
+  {
+   "text": "    import sqlite3",
+   "bbox": [
+    302,
+    90,
+    446,
+    104
+   ]
+  },
+  {
+   "text": "    cx = sqlite3.connect(\"test.db\")  # test.db will be created or opened",
+   "bbox": [
+    302,
+    110,
+    878,
+    125
+   ]
+  },
+  {
+   "text": "The special path name \":memory:\" can be provided to connect to a transient",
+   "bbox": [
+    302,
+    153,
+    894,
+    167
+   ]
+  },
+  {
+   "text": "in-memory database:",
+   "bbox": [
+    302,
+    174,
+    454,
+    188
+   ]
+  },
+  {
+   "text": "    cx = sqlite3.connect(\":memory:\")  # connect to a database in RAM",
+   "bbox": [
+    302,
+    215,
+    846,
+    230
+   ]
+  },
+  {
+   "text": "Once a connection has been established, create a Cursor object and call",
+   "bbox": [
+    302,
+    258,
+    870,
+    272
+   ]
+  },
+  {
+   "text": "its execute() method to perform SQL queries:",
+   "bbox": [
+    302,
+    278,
+    654,
+    293
+   ]
+  },
+  {
+   "text": "    cu = cx.cursor()",
+   "bbox": [
+    302,
+    320,
+    462,
+    334
+   ]
+  },
+  {
+   "text": "    # create a table",
+   "bbox": [
+    302,
+    363,
+    462,
+    374
+   ]
+  },
+  {
+   "text": "    cu.execute(\"create table lang(name, first_appeared)\")",
+   "bbox": [
+    302,
+    383,
+    758,
+    398
+   ]
+  },
+  {
+   "text": "    # insert values into a table",
+   "bbox": [
+    302,
+    426,
+    558,
+    437
+   ]
+  },
+  {
+   "text": "    cu.execute(\"insert into lang values (?, ?)\", (\"C\", 1972))",
+   "bbox": [
+    302,
+    446,
+    790,
+    461
+   ]
+  },
+  {
+   "text": "    # execute a query and iterate over the result",
+   "bbox": [
+    302,
+    489,
+    694,
+    503
+   ]
+  },
+  {
+   "text": "    for row in cu.execute(\"select * from lang\"):",
+   "bbox": [
+    302,
+    509,
+    686,
+    524
+   ]
+  },
+  {
+   "text": "        print(row)",
+   "bbox": [
+    302,
+    530,
+    446,
+    545
+   ]
+  },
+  {
+   "text": "    cx.close()",
+   "bbox": [
+    302,
+    572,
+    414,
+    586
+   ]
+  },
+  {
+   "text": "The sqlite3 module is written by Gerhard Hring <gh@ghaering.de>.",
+   "bbox": [
+    302,
+    615,
+    814,
+    629
+   ]
+  },
+  {
+   "text": "\"\"\"",
+   "bbox": [
+    302,
+    636,
+    326,
+    647
+   ]
+  },
+  {
+   "text": "from sqlite3.dbapi2 import *",
+   "bbox": [
+    302,
+    678,
+    526,
+    692
+   ]
+  },
+  {
+   "text": "from sqlite3.dbapi2 import (_deprecated_names,",
+   "bbox": [
+    302,
+    698,
+    670,
+    713
+   ]
+  },
+  {
+   "text": "                            _deprecated_version_info,",
+   "bbox": [
+    302,
+    720,
+    726,
+    734
+   ]
+  },
+  {
+   "text": "                            _deprecated_version)",
+   "bbox": [
+    302,
+    740,
+    686,
+    755
+   ]
+  },
+  {
+   "text": "def __getattr__(name):",
+   "bbox": [
+    302,
+    803,
+    478,
+    818
+   ]
+  },
+  {
+   "text": "    if name in _deprecated_names:",
+   "bbox": [
+    302,
+    825,
+    566,
+    839
+   ]
+  },
+  {
+   "text": "        from warnings import warn",
+   "bbox": [
+    302,
+    846,
+    566,
+    860
+   ]
+  }
+ ],
+ "text": "To use the module, start by creating a database Connection object:\n    import sqlite3\n    cx = sqlite3.connect(\"test.db\")  # test.db will be created or opened\nThe special path name \":memory:\" can be provided to connect to a transient\nin-memory database:\n    cx = sqlite3.connect(\":memory:\")  # connect to a database in RAM\nOnce a connection has been established, create a Cursor object and call\nits execute() method to perform SQL queries:\n    cu = cx.cursor()\n    # create a table\n    cu.execute(\"create table lang(name, first_appeared)\")\n    # insert values into a table\n    cu.execute(\"insert into lang values (?, ?)\", (\"C\", 1972))\n    # execute a query and iterate over the result\n    for row in cu.execute(\"select * from lang\"):\n        print(row)\n    cx.close()\nThe sqlite3 module is written by Gerhard Hring <gh@ghaering.de>.\n\"\"\"\nfrom sqlite3.dbapi2 import *\nfrom sqlite3.dbapi2 import (_deprecated_names,\n                            _deprecated_version_info,\n                            _deprecated_version)\ndef __getattr__(name):\n    if name in _deprecated_names:\n        from warnings import warn",
+ "page_id": "P02",
+ "screen": "r16x10",
+ "polarity": "dark",
+ "subset": "tuning"
+}

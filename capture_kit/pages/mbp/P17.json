@@ -1,0 +1,360 @@
+{
+ "theme": "code_light",
+ "res": [
+  1512,
+  982
+ ],
+ "seed": 7100022,
+ "split": "test",
+ "font": "Monaco.ttf",
+ "font_size": 15,
+ "lines": [
+  {
+   "text": "class HTMLCalendar(Calendar):",
+   "bbox": [
+    48,
+    54,
+    309,
+    69
+   ]
+  },
+  {
+   "text": "    \"\"\"",
+   "bbox": [
+    48,
+    73,
+    111,
+    85
+   ]
+  },
+  {
+   "text": "    This calendar returns complete HTML pages.",
+   "bbox": [
+    48,
+    92,
+    462,
+    107
+   ]
+  },
+  {
+   "text": "    \"\"\"",
+   "bbox": [
+    48,
+    111,
+    111,
+    123
+   ]
+  },
+  {
+   "text": "    # CSS classes for the day <td>s",
+   "bbox": [
+    48,
+    149,
+    363,
+    164
+   ]
+  },
+  {
+   "text": "    cssclasses = [\"mon\", \"tue\", \"wed\", \"thu\", \"fri\", \"sat\", \"sun\"]",
+   "bbox": [
+    48,
+    168,
+    642,
+    183
+   ]
+  },
+  {
+   "text": "    # CSS classes for the day <th>s",
+   "bbox": [
+    48,
+    206,
+    363,
+    221
+   ]
+  },
+  {
+   "text": "    cssclasses_weekday_head = cssclasses",
+   "bbox": [
+    48,
+    225,
+    408,
+    240
+   ]
+  },
+  {
+   "text": "    # CSS class for the days before and after current month",
+   "bbox": [
+    48,
+    263,
+    579,
+    278
+   ]
+  },
+  {
+   "text": "    cssclass_noday = \"noday\"",
+   "bbox": [
+    48,
+    282,
+    300,
+    297
+   ]
+  },
+  {
+   "text": "    # CSS class for the month's head",
+   "bbox": [
+    48,
+    320,
+    372,
+    332
+   ]
+  },
+  {
+   "text": "    cssclass_month_head = \"month\"",
+   "bbox": [
+    48,
+    339,
+    345,
+    352
+   ]
+  },
+  {
+   "text": "    # CSS class for the month",
+   "bbox": [
+    48,
+    377,
+    309,
+    389
+   ]
+  },
+  {
+   "text": "    cssclass_month = \"month\"",
+   "bbox": [
+    48,
+    396,
+    300,
+    409
+   ]
+  },
+  {
+   "text": "    # CSS class for the year's table head",
+   "bbox": [
+    48,
+    434,
+    417,
+    449
+   ]
+  },
+  {
+   "text": "    cssclass_year_head = \"year\"",
+   "bbox": [
+    48,
+    453,
+    327,
+    468
+   ]
+  },
+  {
+   "text": "    # CSS class for the whole year table",
+   "bbox": [
+    48,
+    491,
+    408,
+    506
+   ]
+  },
+  {
+   "text": "    cssclass_year = \"year\"",
+   "bbox": [
+    48,
+    510,
+    282,
+    525
+   ]
+  },
+  {
+   "text": "    def formatday(self, day, weekday):",
+   "bbox": [
+    48,
+    548,
+    390,
+    563
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    48,
+    567,
+    147,
+    579
+   ]
+  },
+  {
+   "text": "        Return a day as a table cell.",
+   "bbox": [
+    48,
+    586,
+    381,
+    601
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    48,
+    605,
+    147,
+    617
+   ]
+  },
+  {
+   "text": "        if day == 0:",
+   "bbox": [
+    48,
+    624,
+    228,
+    639
+   ]
+  },
+  {
+   "text": "            # day outside month",
+   "bbox": [
+    48,
+    643,
+    327,
+    658
+   ]
+  },
+  {
+   "text": "            return '<td class=\"%s\">&nbsp;</td>' % self.cssclass_noday",
+   "bbox": [
+    48,
+    662,
+    669,
+    677
+   ]
+  },
+  {
+   "text": "        else:",
+   "bbox": [
+    48,
+    681,
+    165,
+    693
+   ]
+  },
+  {
+   "text": "            return '<td class=\"%s\">%d</td>' % (self.cssclasses[weekday], day)",
+   "bbox": [
+    48,
+    700,
+    741,
+    715
+   ]
+  },
+  {
+   "text": "    def formatweek(self, theweek):",
+   "bbox": [
+    48,
+    738,
+    354,
+    753
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    48,
+    757,
+    147,
+    769
+   ]
+  },
+  {
+   "text": "        Return a complete week as a table row.",
+   "bbox": [
+    48,
+    776,
+    462,
+    791
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    48,
+    795,
+    147,
+    807
+   ]
+  },
+  {
+   "text": "        s = ''.join(self.formatday(d, wd) for (d, wd) in theweek)",
+   "bbox": [
+    48,
+    814,
+    633,
+    829
+   ]
+  },
+  {
+   "text": "        return '<tr>%s</tr>' % s",
+   "bbox": [
+    48,
+    833,
+    336,
+    845
+   ]
+  },
+  {
+   "text": "    def formatweekday(self, day):",
+   "bbox": [
+    48,
+    871,
+    345,
+    886
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    48,
+    890,
+    147,
+    902
+   ]
+  },
+  {
+   "text": "        Return a weekday name as a table header.",
+   "bbox": [
+    48,
+    909,
+    480,
+    924
+   ]
+  },
+  {
+   "text": "        \"\"\"",
+   "bbox": [
+    48,
+    928,
+    147,
+    940
+   ]
+  },
+  {
+   "text": "        return '<th class=\"%s\">%s</th>' % (",
+   "bbox": [
+    48,
+    947,
+    435,
+    962
+   ]
+  }
+ ],
+ "text": "class HTMLCalendar(Calendar):\n    \"\"\"\n    This calendar returns complete HTML pages.\n    \"\"\"\n    # CSS classes for the day <td>s\n    cssclasses = [\"mon\", \"tue\", \"wed\", \"thu\", \"fri\", \"sat\", \"sun\"]\n    # CSS classes for the day <th>s\n    cssclasses_weekday_head = cssclasses\n    # CSS class for the days before and after current month\n    cssclass_noday = \"noday\"\n    # CSS class for the month's head\n    cssclass_month_head = \"month\"\n    # CSS class for the month\n    cssclass_month = \"month\"\n    # CSS class for the year's table head\n    cssclass_year_head = \"year\"\n    # CSS class for the whole year table\n    cssclass_year = \"year\"\n    def formatday(self, day, weekday):\n        \"\"\"\n        Return a day as a table cell.\n        \"\"\"\n        if day == 0:\n            # day outside month\n            return '<td class=\"%s\">&nbsp;</td>' % self.cssclass_noday\n        else:\n            return '<td class=\"%s\">%d</td>' % (self.cssclasses[weekday], day)\n    def formatweek(self, theweek):\n        \"\"\"\n        Return a complete week as a table row.\n        \"\"\"\n        s = ''.join(self.formatday(d, wd) for (d, wd) in theweek)\n        return '<tr>%s</tr>' % s\n    def formatweekday(self, day):\n        \"\"\"\n        Return a weekday name as a table header.\n        \"\"\"\n        return '<th class=\"%s\">%s</th>' % (",
+ "page_id": "P17",
+ "screen": "mbp",
+ "polarity": "light",
+ "subset": "evaluation"
+}

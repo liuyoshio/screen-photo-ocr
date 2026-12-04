@@ -1,0 +1,414 @@
+{
+ "theme": "code_dark",
+ "res": [
+  1512,
+  982
+ ],
+ "seed": 7100014,
+ "split": "test",
+ "font": "Monaco.ttf",
+ "font_size": 14,
+ "lines": [
+  {
+   "text": "    http://en.wikipedia.org/wiki/IEEE_854-1987",
+   "bbox": [
+    233,
+    49,
+    601,
+    63
+   ]
+  },
+  {
+   "text": "Decimal floating point has finite precision with arbitrarily large bounds.",
+   "bbox": [
+    233,
+    87,
+    825,
+    101
+   ]
+  },
+  {
+   "text": "The purpose of this module is to support arithmetic using familiar",
+   "bbox": [
+    233,
+    125,
+    761,
+    139
+   ]
+  },
+  {
+   "text": "\"schoolhouse\" rules and to avoid some of the tricky representation",
+   "bbox": [
+    233,
+    144,
+    761,
+    158
+   ]
+  },
+  {
+   "text": "issues associated with binary floating point.  The package is especially",
+   "bbox": [
+    233,
+    163,
+    809,
+    177
+   ]
+  },
+  {
+   "text": "useful for financial applications or for contexts where users have",
+   "bbox": [
+    233,
+    182,
+    761,
+    196
+   ]
+  },
+  {
+   "text": "expectations that are at odds with binary floating point (for instance,",
+   "bbox": [
+    233,
+    200,
+    801,
+    215
+   ]
+  },
+  {
+   "text": "in binary floating point, 1.00 % 0.1 gives 0.09999999999999995 instead",
+   "bbox": [
+    233,
+    220,
+    793,
+    234
+   ]
+  },
+  {
+   "text": "of 0.0; Decimal('1.00') % Decimal('0.1') returns the expected",
+   "bbox": [
+    233,
+    238,
+    721,
+    253
+   ]
+  },
+  {
+   "text": "Decimal('0.00')).",
+   "bbox": [
+    233,
+    257,
+    369,
+    271
+   ]
+  },
+  {
+   "text": "Here are some examples of using the decimal module:",
+   "bbox": [
+    233,
+    296,
+    641,
+    310
+   ]
+  },
+  {
+   "text": ">>> from decimal import *",
+   "bbox": [
+    233,
+    334,
+    433,
+    348
+   ]
+  },
+  {
+   "text": ">>> setcontext(ExtendedContext)",
+   "bbox": [
+    233,
+    352,
+    481,
+    366
+   ]
+  },
+  {
+   "text": ">>> Decimal(0)",
+   "bbox": [
+    233,
+    371,
+    345,
+    385
+   ]
+  },
+  {
+   "text": "Decimal('0')",
+   "bbox": [
+    233,
+    390,
+    329,
+    404
+   ]
+  },
+  {
+   "text": ">>> Decimal('1')",
+   "bbox": [
+    233,
+    409,
+    361,
+    423
+   ]
+  },
+  {
+   "text": "Decimal('1')",
+   "bbox": [
+    233,
+    428,
+    329,
+    442
+   ]
+  },
+  {
+   "text": ">>> Decimal('-.0123')",
+   "bbox": [
+    233,
+    447,
+    401,
+    461
+   ]
+  },
+  {
+   "text": "Decimal('-0.0123')",
+   "bbox": [
+    233,
+    466,
+    377,
+    480
+   ]
+  },
+  {
+   "text": ">>> Decimal(123456)",
+   "bbox": [
+    233,
+    485,
+    385,
+    499
+   ]
+  },
+  {
+   "text": "Decimal('123456')",
+   "bbox": [
+    233,
+    504,
+    369,
+    518
+   ]
+  },
+  {
+   "text": ">>> Decimal('123.45e12345678')",
+   "bbox": [
+    233,
+    523,
+    473,
+    537
+   ]
+  },
+  {
+   "text": "Decimal('1.2345E+12345680')",
+   "bbox": [
+    233,
+    542,
+    449,
+    556
+   ]
+  },
+  {
+   "text": ">>> Decimal('1.33') + Decimal('1.27')",
+   "bbox": [
+    233,
+    561,
+    529,
+    575
+   ]
+  },
+  {
+   "text": "Decimal('2.60')",
+   "bbox": [
+    233,
+    580,
+    353,
+    594
+   ]
+  },
+  {
+   "text": ">>> Decimal('12.34') + Decimal('3.87') - Decimal('18.41')",
+   "bbox": [
+    233,
+    599,
+    689,
+    613
+   ]
+  },
+  {
+   "text": "Decimal('-2.20')",
+   "bbox": [
+    233,
+    618,
+    361,
+    632
+   ]
+  },
+  {
+   "text": ">>> dig = Decimal(1)",
+   "bbox": [
+    233,
+    637,
+    393,
+    652
+   ]
+  },
+  {
+   "text": ">>> print(dig / Decimal(3))",
+   "bbox": [
+    233,
+    656,
+    449,
+    671
+   ]
+  },
+  {
+   "text": "0.333333333",
+   "bbox": [
+    233,
+    676,
+    321,
+    687
+   ]
+  },
+  {
+   "text": ">>> getcontext().prec = 18",
+   "bbox": [
+    233,
+    694,
+    441,
+    709
+   ]
+  },
+  {
+   "text": ">>> print(dig / Decimal(3))",
+   "bbox": [
+    233,
+    713,
+    449,
+    728
+   ]
+  },
+  {
+   "text": "0.333333333333333333",
+   "bbox": [
+    233,
+    733,
+    393,
+    744
+   ]
+  },
+  {
+   "text": ">>> print(dig.sqrt())",
+   "bbox": [
+    233,
+    751,
+    401,
+    766
+   ]
+  },
+  {
+   "text": "1",
+   "bbox": [
+    233,
+    771,
+    241,
+    782
+   ]
+  },
+  {
+   "text": ">>> print(Decimal(3).sqrt())",
+   "bbox": [
+    233,
+    789,
+    457,
+    804
+   ]
+  },
+  {
+   "text": "1.73205080756887729",
+   "bbox": [
+    233,
+    809,
+    385,
+    820
+   ]
+  },
+  {
+   "text": ">>> print(Decimal(3) ** 123)",
+   "bbox": [
+    233,
+    827,
+    457,
+    842
+   ]
+  },
+  {
+   "text": "4.85192780976896427E+58",
+   "bbox": [
+    233,
+    847,
+    417,
+    858
+   ]
+  },
+  {
+   "text": ">>> inf = Decimal(1) / Decimal(0)",
+   "bbox": [
+    233,
+    865,
+    497,
+    879
+   ]
+  },
+  {
+   "text": ">>> print(inf)",
+   "bbox": [
+    233,
+    884,
+    345,
+    899
+   ]
+  },
+  {
+   "text": "Infinity",
+   "bbox": [
+    233,
+    904,
+    297,
+    918
+   ]
+  },
+  {
+   "text": ">>> neginf = Decimal(-1) / Decimal(0)",
+   "bbox": [
+    233,
+    922,
+    529,
+    937
+   ]
+  },
+  {
+   "text": ">>> print(neginf)",
+   "bbox": [
+    233,
+    941,
+    369,
+    956
+   ]
+  }
+ ],
+ "text": "    http://en.wikipedia.org/wiki/IEEE_854-1987\nDecimal floating point has finite precision with arbitrarily large bounds.\nThe purpose of this module is to support arithmetic using familiar\n\"schoolhouse\" rules and to avoid some of the tricky representation\nissues associated with binary floating point.  The package is especially\nuseful for financial applications or for contexts where users have\nexpectations that are at odds with binary floating point (for instance,\nin binary floating point, 1.00 % 0.1 gives 0.09999999999999995 instead\nof 0.0; Decimal('1.00') % Decimal('0.1') returns the expected\nDecimal('0.00')).\nHere are some examples of using the decimal module:\n>>> from decimal import *\n>>> setcontext(ExtendedContext)\n>>> Decimal(0)\nDecimal('0')\n>>> Decimal('1')\nDecimal('1')\n>>> Decimal('-.0123')\nDecimal('-0.0123')\n>>> Decimal(123456)\nDecimal('123456')\n>>> Decimal('123.45e12345678')\nDecimal('1.2345E+12345680')\n>>> Decimal('1.33') + Decimal('1.27')\nDecimal('2.60')\n>>> Decimal('12.34') + Decimal('3.87') - Decimal('18.41')\nDecimal('-2.20')\n>>> dig = Decimal(1)\n>>> print(dig / Decimal(3))\n0.333333333\n>>> getcontext().prec = 18\n>>> print(dig / Decimal(3))\n0.333333333333333333\n>>> print(dig.sqrt())\n1\n>>> print(Decimal(3).sqrt())\n1.73205080756887729\n>>> print(Decimal(3) ** 123)\n4.85192780976896427E+58\n>>> inf = Decimal(1) / Decimal(0)\n>>> print(inf)\nInfinity\n>>> neginf = Decimal(-1) / Decimal(0)\n>>> print(neginf)",
+ "page_id": "P14",
+ "screen": "mbp",
+ "polarity": "dark",
+ "subset": "evaluation"
+}

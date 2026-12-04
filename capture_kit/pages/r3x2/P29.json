@@ -1,0 +1,126 @@
+{
+ "theme": "web_light",
+ "res": [
+  1500,
+  1000
+ ],
+ "seed": 7100041,
+ "split": "test",
+ "font": "Supplemental/Arial.ttf",
+ "font_size": 16,
+ "lines": [
+  {
+   "text": "To use the module, start",
+   "bbox": [
+    106,
+    166,
+    355,
+    187
+   ]
+  },
+  {
+   "text": "import sqlite3 cx = sqlite3.connect(\"test.db\") # test.db will be created or opened",
+   "bbox": [
+    106,
+    213,
+    661,
+    228
+   ]
+  },
+  {
+   "text": "The special path name \":memory:\" can be provided to connect to a transientin-memory database:",
+   "bbox": [
+    106,
+    250,
+    788,
+    265
+   ]
+  },
+  {
+   "text": "Once a connection has been established, create a Cursor object and callits execute() method to perform SQL queries:",
+   "bbox": [
+    106,
+    287,
+    934,
+    302
+   ]
+  },
+  {
+   "text": "# create a table cu.execute(\"create table lang(name, first_appeared)\")",
+   "bbox": [
+    106,
+    324,
+    596,
+    339
+   ]
+  },
+  {
+   "text": "# execute a query and iterate over the result for row in cu.execute(\"select * from lang\"): print(row)",
+   "bbox": [
+    106,
+    361,
+    784,
+    376
+   ]
+  },
+  {
+   "text": "The sqlite3 module is written by Gerhard Hring <gh@ghaering.de>.",
+   "bbox": [
+    106,
+    398,
+    580,
+    413
+   ]
+  },
+  {
+   "text": "Raised when writing a zipfile, the zipfile requires ZIP64 extensionsand those extensions are disabled.",
+   "bbox": [
+    106,
+    435,
+    823,
+    450
+   ]
+  },
+  {
+   "text": "Class to create ZIP archives with Python library files and packages.",
+   "bbox": [
+    106,
+    472,
+    581,
+    487
+   ]
+  },
+  {
+   "text": "File-like object for reading an archive member.Is returned by ZipFile.open().",
+   "bbox": [
+    106,
+    509,
+    638,
+    524
+   ]
+  },
+  {
+   "text": "Class with methods to open, read, write, close, list zip files.",
+   "bbox": [
+    106,
+    546,
+    520,
+    561
+   ]
+  },
+  {
+   "text": "z = ZipFile(file, mode=\"r\", compression=ZIP_STORED, allowZip64=True, compresslevel=None)",
+   "bbox": [
+    106,
+    583,
+    784,
+    598
+   ]
+  }
+ ],
+ "text": "To use the module, start\nimport sqlite3 cx = sqlite3.connect(\"test.db\") # test.db will be created or opened\nThe special path name \":memory:\" can be provided to connect to a transientin-memory database:\nOnce a connection has been established, create a Cursor object and callits execute() method to perform SQL queries:\n# create a table cu.execute(\"create table lang(name, first_appeared)\")\n# execute a query and iterate over the result for row in cu.execute(\"select * from lang\"): print(row)\nThe sqlite3 module is written by Gerhard Hring <gh@ghaering.de>.\nRaised when writing a zipfile, the zipfile requires ZIP64 extensionsand those extensions are disabled.\nClass to create ZIP archives with Python library files and packages.\nFile-like object for reading an archive member.Is returned by ZipFile.open().\nClass with methods to open, read, write, close, list zip files.\nz = ZipFile(file, mode=\"r\", compression=ZIP_STORED, allowZip64=True, compresslevel=None)",
+ "page_id": "P29",
+ "screen": "r3x2",
+ "polarity": "light",
+ "subset": "evaluation"
+}

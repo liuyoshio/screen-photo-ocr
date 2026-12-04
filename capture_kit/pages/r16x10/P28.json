@@ -1,0 +1,99 @@
+{
+ "theme": "slide",
+ "res": [
+  1440,
+  900
+ ],
+ "seed": 7100040,
+ "split": "test",
+ "font": "Supplemental/Tahoma.ttf",
+ "font_size": 36,
+ "lines": [
+  {
+   "text": "Receive up to maxfds file",
+   "bbox": [
+    108,
+    70,
+    684,
+    120
+   ]
+  },
+  {
+   "text": "Send the list of file descriptors fds over an AF_UNIX socket.",
+   "bbox": [
+    148,
+    175,
+    1095,
+    209
+   ]
+  },
+  {
+   "text": "socketpair([family[, type[, proto]]]) -> (socket object, socket",
+   "bbox": [
+    148,
+    260,
+    1124,
+    294
+   ]
+  },
+  {
+   "text": "object)Create a pair of socket objects from the sockets returned by the",
+   "bbox": [
+    148,
+    317,
+    1279,
+    351
+   ]
+  },
+  {
+   "text": "Python unit testing framework, based on Erich Gamma's JUnit and Kent",
+   "bbox": [
+    148,
+    402,
+    1284,
+    436
+   ]
+  },
+  {
+   "text": "Beck'sSmalltalk testing framework (used with permission).",
+   "bbox": [
+    148,
+    459,
+    1072,
+    493
+   ]
+  },
+  {
+   "text": "This module contains the core framework classes that form the basis",
+   "bbox": [
+    147,
+    544,
+    1240,
+    571
+   ]
+  },
+  {
+   "text": "ofspecific test cases and suites (TestCase, TestSuite etc.), and also",
+   "bbox": [
+    148,
+    601,
+    1212,
+    635
+   ]
+  },
+  {
+   "text": "Further information is available in the bundled documentation, and from",
+   "bbox": [
+    148,
+    686,
+    1293,
+    720
+   ]
+  }
+ ],
+ "text": "Receive up to maxfds file\nSend the list of file descriptors fds over an AF_UNIX socket.\nsocketpair([family[, type[, proto]]]) -> (socket object, socket\nobject)Create a pair of socket objects from the sockets returned by the\nPython unit testing framework, based on Erich Gamma's JUnit and Kent\nBeck'sSmalltalk testing framework (used with permission).\nThis module contains the core framework classes that form the basis\nofspecific test cases and suites (TestCase, TestSuite etc.), and also\nFurther information is available in the bundled documentation, and from",
+ "page_id": "P28",
+ "screen": "r16x10",
+ "polarity": "light",
+ "subset": "evaluation"
+}
