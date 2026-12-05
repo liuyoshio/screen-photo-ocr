@@ -18,7 +18,7 @@ edit the notes in the deck, then re-run. Text in [brackets] is a stage direction
 | 11 | Guess how the camera smeared the text, then undo it | Yibo | 0:35 |
 | 12 | Blur is the hardest artifact: deblurring barely helps | Yibo | 0:25 |
 | 13 | An out-of-focus dark code page | Yibo | 0:15 |
-| 14 | Best pipeline: our A, then our C. Adding B does not help. | Yibo | 0:25 |
+| 14 | Best pipeline: straighten, then fix the light | Yibo | 0:25 |
 | 15 | Straighten, then even out the light | Yibo | 0:15 |
 | 16 | Adapt the classical methods to screens, and fix the light first | Jiawei | 0:40 |
 
@@ -28,7 +28,7 @@ Hi everyone, we are Zhuohan, Yibo and Jiawei. The photo behind me is one we took
 
 ## 2. Clean the photo first, then let a standard OCR read it (Jiawei, 0:45)
 
-We all take photos of screens: a slide in class, an error message, a friend's code. OCR, the program that turns pictures into text, is built for clean scans, and screen photos break it in three ways. [Point to the photos.] The screen is tilted, the photo is blurry, and the glass reflects the room. Our idea: keep the OCR as it is and fix the photo first, in three steps. For each step we compare a classical method, our version adapted to screens, and a neural network, and we count wrong characters. After the data, we go through the steps in this order.
+We all take photos of screens: a slide in class, an error message, a friend's code. OCR, the program that turns pictures into text, is built for clean scans, and screen photos break it in three ways. [Point to the photos.] The screen is tilted, the glass reflects the room, and the photo is blurry. Our idea: keep the OCR as it is and fix the photo first, in three steps. For each step we compare a classical method, our version adapted to screens, and a neural network, and we count wrong characters. After the data, we go through the steps in this order.
 
 ## 3. A simulator turns pages with known text into phone photos (Zhuohan, 0:25)
 
@@ -74,7 +74,7 @@ The last step is blur. Deblurring means guessing how the camera smeared the text
 
 One of my out-of-focus photos. [Point to the bottom left.] Ours sharpens the first lines nicely, but further down the text is still blurred. One blur estimate cannot fit the whole page.
 
-## 14. Best pipeline: our A, then our C. Adding B does not help. (Yibo, 0:25)
+## 14. Best pipeline: straighten, then fix the light (Yibo, 0:25)
 
 Now all three together, in pipeline order. [Point to the left chart.] In simulation, the classical chain and the neural chain both stay above sixty percent wrong. Ours gets down to about one in five. [Point to the right chart.] On our own photos, ours is clearly the best too. And adding deblurring at the end does not help, so our best system is just two steps.
 

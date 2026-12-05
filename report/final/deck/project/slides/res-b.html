@@ -1,34 +1,34 @@
 <section id="res-b" class="slide">
-<div class="nav"><p>A · Perspective</p><p>C · Light</p><p class="on">B · Blur</p><p>All three</p></div>
+<div class="nav"><p>Perspective</p><p>Reflections &amp; light</p><p class="on">Blur</p><p>All three</p></div>
 <div class="head in" style="--i:0">
-<p class="eyebrow">B · BLUR · RESULTS</p>
+<p class="eyebrow">BLUR · RESULTS</p>
 <h2 class="title">Blur is the hardest artifact: deblurring barely helps</h2>
 </div>
 <div class="dual in" style="--i:1">
 <div class="chart">
 <p class="chart-h">Simulated · 180 photos</p>
 <div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:160px"></div><p class="val">0.36</p></div></div>
-<div class="row"><p class="lab">B1 Pan L0</p><div class="track"><div class="bar" style="width:180px"></div><p class="val">0.40</p></div></div>
+<div class="row"><p class="lab">Classical L0</p><div class="track"><div class="bar" style="width:180px"></div><p class="val">0.40</p></div></div>
 <div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:141px"></div><p class="val-blue">0.31</p></div></div>
-<div class="row"><p class="lab">B2 NAFNet</p><div class="track"><div class="bar" style="width:137px"></div><p class="val">0.31</p></div></div>
+<div class="row"><p class="lab">Learned NAFNet</p><div class="track"><div class="bar" style="width:137px"></div><p class="val">0.31</p></div></div>
 <div class="row"><p class="lab">True blur kernel</p><div class="track"><div class="bar ref" style="width:80px"></div><p class="val">0.18 reference</p></div></div>
 </div>
 <div class="chart">
-<p class="chart-h">Our photos · 96, after our A</p>
-<div class="row"><p class="lab">No B step</p><div class="track"><div class="bar" style="width:253px"></div><p class="val">0.56</p></div></div>
-<div class="row"><p class="lab">B1 Pan L0</p><div class="track"><div class="bar" style="width:301px"></div><p class="val">0.67</p></div></div>
+<p class="chart-h">Our photos · 96, after our straightening</p>
+<div class="row"><p class="lab">No deblurring</p><div class="track"><div class="bar" style="width:253px"></div><p class="val">0.56</p></div></div>
+<div class="row"><p class="lab">Classical L0</p><div class="track"><div class="bar" style="width:301px"></div><p class="val">0.67</p></div></div>
 <div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:238px"></div><p class="val-blue">0.53</p></div></div>
-<div class="row"><p class="lab">B2 NAFNet</p><div class="track"><div class="bar" style="width:246px"></div><p class="val">0.55</p></div></div>
+<div class="row"><p class="lab">Learned NAFNet</p><div class="track"><div class="bar" style="width:246px"></div><p class="val">0.55</p></div></div>
 <div class="row"><p class="lab">True blur kernel</p><div class="track"><p class="val">unknown for real photos</p></div></div>
 </div>
 </div>
-<p class="cap in" style="--i:2">CER, lower is better. Simulated: straightened with the true corners first. Our photos: straightened with our A first, then each B method.</p>
+<p class="cap in" style="--i:2">CER, lower is better. Simulated: straightened with the true corners first. Our photos: straightened with our method first, then each deblurring method.</p>
 <div class="cards in" style="--i:3">
 <div class="card"><p class="h3">Simulated</p><p class="small">Ours and the NAFNet help a little; ours only on dark pages. Knowing the true blur halves the error: estimating the blur is the hard part.</p></div>
 <div class="card"><p class="h3">Real</p><p class="small">No method helps significantly. The original L0 method makes it worse (p = 0.004); our version avoids that.</p></div>
 <div class="card"><p class="h3">Likely reason (not verified)</p><p class="small">After straightening, the blur changes across the page, but every method assumes one blur for the whole image.</p></div>
 </div>
-<p class="foot-l">Yibo Xu · Results B</p>
+<p class="foot-l">Yibo Xu · Blur</p>
 <p class="foot-r"></p>
 <aside>[Yibo, 0:25] [Point to the left chart.] In simulation, ours and the network help only a little. With the true blur the error halves, so the guessing is the hard part. [Point to the right chart.] On our photos nothing helps significantly. The original method even makes it worse; ours avoids that. Our guess why: after straightening, the blur changes across the page, but every method assumes one blur.</aside>
 </section>

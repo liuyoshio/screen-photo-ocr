@@ -3,20 +3,19 @@
 <p class="eyebrow">OBJECTIVE AND ARTIFACTS</p>
 <h2 class="title">Clean the photo first, then let a standard OCR read it</h2>
 </div>
-<div class="arts in" style="--i:1">
-<div class="art"><img class="art-img" src="/_blob/48f02f9cbfafefb4355b307e23eec512" alt="Our photo of a slide page taken from the side, so the text lines slant"><p class="art-k"><b>A · Perspective</b>: the screen is tilted</p></div>
-<div class="art"><img class="art-img" src="/_blob/85ed76bc03adef34a7ca4300b2bcad76" alt="A close crop of our photo of a dark code page, out of focus"><p class="art-k"><b>B · Blur</b>: out of focus or hand shake</p></div>
-<div class="art"><img class="art-img" src="/_blob/04ce0836adcde875108e0228f37bab49" alt="Our photo of a dark code page with a window reflected over the text"><p class="art-k"><b>C · Reflections</b>: a window on the glass</p></div>
-<div class="art"><img class="art-img" src="/_blob/fd8850a08ded3722807e8b44e0e0fd08" alt="Our photo of a light code page with a bright lamp spot in the middle"><p class="art-k"><b>C · Uneven light</b>: a lamp spot</p></div>
+<div class="arts arts3 in" style="--i:1">
+<div class="art"><img class="art-img" src="/_blob/48f02f9cbfafefb4355b307e23eec512" alt="Our photo of a slide page taken from the side, so the text lines slant"><p class="art-k"><b>Perspective</b>: the screen is tilted</p></div>
+<div class="art"><img class="art-img" src="/_blob/04ce0836adcde875108e0228f37bab49" alt="Our photo of a dark code page with a window reflected over the text"><p class="art-k"><b>Reflections &amp; light</b>: a window on the glass</p></div>
+<div class="art"><img class="art-img" src="/_blob/85ed76bc03adef34a7ca4300b2bcad76" alt="A close crop of our photo of a dark code page, out of focus"><p class="art-k"><b>Blur</b>: out of focus or hand shake</p></div>
 </div>
 <div class="flow in" style="--i:2">
 <div class="step"><p class="step-t">Phone photo</p></div>
 <x-connector class="arrow"></x-connector>
-<div class="step key"><p class="step-k">A</p><p class="step-t">Straighten</p></div>
+<div class="step key"><p class="step-k">1</p><p class="step-t">Straighten</p></div>
 <x-connector class="arrow"></x-connector>
-<div class="step key"><p class="step-k">C</p><p class="step-t">Even out light</p></div>
+<div class="step key"><p class="step-k">2</p><p class="step-t">Even out light</p></div>
 <x-connector class="arrow"></x-connector>
-<div class="step key"><p class="step-k">B</p><p class="step-t">Sharpen</p></div>
+<div class="step key"><p class="step-k">3</p><p class="step-t">Sharpen</p></div>
 <x-connector class="arrow"></x-connector>
 <div class="step"><p class="step-t">Tesseract OCR, unchanged</p></div>
 <x-connector class="arrow"></x-connector>
@@ -29,5 +28,5 @@
 </div>
 <p class="foot-l">Jiawei Liu · Objective</p>
 <p class="foot-r"></p>
-<aside>[Jiawei, 0:45] We all take photos of screens: a slide in class, an error message, a friend's code. OCR, the program that turns pictures into text, is built for clean scans, and screen photos break it in three ways. [Point to the photos.] The screen is tilted, the photo is blurry, and the glass reflects the room. Our idea: keep the OCR as it is and fix the photo first, in three steps. For each step we compare a classical method, our version adapted to screens, and a neural network, and we count wrong characters. After the data, we go through the steps in this order.</aside>
+<aside>[Jiawei, 0:45] We all take photos of screens: a slide in class, an error message, a friend's code. OCR, the program that turns pictures into text, is built for clean scans, and screen photos break it in three ways. [Point to the photos.] The screen is tilted, the glass reflects the room, and the photo is blurry. Our idea: keep the OCR as it is and fix the photo first, in three steps. For each step we compare a classical method, our version adapted to screens, and a neural network, and we count wrong characters. After the data, we go through the steps in this order.</aside>
 </section>

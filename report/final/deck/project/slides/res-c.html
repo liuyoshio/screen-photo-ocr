@@ -1,34 +1,34 @@
 <section id="res-c" class="slide">
-<div class="nav"><p>A · Perspective</p><p class="on">C · Light</p><p>B · Blur</p><p>All three</p></div>
+<div class="nav"><p>Perspective</p><p class="on">Reflections &amp; light</p><p>Blur</p><p>All three</p></div>
 <div class="head in" style="--i:0">
-<p class="eyebrow">C · REFLECTIONS AND UNEVEN LIGHT · RESULTS</p>
+<p class="eyebrow">REFLECTIONS AND UNEVEN LIGHT · RESULTS</p>
 <h2 class="title">Our light correction keeps dark pages readable; division does not</h2>
 </div>
 <div class="dual in" style="--i:1">
 <div class="chart">
 <p class="chart-h">Simulated · 180 photos</p>
 <div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:104px"></div><p class="val">0.23</p></div></div>
-<div class="row"><p class="lab">C1 division</p><div class="track"><div class="bar" style="width:167px"></div><p class="val">0.37</p></div></div>
+<div class="row"><p class="lab">Classical division</p><div class="track"><div class="bar" style="width:167px"></div><p class="val">0.37</p></div></div>
 <div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:28px"></div><p class="val-blue">0.06</p></div></div>
-<div class="row"><p class="lab">C2 U-Net</p><div class="track"><div class="bar" style="width:61px"></div><p class="val">0.14</p></div></div>
+<div class="row"><p class="lab">Learned U-Net</p><div class="track"><div class="bar" style="width:61px"></div><p class="val">0.14</p></div></div>
 <div class="row"><p class="lab">Clean capture</p><div class="track"><div class="bar ref" style="width:25px"></div><p class="val">0.06 best case</p></div></div>
 </div>
 <div class="chart">
-<p class="chart-h">Our photos · 96, after our A</p>
-<div class="row"><p class="lab">No C step</p><div class="track"><div class="bar" style="width:253px"></div><p class="val">0.56</p></div></div>
-<div class="row"><p class="lab">C1 division</p><div class="track"><div class="bar" style="width:211px"></div><p class="val">0.47</p></div></div>
+<p class="chart-h">Our photos · 96, after our straightening</p>
+<div class="row"><p class="lab">No light step</p><div class="track"><div class="bar" style="width:253px"></div><p class="val">0.56</p></div></div>
+<div class="row"><p class="lab">Classical division</p><div class="track"><div class="bar" style="width:211px"></div><p class="val">0.47</p></div></div>
 <div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:155px"></div><p class="val-blue">0.34</p></div></div>
-<div class="row"><p class="lab">C2 U-Net</p><div class="track"><div class="bar" style="width:252px"></div><p class="val">0.56</p></div></div>
+<div class="row"><p class="lab">Learned U-Net</p><div class="track"><div class="bar" style="width:252px"></div><p class="val">0.56</p></div></div>
 <div class="row"><p class="lab">Clean capture</p><div class="track"><p class="val">none for real photos</p></div></div>
 </div>
 </div>
-<p class="cap in" style="--i:2">CER, lower is better. Simulated: straightened with the true corners first. Our photos: straightened with our A first, then each C method.</p>
+<p class="cap in" style="--i:2">CER, lower is better. Simulated: straightened with the true corners first. Our photos: straightened with our method first, then each light method.</p>
 <div class="cards in" style="--i:3">
 <div class="card"><p class="h3">Dark pages</p><p class="small">Division turns dark pages white and loses the text. Ours is better on 35 of 36 dark photos.</p></div>
 <div class="card"><p class="h3">Light pages</p><p class="small">Division is slightly better than ours here (p = 0.02), the same pattern as in simulation.</p></div>
 <div class="card"><p class="h3">Overall</p><p class="small">Ours beats division (p &lt; 0.001) and the U-Net (p &lt; 10⁻⁹). The U-Net does not help real photos.</p></div>
 </div>
-<p class="foot-l">Jiawei Liu · Results C</p>
+<p class="foot-l">Jiawei Liu · Reflections and light</p>
 <p class="foot-r"></p>
 <aside>[Jiawei, 0:25] [Point to the left chart.] In simulation, ours is almost as good as a photo with no reflection. [Point to the right chart.] On our photos it is again the best. It wins on almost every dark page, where division turns the page white. On light pages plain division is still slightly better, just as in simulation. The network does not carry over to real photos.</aside>
 </section>

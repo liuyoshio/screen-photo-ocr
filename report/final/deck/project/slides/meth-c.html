@@ -1,7 +1,7 @@
 <section id="meth-c" class="slide">
-<div class="nav"><p>A · Perspective</p><p class="on">C · Light</p><p>B · Blur</p><p>All three</p></div>
+<div class="nav"><p>Perspective</p><p class="on">Reflections &amp; light</p><p>Blur</p><p>All three</p></div>
 <div class="head in" style="--i:0">
-<p class="eyebrow">C · REFLECTIONS AND UNEVEN LIGHT · METHODS</p>
+<p class="eyebrow">REFLECTIONS AND UNEVEN LIGHT · METHODS</p>
 <h2 class="title">Reflections add light; dividing alone cannot remove them</h2>
 </div>
 <div class="cols" style="gap:48px">
@@ -12,16 +12,16 @@
 <div class="col in" style="--i:2; flex:1">
 <p class="why">Parts of the page lose contrast, and OCR drops whole regions.</p>
 <div class="methods">
-<div class="method"><p class="tag">C1 · classical</p><p class="mtext">Background division, made for paper: estimate the background brightness and divide by it.</p></div>
-<div class="method ours" style="flex-direction:column; gap:6px"><p class="tag-blue" style="width:auto">Ours · C1 adapted to screens</p>
+<div class="method"><p class="tag">Classical</p><p class="mtext">Background division, made for paper: estimate the background brightness and divide by it.</p></div>
+<div class="method ours" style="flex-direction:column; gap:6px"><p class="tag-blue" style="width:auto">Ours · the classical method, adapted to screens</p>
 <p class="mtext"><b>Reflections add light</b> → subtract the local black level</p>
 <p class="mtext"><b>Backlight multiplies</b> → divide by the local white − black</p>
 <p class="mtext"><b>Dark mode</b> → test first whether the page is dark or light</p></div>
-<div class="method"><p class="tag">C2 · learned</p><p class="mtext">A U-Net predicts the added light and a gain map, trained on 1,200 simulated photos.</p></div>
+<div class="method"><p class="tag">Learned</p><p class="mtext">A U-Net predicts the added light and a gain map, trained on 1,200 simulated photos.</p></div>
 </div>
 </div>
 </div>
-<p class="foot-l">Jiawei Liu · C · Reflections and light</p>
+<p class="foot-l">Jiawei Liu · Reflections and light</p>
 <p class="foot-r"></p>
 <aside>[Jiawei, 0:35] Once the screen is straight, the next problem is the light. A screen photo is the page times the backlight, plus the reflection of the room. The classical method, background division, was made for paper: estimate the background and divide by it. That evens out the light, but a reflection is added light, and division cannot remove it. Ours does both: in every small area, subtract the black level, then divide by what is left. And it first checks whether the page is dark or light.</aside>
 </section>

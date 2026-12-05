@@ -1,8 +1,8 @@
 <section id="combo" class="slide alt">
-<div class="nav"><p>A · Perspective</p><p>C · Light</p><p>B · Blur</p><p class="on">All three</p></div>
+<div class="nav"><p>Perspective</p><p>Reflections &amp; light</p><p>Blur</p><p class="on">All three</p></div>
 <div class="head in" style="--i:0">
 <p class="eyebrow">ALL THREE TOGETHER · RESULTS</p>
-<h2 class="title">Best pipeline: our A, then our C. Adding B does not help.</h2>
+<h2 class="title">Best pipeline: straighten, then fix the light</h2>
 </div>
 <div class="dual in" style="--i:1">
 <div class="chart">
@@ -10,8 +10,8 @@
 <div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:377px"></div><p class="val">0.84</p></div></div>
 <div class="row"><p class="lab">Classical chain</p><div class="track"><div class="bar" style="width:306px"></div><p class="val">0.68</p></div></div>
 <div class="row"><p class="lab">Neural chain</p><div class="track"><div class="bar" style="width:286px"></div><p class="val">0.64</p></div></div>
-<div class="row"><p class="lab">Ours A → C → B</p><div class="track"><div class="bar" style="width:104px; background:#8FB0EC"></div><p class="val">0.23</p></div></div>
-<div class="row"><p class="lab-blue">Ours A → C</p><div class="track"><div class="bar ours" style="width:96px"></div><p class="val-blue">0.21</p></div></div>
+<div class="row"><p class="lab">Ours + deblurring</p><div class="track"><div class="bar" style="width:104px; background:#8FB0EC"></div><p class="val">0.23</p></div></div>
+<div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:96px"></div><p class="val-blue">0.21</p></div></div>
 <div class="row"><p class="lab">Clean capture</p><div class="track"><div class="bar ref" style="width:28px"></div><p class="val">0.06 best case</p></div></div>
 </div>
 <div class="chart">
@@ -19,16 +19,16 @@
 <div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:340px"></div><p class="val">0.76</p></div></div>
 <div class="row"><p class="lab">Classical chain</p><div class="track"><div class="bar" style="width:356px"></div><p class="val">0.79</p></div></div>
 <div class="row"><p class="lab">Neural chain</p><div class="track"><div class="bar" style="width:292px"></div><p class="val">0.65</p></div></div>
-<div class="row"><p class="lab">Ours A → C → B</p><div class="track"><div class="bar" style="width:169px; background:#8FB0EC"></div><p class="val">0.38</p></div></div>
-<div class="row"><p class="lab-blue">Ours A → C</p><div class="track"><div class="bar ours" style="width:152px"></div><p class="val-blue">0.34</p></div></div>
+<div class="row"><p class="lab">Ours + deblurring</p><div class="track"><div class="bar" style="width:169px; background:#8FB0EC"></div><p class="val">0.38</p></div></div>
+<div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:152px"></div><p class="val-blue">0.34</p></div></div>
 <div class="row"><p class="lab">Clean capture</p><div class="track"><p class="val">none for real photos</p></div></div>
 </div>
 </div>
-<p class="cap in" style="--i:2">CER, lower is better. Classical chain: A1 → C1 → B1. Neural chain: A2 → C2 → B2. Which of our pipelines to report was fixed on the simulated training-distribution dev set, before testing.</p>
+<p class="cap in" style="--i:2">CER, lower is better. Ours: our straightening, then our light correction. Classical chain: the three classical methods; neural chain: the three networks. Which of our pipelines to report was fixed on the simulated training-distribution dev set, before testing.</p>
 <div class="cards in" style="--i:3">
-<div class="card"><p class="h3">Ours wins on both</p><p class="small">Our A → C beats both chains and no correction, on simulated and on real photos (all p &lt; 10⁻⁸, paired Wilcoxon).</p></div>
-<div class="card"><p class="h3">C carries the gain</p><p class="small">After our A, adding our C cuts the real error by 40% (71 of 96 photos better).</p></div>
-<div class="card"><p class="h3">B: no gain</p><p class="small">Deblurring after C changes nothing significant (p = 0.5 simulated, 0.7 real).</p></div>
+<div class="card"><p class="h3">Ours wins on both</p><p class="small">Ours beats both chains and no correction, on simulated and on real photos (all p &lt; 10⁻⁸, paired Wilcoxon).</p></div>
+<div class="card"><p class="h3">The light step carries the gain</p><p class="small">After our straightening, adding our light correction cuts the real error by 40% (71 of 96 photos better).</p></div>
+<div class="card"><p class="h3">Deblurring: no gain</p><p class="small">Deblurring at the end changes nothing significant (p = 0.5 simulated, 0.7 real).</p></div>
 </div>
 <p class="foot-l">Yibo Xu · Combined artifacts</p>
 <p class="foot-r"></p>

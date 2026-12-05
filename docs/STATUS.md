@@ -280,8 +280,10 @@ real tuning subset. Report the sim-to-real gap honestly, especially for the lear
   used for bigger pictures: title; objective and artifacts (our own photos as examples); two dataset
   slides (simulated, ours); then for A, C, B in pipeline order three slides each: methods (classical,
   ours adapted to screens, learned), results (simulated and real charts side by side), examples on our
-  photos; the combined pipeline (chart + raw → A → A → C strips); conclusion. A small tracker
-  (A · C · B · All three) at the top of the section slides shows where the talk is.
+  photos; the combined pipeline (chart + raw → straightened → + light strips); conclusion. A small tracker
+  (Perspective · Reflections & light · Blur · All three) at the top of the section slides shows where
+  the talk is. The slides avoid the internal A/B/C and A1/A2 codes (the audience does not know them):
+  methods are named "classical", "ours", "learned" plus the step (straightening, light correction, deblurring).
   Speakers: Jiawei title, objective, C, conclusion; Zhuohan datasets, A; Yibo B, combined. The
   speaker notes are the talk script, written to name few numbers aloud (feedback on the update talk:
   too much number reading); `python report/final/make_script.py` collects them into
