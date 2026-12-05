@@ -1,6 +1,7 @@
 <section id="res-a" class="slide">
+<div class="nav"><p class="on">A · Perspective</p><p>C · Light</p><p>B · Blur</p><p>All three</p></div>
 <div class="head in" style="--i:0">
-<p class="eyebrow">RESULTS · A · PERSPECTIVE</p>
+<p class="eyebrow">A · PERSPECTIVE · RESULTS</p>
 <h2 class="title">Finding screen edges by lines beats finding them by contours</h2>
 </div>
 <div class="dual in" style="--i:1">
@@ -13,7 +14,7 @@
 <div class="row"><p class="lab">True corners</p><div class="track"><div class="bar ref" style="width:37px"></div><p class="val">0.08 best case</p></div></div>
 </div>
 <div class="chart">
-<p class="chart-h">Our photos · 95 photos</p>
+<p class="chart-h">Our photos · 96 photos</p>
 <div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:340px"></div><p class="val">0.76</p></div></div>
 <div class="row"><p class="lab">A1 contours</p><div class="track"><div class="bar" style="width:379px"></div><p class="val">0.84</p></div></div>
 <div class="row"><p class="lab-blue">Ours: lines</p><div class="track"><div class="bar ours" style="width:252px"></div><p class="val-blue">0.56</p></div></div>
@@ -29,5 +30,5 @@
 </div>
 <p class="foot-l">Zhuohan Zhou · Results A</p>
 <p class="foot-r"></p>
-<aside>[Zhuohan, 0:40] First, perspective. Shorter bars are better. The classical method, A1, looks for the screen as a closed contour, like a document scanner. On simulated photos it finds the screen less than half the time. Our version looks for straight edge lines instead, and that brings the error close to the best case with perfect corners. The neural network is about as good. [Point to the right chart.] On our own photos, contours do worse than doing nothing, and ours is the best of the three. The bars stay long here because A only straightens the photo: the blur and the reflections are still there.</aside>
+<aside>[Zhuohan, 0:25] Shorter bars are better. [Point to the left chart.] In simulation, the outline method finds the screen less than half the time. Ours comes close to perfect corners, and the network is about as good. [Point to the right chart.] On our photos, the outline method is worse than doing nothing, and ours is the best. The bars stay long because blur and reflections are still there.</aside>
 </section>

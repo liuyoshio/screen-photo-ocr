@@ -169,6 +169,12 @@ SUMMARY_PAIRS = [('none', 'ours_A'), ('A1', 'ours_A'), ('A2', 'ours_A'), ('none'
                  ('ours_A', 'A_B1'), ('ours_A', 'ours_noC'), ('ours_A', 'A_B2'), ('A_B1', 'ours_noC'), ('A_B2', 'ours_noC'),
                  ('classical', 'ours_noB'), ('learned', 'ours_noB'), ('none', 'ours_noB'),
                  ('ours_noB', 'ours_Cre'), ('ours_noB', 'ours'), ('ours_noB', 'ours_BthenC'), ('classical', 'learned')]
+# the same tests on subsets of the readable evaluation-page photos: (label, column, value, pairs)
+SUBSET_PAIRS = [('dark pages', 'polarity', 'dark', [('A_C1', 'ours_noB'), ('A_C2', 'ours_noB'), ('ours_A', 'A_C1'),
+                                                    ('ours_A', 'ours_noC'), ('ours_A', 'A_B2')]),
+                ('light pages', 'polarity', 'light', [('A_C1', 'ours_noB'), ('ours_A', 'A_C1')]),
+                ('light pages, no sheet', 'light_nosheet', True, [('A_C1', 'ours_noB')]),
+                ("Yibo's photos", 'member', 'Yibo', [('ours_A', 'ours_noC'), ('ours_A', 'A_B2'), ('A_B1', 'ours_noC')])]
 
 
 def summary(csv=OUT_CSV):
@@ -214,18 +220,27 @@ def summary(csv=OUT_CSV):
     table(ev, 'Evaluation pages (P07-P30), all photos')
     table(ev[ev['readable']], f'Evaluation pages, readable photos (some pipeline CER < {UNREADABLE_CER})')
     table(df[df['readable']], 'All pages (tuning P01-P06 included), readable photos')
-    d = ev[ev['readable']].pivot_table(index='photo', columns='pipeline', values='cer')
+    rd = ev[ev['readable']].assign(light_nosheet=lambda x: (x['polarity'] == 'light') & (x['theme'] != 'sheet'))
+
+    def tests(sel, pairs):
+        d = sel.pivot_table(index='photo', columns='pipeline', values='cer')
+        for a, b in pairs:
+            if a not in d or b not in d:
+                continue
+            x = (d[b] - d[a]).dropna()
+            nz = x[x.abs() > 1e-9]
+            p = wilcoxon(nz).pvalue if len(nz) >= 5 else float('nan')
+            print(f'| {a} | {b} | {len(x)} | {d[a].mean():.3f} | {d[b].mean():.3f} | {x.mean():+.3f} | '
+                  f'{(x < -1e-9).sum()} / {(x.abs() <= 1e-9).sum()} / {(x > 1e-9).sum()} | {p:.2g} |')
+
+    head = '| a | b | n | mean a | mean b | mean diff | b better / tie / worse | Wilcoxon p |\n|---|---|---|---|---|---|---|---|'
     print('### Paired tests, readable evaluation-page photos (CER; diff = b - a, negative = b better)\n')
-    print('| a | b | n | mean a | mean b | mean diff | b better / tie / worse | Wilcoxon p |')
-    print('|---|---|---|---|---|---|---|---|')
-    for a, b in SUMMARY_PAIRS:
-        if a not in d or b not in d:
-            continue
-        x = (d[b] - d[a]).dropna()
-        nz = x[x.abs() > 1e-9]
-        p = wilcoxon(nz).pvalue if len(nz) >= 5 else float('nan')
-        print(f'| {a} | {b} | {len(x)} | {d[a].mean():.3f} | {d[b].mean():.3f} | {x.mean():+.3f} | '
-              f'{(x < -1e-9).sum()} / {(x.abs() <= 1e-9).sum()} / {(x > 1e-9).sum()} | {p:.2g} |')
+    print(head)
+    tests(rd, SUMMARY_PAIRS)
+    for label, col, val, pairs in SUBSET_PAIRS:
+        print(f'\n### Paired tests, {label} (readable evaluation-page photos, uncorrected p)\n')
+        print(head)
+        tests(rd[rd[col] == val], pairs)
 
 
 def main():

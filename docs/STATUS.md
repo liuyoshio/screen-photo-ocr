@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-04. Update this file whenever you finish a piece of work.
+Last updated: 2026-12-05. Update this file whenever you finish a piece of work.
 
 ## Team and repository
 | Member | Artifact | Name |
@@ -76,6 +76,14 @@ gives 100 and 66.67 points, so an even split gives everyone the full project gra
 | B blur (180) | 0.356 | 0.462 / 0.385 (cepstrum + Wiener / RL), 0.401 (Pan L0) | 0.313; 0.257 (+ OCR fallback †) | 0.305 (NAFNet-style) | 0.178 (non-blind L0, true PSF) |
 | C glare (180) | 0.231 | 0.253 CLAHE, 0.370 bg-division, 0.426 Sauvola, 0.137 homomorphic | 0.083 (`screen_adapted`); **0.062** (`screen_adapted_full`) | 0.135 (v1); 0.128 (v2 †) | 0.056 (clean capture) |
 
+### Real photos (our 96 evaluation-page photos, Tesseract CER; `results/real/NOTES.md`)
+| | none / no step | unadapted conventional | screen-adapted (ours) | learned |
+|---|---|---|---|---|
+| A perspective (raw photo) | 0.758 | 0.844 (contours) | **0.563** | 0.619 (CNN) |
+| C after our A | 0.563 | 0.469 (division) | **0.344** | 0.560 (U-Net) |
+| B after our A | 0.563 | 0.668 (Pan L0) | 0.529 (n.s. vs none) | 0.547 (NAFNet, n.s.) |
+| Full pipeline | 0.758 | 0.792 (A1 → C1 → B1) | **0.344** (A → C) | 0.652 (A2 → C2 → B2) |
+
 ### Methods to use in the combined pipeline and on real photos
 | Role | A perspective | B blur | C glare |
 |---|---|---|---|
@@ -113,8 +121,18 @@ B defocus/shake, C window/lamp/ceiling/low brightness, 4 combined each); photos 
 with a `notes.txt`. `eval_photo.identify` now adds a
 text-layout match to the OCR match: OCR alone found the page on 4 of 8 simulated combo photos, the sum
 on 40 of 40 (the aspect tie-break picked the wrong shape once, hence `--screen`). The three Oct 31
-photos are no longer on the Desktop, so the new identification was not re-run on them. Still to do:
-`run_real.py` over the delivered folders, and the shared storage location below.
+photos are no longer on the Desktop, so the new identification was not re-run on them. Done since: see
+"Real capture set" below.
+
+**Real capture set (2026-12-05, Jiawei; `results/real/NOTES.md`).** Zhuohan and Yibo each photographed
+the 30 pages twice at the `mbp` shape (120 photos: iPhone 12 Pro Max + MacBook Pro 13″; 48 MP iPhone +
+ROG 16″ laptop), in `data/real/<member>/` and the team Drive folder. Every pipeline of
+`experiments/run_pipeline.py` (15, including one artifact at a time after our A) was run on all of
+them (`run_pipeline.py real ... --screen mbp`; tables with `run_pipeline.py summary`). On the 96
+evaluation-page photos our A → C is best (CER 0.758 → 0.344; classical chain 0.792, learned chain
+0.652; p < 1e-13), our A and our C are each the best method of their artifact, and no B method helps.
+Jiawei's own reflection photos were not taken. Nothing has been tuned on the real photos yet (P01-P06
+are reserved for that).
 
 **First real photos (2026-10-31, iPhone 16 Pro, MacBook screen, page mbp/P1 only;
 `results/real/spot_check.csv`).** Tesseract CER:
@@ -219,7 +237,8 @@ photos are no longer on the Desktop, so the new identification was not re-run on
 chain 0.636, **our A → C 0.214** (headline, picked on the 120 dev photos by a rule fixed beforehand),
 our full A → C(re-exposed) → B 0.230 (n.s. vs A → C), clean capture 0.062. Deblurring does not help in
 any order (likely a spatially varying blur after rectification; not verified). C's full-range output
-must not be fed to B (strokes doubled). Still open below: a "best mix" across members, and tuning
+must not be fed to B (strokes doubled). On our real photos the same pipeline is best
+(0.758 → 0.344, `results/real/NOTES.md`). Still open below: a "best mix" across members, and tuning
 on the real photos.
 - Write `experiments/run_combo.py` for `data/synth/test/combo` (60 photos). Start from the raw
   photo; use GT only for oracle references.
@@ -255,6 +274,21 @@ real tuning subset. Report the sim-to-real gap honestly, especially for the lear
   each NOTES. The talk script is `report/update/script.md` (Nov 16: rewritten in plain words for an
   audience without image-processing background, about 1,050 words = 8 min). Zhuohan and Yibo: please check your slides (A, B)
   and your parts of the script. Still open on the deck: the team name placeholder.
+- **Final presentation (Dec 5-7, slides due Dec 7 11:59pm)**: Claude Slides deck "ECE 253 Final
+  Presentation" (private to Jiawei; Share menu for sharing, PPTX/PDF/Google Slides export):
+  https://claude.ai/artifact/CvfSXXeFYYPjMP7fGCgTgf. 16 slides in the course format, the extra slides
+  used for bigger pictures: title; objective and artifacts (our own photos as examples); two dataset
+  slides (simulated, ours); then for A, C, B in pipeline order three slides each: methods (classical,
+  ours adapted to screens, learned), results (simulated and real charts side by side), examples on our
+  photos; the combined pipeline (chart + raw → A → A → C strips); conclusion. A small tracker
+  (A · C · B · All three) at the top of the section slides shows where the talk is.
+  Speakers: Jiawei title, objective, C, conclusion; Zhuohan datasets, A; Yibo B, combined. The
+  speaker notes are the talk script, written to name few numbers aloud (feedback on the update talk:
+  too much number reading); `python report/final/make_script.py` collects them into
+  `report/final/script.md` (16 slides, about 1,050 words, 7:05 at 140 words per minute). Deck source is versioned in `report/final/deck/` (publish changes from
+  there; `deck/preview.py` renders slides locally with headless Chrome). Panels:
+  `report/final/make_panels.py all` (examples picked by fixed rules, written in its docstring).
+  Still open: the team name on the cover.
 - Final report (Dec 11): LaTeX. Reuse the style of `report/proposal/` and its `refs.bib`. The
   content comes from the NOTES.md files, `results/combo` and `results/real`. State contribution
   percentages that add up to 100.
@@ -286,6 +320,6 @@ real tuning subset. Report the sim-to-real gap honestly, especially for the lear
 - **Kernel memo**: `DEBLUR_KCACHE` (`data/cache/blur_kernels/<version>/`) is keyed by a hash of the
   kernel-stage source code (`deblur.kernel_stage_version()`). If you add a helper to the kernel
   stage, add it to `deblur._KSTAGE_FUNCS`.
-- The real-photo capture set (task 1) is being shot; `results/real/pipeline.csv` has the 3 Oct 31 photos only.
+- Real photos: 120 from two members only (two phones, two matte laptop screens); no hand-marked corners, so no detection accuracy or oracle on real photos; Tesseract only (`results/real/NOTES.md`, Limitations).
 - `corpus._clean` strips newlines before words are re-joined, so some docstring words appear glued
   ("abytes"). The GT text is glued in the same way, so the scores are unaffected; fixing it would change all data.

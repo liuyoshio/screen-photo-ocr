@@ -10,9 +10,9 @@
 </div>
 <div class="panel in" style="--i:2">
 <p class="h3">Limits and next steps</p>
-<p class="small">Only two phones and two laptops, and no hand-marked corners on real photos. Blur after straightening varies across the page, so B needs a blur kernel per region. On dark pages our line detector can take the bezel; combining it with the corner CNN is the next step for A.</p>
+<p class="small">Only two phones and two laptops, and no hand-marked corners on real photos. Blur after straightening varies across the page, so B needs a blur kernel per region. On some photos the corner CNN finds more exact corners than our line detector; combining the two is the next step for A.</p>
 </div>
 <p class="foot-l">Jiawei Liu · Conclusion</p>
 <p class="foot-r"></p>
-<aside>NOTES</aside>
+<aside>[Jiawei, 0:40] Three lessons. First, small changes that fit how screens work, like looking for straight edges or checking whether a page is dark, beat both the original methods and the networks, in simulation and on real photos. Second, light matters more than sharpness: our best system is straightening plus light correction. Third, real photos are harder: our pipeline still halves the errors, but simulation promised more. Next, we want a blur estimate per region, and to combine our edge detector with the network. Thank you, we are happy to take questions.</aside>
 </section>

@@ -1,16 +1,14 @@
 """Collect the speaker notes of the final deck into report/final/script.md.
 
-    python report/final/make_script.py <deck folder>     # the folder holding project/deck.json
+    python report/final/make_script.py [<deck folder>]   # default report/final/deck (holds project/deck.json)
 
-The deck's source (project/deck.json, deck.css, slides/*.html) is copied to report/final/deck/ so that
-the slides are versioned with the repository. Each note starts with "[Speaker, m:ss]" (the planned
+Each note starts with "[Speaker, m:ss]" (the planned
 length); the script lists the slides in deck order with their speaker, time and text.
 """
 import html
 import json
 import os
 import re
-import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -20,10 +18,6 @@ OUT = os.path.join(ROOT, 'report', 'final')
 def main(src):
     proj = os.path.join(src, 'project')
     deck = json.load(open(os.path.join(proj, 'deck.json')))
-    dst = os.path.join(OUT, 'deck', 'project')
-    if os.path.exists(dst):
-        shutil.rmtree(dst)
-    shutil.copytree(proj, dst)
     rows, total = [], 0
     for i, sid in enumerate(deck['order'], 1):
         s = open(os.path.join(proj, 'slides', sid + '.html')).read()
@@ -42,8 +36,9 @@ def main(src):
     for i, sid, t, w, s, n in rows:
         lines += ['', f'## {i}. {t} ({w}, {s // 60}:{s % 60:02d})', '', n]
     open(os.path.join(OUT, 'script.md'), 'w').write('\n'.join(lines) + '\n')
-    print(f'wrote report/final/script.md ({total // 60}:{total % 60:02d}) and report/final/deck/')
+    words = sum(len(r[5].split()) for r in rows)
+    print(f'wrote report/final/script.md: {total // 60}:{total % 60:02d} planned, {words} words')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(OUT, 'deck'))

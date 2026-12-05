@@ -1,0 +1,25 @@
+<section id="ex-b" class="slide">
+<div class="nav"><p>A · Perspective</p><p>C · Light</p><p class="on">B · Blur</p><p>All three</p></div>
+<div class="head in" style="--i:0">
+<p class="eyebrow">B · BLUR · ON OUR PHOTOS</p>
+<h2 class="title">An out-of-focus dark code page</h2>
+</div>
+<div class="pics in" style="--i:1">
+<div class="g2">
+<div class="cell"><img src="/_blob/40b6a86d812b7523d3a291aeb95a408e" alt="Crop of a dark code page after straightening: the text is blurred, the top lines less than the rest"><p class="lbl">No B step · CER 0.76</p></div>
+<div class="cell"><img src="/_blob/45341bef4f4d4be6e5a13fc6ef04d792" alt="The same crop after the original L0 method: slightly sharper top lines, darker and noisier"><p class="lbl">B1 Pan L0 · CER 0.82</p></div>
+<div class="cell"><img class="ours" src="/_blob/0110842cd6b04390d7c8114a74da24c0" alt="The same crop after our method: the top lines are sharper, the lower lines stay blurred, a patchy region at the right"><p class="lbl-b">Ours · CER 0.80</p></div>
+<div class="cell"><img src="/_blob/0accc72cf566c05c44919a4944563149" alt="The same crop after the NAFNet: about as blurred as the input"><p class="lbl">B2 NAFNet · CER 0.66</p></div>
+</div>
+<div class="side">
+<p class="h3">Sharper at the top only</p>
+<p class="small">Our method sharpens the first lines, but the lower lines stay blurred: the blur is not the same over the whole page.</p>
+<p class="h3">Next step</p>
+<p class="small">Estimate a separate blur for each region of the page.</p>
+<p class="note">Picked by rule: among Yibo’s blurred but partly readable photos (CER after our A from 0.3 to 0.9), the median gain of ours over B1. Here the NAFNet reads best.</p>
+</div>
+</div>
+<p class="foot-l">Yibo Xu · Results B</p>
+<p class="foot-r"></p>
+<aside>[Yibo, 0:15] One of my out-of-focus photos. [Point to the bottom left.] Ours sharpens the first lines nicely, but further down the text is still blurred. One blur estimate cannot fit the whole page.</aside>
+</section>

@@ -147,3 +147,16 @@ section { counter-increment: page; }
 .sgrid { display: grid; grid-template-columns: 420px 333px 385px 385px; column-gap: 24px; row-gap: 12px; align-items: start; }
 .sgrid img { height: 250px; border-radius: 8px; object-fit: cover; display: block; }
 .rowlab { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.pics { display: flex; gap: 48px; align-items: flex-start; }
+.g2 { display: grid; grid-template-columns: 528px 528px; column-gap: 24px; row-gap: 16px; }
+.g2 .cell { display: flex; flex-direction: column; gap: 6px; }
+.g2 img { width: 528px; height: 280px; border-radius: 8px; object-fit: cover; display: block; }
+.g2 img.ours { outline: 5px solid var(--blue); outline-offset: -5px; }
+.side { width: 536px; display: flex; flex-direction: column; gap: 20px; }
+/* section tracker, pinned in the top margin of the results slides */
+.nav { position: absolute; top: 52px; left: 828px; width: 964px; display: flex; gap: 10px; justify-content: flex-end; }
+.nav p { font-size: 24px; line-height: 1.2; padding: 4px 16px; border-radius: 999px; background: #E3E6EB; color: var(--faint); }
+.nav p.on { background: var(--blue); color: #FBFBF8; font-weight: 600; }
+/* method slides */
+.why { font-size: 24px; line-height: 1.35; color: var(--soft); }
+.formula { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 600; color: var(--ink); }

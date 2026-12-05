@@ -8,13 +8,16 @@ Panels (each example photo is picked by a fixed rule, written next to it, never 
   real_montage.jpg   12 of our photos, 6 per member, evenly spaced through each member's sorted file list
   strip_combo[_dark]_<0-2>.jpg   raw photo -> our A -> our A + C: the readable evaluation photo whose CER
                      gain (none - ours_noB) is the median over all readable evaluation photos (_dark: dark pages)
-  strip_<B|C>.jpg    one crop per method after our A: the median photo by the gain of our method over
-                     the original classical one (B: Yibo's photos, A_B1 - ours_noC; C: dark pages, A_C1 - ours_noB)
+  strip_<B|C>_<0-3>.jpg  one crop per method after our A (none, original classical, ours, learned): the median photo by the gain of our method over
+                     the original classical one (B: Yibo's photos that are blurred but partly readable after
+                     our A, 0.3 <= CER(ours_A) < 0.9, gain A_B1 - ours_noC; C: dark pages, gain A_C1 - ours_noB)
   sim_montage.jpg    simulated test photos: the first two of each test set (persp, blur, glare, combo)
   cover.jpg, art_<tilt|glare|lamp|blur>.jpg   illustrations only (no numbers on them), picked by eye from the
                      contact sheets: Zhuohan P14_1 (window reflection), P18_2 (tilt), P30_1 (lamp spot), Yibo p20_01 (blur)
   detect_A<1-4>.jpg  the screens found by A1 / A2 / ours on the photos at the 20/40/60/80th percentile of the
                      gain (A1 - ours_A) over the readable evaluation photos
+  method_A.jpg, method_C.jpg, method_B_shake.jpg, method_B_kernels.jpg   simulated illustrations for the
+                     method slides, copied from the Nov 20 project-update deck (not made by this script)
 
 Outputs go to report/final/panels/ (PNG/JPG, sized for a 1920x1080 slide).
 """
@@ -162,7 +165,8 @@ def do_combo(t, name='strip_combo', h=420):
 def do_method_strip(t, name, sub, base, ours, pipes):
     ph, g = median_pick(sub, sub[base] - sub[ours])
     print(f'{name} strip:', ph, {k: round(t.loc[ph, k], 3) for k in pipes}, f'(median of {len(g)})')
-    save(f'strip_{name}.jpg', hstack([fit(crop_text(stage(ph, p)), 440, 250) for p in pipes]))
+    for k, p in enumerate(pipes):  # one full-resolution crop per method (880 x 500 of the 1920-px page)
+        save(f'strip_{name}_{k}.jpg', crop_text(stage(ph, p)))
     return ph
 
 
@@ -201,7 +205,7 @@ if __name__ == '__main__':
         do_combo(t)
         do_combo(t[t['polarity'] == 'dark'], 'strip_combo_dark')
         do_detect(t)
-        do_method_strip(t, 'B', t[t['member'] == 'Yibo'], 'A_B1', 'ours_noC', ['ours_A', 'A_B1', 'ours_noC', 'A_B2'])
+        do_method_strip(t, 'B', t[(t['member'] == 'Yibo') & t['ours_A'].between(0.3, 0.9, inclusive='left')], 'A_B1', 'ours_noC', ['ours_A', 'A_B1', 'ours_noC', 'A_B2'])
         do_method_strip(t, 'C', t[t['polarity'] == 'dark'], 'A_C1', 'ours_noB', ['ours_A', 'A_C1', 'ours_noB', 'A_C2'])
     if cmd == 'preview':  # every photo of one member, small, to look at
         import glob

@@ -1,0 +1,28 @@
+<section id="meth-b" class="slide">
+<div class="nav"><p>A · Perspective</p><p>C · Light</p><p class="on">B · Blur</p><p>All three</p></div>
+<div class="head in" style="--i:0">
+<p class="eyebrow">B · BLUR · METHODS</p>
+<h2 class="title">Guess how the camera smeared the text, then undo it</h2>
+</div>
+<div class="cols" style="gap:48px">
+<div class="col in" style="--i:1; width:640px">
+<img class="pic" src="/_blob/8c25d30df37c2b729292975b3effa3ed" alt="Simulated light page with 13-pixel camera shake, zoomed in" style="width:640px; height:427px">
+<img src="/_blob/2bd20bafe5a9aa0e01dca7bf544b7c9e" alt="True blur kernels from the test set: round defocus disks and curved camera-shake paths" style="width:640px; height:96px; object-fit:contain">
+<p class="cap">Top: simulated hand shake. Bottom: the smear shapes (blur kernels) in our test set: round for bad focus, curved paths for shake.</p>
+</div>
+<div class="col in" style="--i:2; flex:1">
+<p class="why">Blur merges thin strokes, so similar letters look the same. Every photo is smeared differently, and the smear is unknown.</p>
+<div class="methods">
+<div class="method"><p class="tag">B1 · classical</p><p class="mtext">L0 text deblurring (Pan et al. 2014): estimates the smear and the sharp text in turns, expecting pure-black text pixels.</p></div>
+<div class="method ours" style="flex-direction:column; gap:6px"><p class="tag-blue" style="width:auto">Ours · B1 adapted to screens</p>
+<p class="mtext"><b>Nothing is pure black</b> → detect light or dark mode, move the background to zero</p>
+<p class="mtext"><b>Clipped bright pixels</b> → left out of the estimate</p>
+<p class="mtext"><b>Mild blur</b> → keep the input instead of risking artifacts</p></div>
+<div class="method"><p class="tag">B2 · learned</p><p class="mtext">A NAFNet-style network sharpens directly, trained on blurry and sharp simulated pairs.</p></div>
+</div>
+</div>
+</div>
+<p class="foot-l">Yibo Xu · B · Blur</p>
+<p class="foot-r"></p>
+<aside>[Yibo, 0:35] The last step is blur. Deblurring means guessing how the camera smeared the text, shown at the bottom, and then undoing it. The classical method was built for text: it guesses the smear and the sharp text in turns, and expects text to be pure black. On a screen nothing is pure black, so ours first detects light or dark mode and shifts the background to zero. It also ignores clipped pixels and leaves mild blur alone. The network is trained on blurry and sharp pairs.</aside>
+</section>
