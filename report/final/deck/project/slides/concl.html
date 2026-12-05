@@ -1,0 +1,18 @@
+<section id="concl" class="slide alt">
+<div class="head in" style="--i:0">
+<p class="eyebrow">CONCLUSION</p>
+<h2 class="title">Adapt the classical methods to screens, and fix the light first</h2>
+</div>
+<div class="big-row in" style="--i:1">
+<div class="take"><p class="big">2 of 3</p><p class="h3">Screen-adapted methods win</p><p class="small">For tilt and for reflections, our small screen-specific changes beat the original methods and the neural networks, on simulated and on real photos.</p></div>
+<div class="take"><p class="big">A → C</p><p class="h3">Light beats sharpness</p><p class="small">In the full pipeline the light correction does most of the work. Deblurring helped only on its own, on dark pages, and never in the pipeline.</p></div>
+<div class="take"><p class="big-o">0.76 → 0.34</p><p class="h3">Real photos are harder</p><p class="small">On our photos our pipeline halves the error. On simulated ones it cut it by three quarters (0.84 → 0.21).</p></div>
+</div>
+<div class="panel in" style="--i:2">
+<p class="h3">Limits and next steps</p>
+<p class="small">Only two phones and two laptops, and no hand-marked corners on real photos. Blur after straightening varies across the page, so B needs a blur kernel per region. On dark pages our line detector can take the bezel; combining it with the corner CNN is the next step for A.</p>
+</div>
+<p class="foot-l">Jiawei Liu · Conclusion</p>
+<p class="foot-r"></p>
+<aside>NOTES</aside>
+</section>

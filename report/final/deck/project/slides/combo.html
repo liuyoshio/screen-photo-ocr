@@ -1,0 +1,35 @@
+<section id="combo" class="slide alt">
+<div class="head in" style="--i:0">
+<p class="eyebrow">RESULTS · ALL THREE ARTIFACTS TOGETHER</p>
+<h2 class="title">Best pipeline: our A, then our C. Adding B does not help.</h2>
+</div>
+<div class="dual in" style="--i:1">
+<div class="chart">
+<p class="chart-h">Simulated · 60 photos with all three artifacts</p>
+<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:377px"></div><p class="val">0.84</p></div></div>
+<div class="row"><p class="lab">Classical chain</p><div class="track"><div class="bar" style="width:306px"></div><p class="val">0.68</p></div></div>
+<div class="row"><p class="lab">Neural chain</p><div class="track"><div class="bar" style="width:286px"></div><p class="val">0.64</p></div></div>
+<div class="row"><p class="lab">Ours A → C → B</p><div class="track"><div class="bar" style="width:104px; background:#8FB0EC"></div><p class="val">0.23</p></div></div>
+<div class="row"><p class="lab-blue">Ours A → C</p><div class="track"><div class="bar ours" style="width:96px"></div><p class="val-blue">0.21</p></div></div>
+<div class="row"><p class="lab">Clean capture</p><div class="track"><div class="bar ref" style="width:28px"></div><p class="val">0.06 best case</p></div></div>
+</div>
+<div class="chart">
+<p class="chart-h">Our photos · 95 photos</p>
+<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:340px"></div><p class="val">0.76</p></div></div>
+<div class="row"><p class="lab">Classical chain</p><div class="track"><div class="bar" style="width:356px"></div><p class="val">0.79</p></div></div>
+<div class="row"><p class="lab">Neural chain</p><div class="track"><div class="bar" style="width:292px"></div><p class="val">0.65</p></div></div>
+<div class="row"><p class="lab">Ours A → C → B</p><div class="track"><div class="bar" style="width:169px; background:#8FB0EC"></div><p class="val">0.38</p></div></div>
+<div class="row"><p class="lab-blue">Ours A → C</p><div class="track"><div class="bar ours" style="width:152px"></div><p class="val-blue">0.34</p></div></div>
+<div class="row"><p class="lab">Clean capture</p><div class="track"><p class="val">none for real photos</p></div></div>
+</div>
+</div>
+<p class="cap in" style="--i:2">CER, lower is better. Classical chain: A1 → C1 → B1. Neural chain: A2 → C2 → B2. Which of our pipelines to report was fixed on the simulated training-distribution dev set, before testing.</p>
+<div class="cards in" style="--i:3">
+<div class="card"><p class="h3">Ours wins on both</p><p class="small">Our A → C beats both chains and no correction, on simulated and on real photos (all p &lt; 10⁻⁸, paired Wilcoxon).</p></div>
+<div class="card"><p class="h3">C carries the gain</p><p class="small">After our A, adding our C cuts the real error by 40% (71 of 95 photos better).</p></div>
+<div class="card"><p class="h3">B: no gain</p><p class="small">Deblurring after C changes nothing significant (p = 0.5 simulated, 0.7 real).</p></div>
+</div>
+<p class="foot-l">Yibo Xu · Combined artifacts</p>
+<p class="foot-r"></p>
+<aside>[Yibo, 0:50] Now the real question: what if a photo has all three problems at once? We chain the steps. [Point to the left chart.] On simulated photos with all three problems, the classical chain and the neural chain both stay above sixty percent wrong. Our straightening followed by our light correction goes down to about one in five. [Point to the right chart.] On our own photos the picture is the same: ours is clearly best, and the old classical chain is no better than doing nothing. Two surprises. Most of the gain comes from the light correction, not from straightening alone. And adding deblurring at the end does not help. So our best system is just two steps.</aside>
+</section>

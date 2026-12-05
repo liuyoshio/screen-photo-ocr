@@ -1,0 +1,21 @@
+<section id="ex-a" class="slide">
+<div class="head in" style="--i:0">
+<p class="eyebrow">RESULTS · A · ON OUR PHOTOS</p>
+<h2 class="title">Contours lock onto small boxes; lines follow the screen edge</h2>
+</div>
+<div class="legend in" style="--i:1">
+<div class="key"><x-shape kind="rect" class="sw" style="background:#D9731F"></x-shape><p class="lbl" style="color:#172131">A1 contours</p></div>
+<div class="key"><x-shape kind="rect" class="sw" style="background:#2F6FDE"></x-shape><p class="lbl" style="color:#172131">Ours: lines</p></div>
+<div class="key"><x-shape kind="rect" class="sw" style="background:#969696"></x-shape><p class="lbl" style="color:#172131">A2 corner CNN</p></div>
+</div>
+<div class="quad in" style="--i:2">
+<div class="qcell"><img class="qimg" src="/_blob/8baecd94f4d3bb3efe3bdd9e89de1ba4" alt="Spreadsheet page: all three outlines close to the screen"><p class="lbl">Spreadsheet: all three close</p><p class="lbl">CER A1 0.75 · <b>ours 0.77</b> · CNN 0.29</p></div>
+<div class="qcell"><img class="qimg" src="/_blob/55d9ec0747b53e96b96a2bf3cbd579c7" alt="Dark terminal page: our outline takes the dark bezel and part of the desk, the CNN outline fits the screen"><p class="lbl">Dark page: ours takes the bezel too</p><p class="lbl">CER A1 1.00 · <b>ours 0.99</b> · CNN 0.45</p></div>
+<div class="qcell"><img class="qimg" src="/_blob/5223a16a71cf267d1f6c21b8cb5a1a4d" alt="Light document page on the gaming laptop: our outline fits the screen, A1 takes only the page area"><p class="lbl">Blurry light page: ours fits best</p><p class="lbl">CER A1 0.95 · <b>ours 0.68</b> · CNN 0.81</p></div>
+<div class="qcell"><img class="qimg" src="/_blob/23673d9d5f812ca12f95e52ce6bbc67c" alt="Dark terminal on the MacBook: A1 outlines the Touch Bar, ours and the CNN outline the screen"><p class="lbl">A1 picks the Touch Bar</p><p class="lbl">CER A1 1.00 · <b>ours 0.25</b> · CNN 0.30</p></div>
+</div>
+<p class="note in" style="--i:3">Photos picked by rule, not by eye: the 20th, 40th, 60th and 80th percentile of the gain of ours over A1.</p>
+<p class="foot-l">Zhuohan Zhou · Results A</p>
+<p class="foot-r"></p>
+<aside>[Zhuohan, 0:30] Here is what the detectors see on our photos. Orange is the contour method, blue is ours, grey is the network. [Point to the last photo.] The contour method often grabs the wrong rectangle, here the Touch Bar under the screen. Ours follows the screen edge. [Point to the second photo.] Ours is not perfect either: on dark pages the black screen blends into the black bezel, and ours takes the bezel too. The network handles that case better, which is a good reason to combine them in future work.</aside>
+</section>

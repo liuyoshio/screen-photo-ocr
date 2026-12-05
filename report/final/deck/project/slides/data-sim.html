@@ -1,0 +1,21 @@
+<section id="data-sim" class="slide alt">
+<div class="head in" style="--i:0">
+<p class="eyebrow">DATASET 1 · SIMULATED PHOTOS</p>
+<h2 class="title">A simulator turns pages with known text into phone photos</h2>
+</div>
+<div class="cols" style="gap:56px; align-items:flex-start">
+<div class="col in" style="--i:1; width:1050px">
+<img class="shot" src="/_blob/6cd95aa1df90b90011c4d0dd3397fb40" alt="Eight simulated phone photos of screens: tilted screens, blurry pages, dark editors with reflections, and photos with all three problems" style="width:1050px; height:393px">
+<p class="lbl">Columns: tilt · blur · reflections · all three together (first two test photos of each set)</p>
+</div>
+<div class="facts in" style="--i:2; width:558px">
+<div class="fact"><p class="big">540</p><p class="small">test photos: 120 tilt, 180 blur, 180 reflections, 60 with all three</p></div>
+<div class="fact"><p class="big">4,400</p><p class="small">separate training photos for tuning and for the neural networks</p></div>
+<div class="fact"><p class="big">7</p><p class="small">page styles: documents, code (light and dark), terminals, web pages, slides, spreadsheets</p></div>
+</div>
+</div>
+<p class="note-blue in" style="--i:3">We know everything about each photo: the text, the screen corners, the blur and the clean page. So every score is exact, and we can compute a best case for each artifact.</p>
+<p class="foot-l">Zhuohan Zhou · Dataset</p>
+<p class="foot-r"></p>
+<aside>[Zhuohan, 0:30] Our first dataset is simulated. A simulator draws real-looking screen pages, from documents and code to spreadsheets, and turns them into phone photos with tilt, blur and reflections. The big advantage: we know everything about each photo, the text, the corners, the blur. So we can score every method exactly, and also see how good the best possible correction would be. We tune on training photos and report on a separate test set.</aside>
+</section>

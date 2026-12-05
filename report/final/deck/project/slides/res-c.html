@@ -1,0 +1,31 @@
+<section id="res-c" class="slide">
+<div class="head in" style="--i:0">
+<p class="eyebrow">RESULTS · C · REFLECTIONS AND UNEVEN LIGHT</p>
+<h2 class="title">Our light correction works on dark pages, where division fails</h2>
+</div>
+<div class="dual in" style="--i:1">
+<div class="chart">
+<p class="chart-h">Simulated · 180 photos</p>
+<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:104px"></div><p class="val">0.23</p></div></div>
+<div class="row"><p class="lab">C1 division</p><div class="track"><div class="bar" style="width:167px"></div><p class="val">0.37</p></div></div>
+<div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:28px"></div><p class="val-blue">0.06</p></div></div>
+<div class="row"><p class="lab">C2 U-Net</p><div class="track"><div class="bar" style="width:61px"></div><p class="val">0.14</p></div></div>
+<div class="row"><p class="lab">Clean capture</p><div class="track"><div class="bar ref" style="width:25px"></div><p class="val">0.06 best case</p></div></div>
+</div>
+<div class="chart">
+<p class="chart-h">Our photos · 95, after our A</p>
+<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:252px"></div><p class="val">0.56</p></div></div>
+<div class="row"><p class="lab">C1 division</p><div class="track"><div class="bar" style="width:RC1px"></div><p class="val">VC1</p></div></div>
+<div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:152px"></div><p class="val-blue">0.34</p></div></div>
+<div class="row"><p class="lab">C2 U-Net</p><div class="track"><div class="bar" style="width:RC2px"></div><p class="val">VC2</p></div></div>
+<div class="row"><p class="lab">Clean capture</p><div class="track"><p class="val">none for real photos</p></div></div>
+</div>
+</div>
+<p class="cap in" style="--i:2">CER, lower is better. Simulated: the photo is first straightened with the true corners. Our photos: straightened with our A, then each C method.</p>
+<div class="cards in" style="--i:3">
+CARDS
+</div>
+<p class="foot-l">Jiawei Liu · Results C</p>
+<p class="foot-r"></p>
+<aside>NOTES</aside>
+</section>

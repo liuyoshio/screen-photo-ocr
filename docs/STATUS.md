@@ -10,7 +10,9 @@ Last updated: 2026-12-04. Update this file whenever you finish a piece of work.
 | C | reflections / illumination | Jiawei Liu |
 
 - Git remote: https://github.com/liuyoshio/screen-photo-ocr (private). `data/`, `logs/` and `scratch/` are not tracked; see docs/SETUP.md.
-- Shared storage for `data/` (synthetic sets, and above all the real photos `data/real/`): _TBD_.
+- Shared storage for the real photos: Google Drive folder "ECE253 real photos" (Jiawei's Drive, subfolders
+  A/B/C, created 2026-12-04): https://drive.google.com/drive/folders/1pElgznk8dv1iBhuy9Rt7kw4CfFcLpsHw.
+  Download it into `data/real/` to score the photos. Synthetic sets: regenerate (docs/SETUP.md).
 - The names are set in `\memberA`, `\memberB`, `\memberC` at the top of
   `report/proposal/proposal.tex`; the title block shows only the names (no course/university line).
 
@@ -106,8 +108,9 @@ P1/P2 are unchanged (byte-identical PNGs). A page shows more lines on taller sha
 depends on the shape: score photos with `eval_photo.py --screen <shape>`. `capture_kit/viewer.html`
 shows the pages full screen (shape preselected from the screen's aspect; arrows/click, F, page id for
 1.5 s). `capture_kit/PROTOCOL.md` is the one-hour shooting plan (about 20 photos per member: A angles,
-B defocus/shake, C window/lamp/ceiling/low brightness, 4 combined each), folders
-`<member>/<condition>/` and a `notes.txt` with the page shape. `eval_photo.identify` now adds a
+B defocus/shake, C window/lamp/ceiling/low brightness, 4 combined each); photos are named
+`<member>_<shape>_<condition>_<nn>[_<page>].<ext>` (e.g. `C_mbp_lamp_04.heic`), one folder per member
+with a `notes.txt`. `eval_photo.identify` now adds a
 text-layout match to the OCR match: OCR alone found the page on 4 of 8 simulated combo photos, the sum
 on 40 of 40 (the aspect tie-break picked the wrong shape once, hence `--screen`). The three Oct 31
 photos are no longer on the Desktop, so the new identification was not re-run on them. Still to do:
@@ -211,7 +214,13 @@ photos are no longer on the Desktop, so the new identification was not re-run on
   methods to your own data.
 
 ### 2. Combined pipeline and order ablation (all members)
-Not started.
+**First version done (2026-12-04, Jiawei)**: `experiments/run_pipeline.py`, write-up in
+`results/combo/NOTES.md`. On the 60 combo test photos (CER): none 0.837, classical chain 0.680, learned
+chain 0.636, **our A → C 0.214** (headline, picked on the 120 dev photos by a rule fixed beforehand),
+our full A → C(re-exposed) → B 0.230 (n.s. vs A → C), clean capture 0.062. Deblurring does not help in
+any order (likely a spatially varying blur after rectification; not verified). C's full-range output
+must not be fed to B (strokes doubled). Still open below: a "best mix" across members, and tuning
+on the real photos.
 - Write `experiments/run_combo.py` for `data/synth/test/combo` (60 photos). Start from the raw
   photo; use GT only for oracle references.
 - Pipelines: none; geometry only; full pipelines with the unadapted / adapted / learned methods
@@ -277,6 +286,6 @@ real tuning subset. Report the sim-to-real gap honestly, especially for the lear
 - **Kernel memo**: `DEBLUR_KCACHE` (`data/cache/blur_kernels/<version>/`) is keyed by a hash of the
   kernel-stage source code (`deblur.kernel_stage_version()`). If you add a helper to the kernel
   stage, add it to `deblur._KSTAGE_FUNCS`.
-- `results/combo/` does not exist yet (task 2); `capture_kit/` holds only the spot-check pages (task 1).
+- The real-photo capture set (task 1) is being shot; `results/real/pipeline.csv` has the 3 Oct 31 photos only.
 - `corpus._clean` strips newlines before words are re-joined, so some docstring words appear glued
   ("abytes"). The GT text is glued in the same way, so the scores are unaffected; fixing it would change all data.

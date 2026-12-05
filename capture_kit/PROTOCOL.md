@@ -26,23 +26,31 @@ can be scored on real data (the course requires our own data). This takes about 
   the rest are light). Dark pages are where our methods differ most.
 - Do not crop, rotate, edit or delete photos afterwards. Bad photos are data too.
 
-| Who | Condition (folder name) | How | Photos |
+| Who | Condition (in the file name) | How | Photos |
 |---|---|---|---|
-| A Zhuohan | `angle_0`, `angle_15`, `angle_30`, `angle_45` | turn the phone sideways around the screen (horizontal angle), same distance | 4 each = 16 |
-| B Yibo | `defocus_mild`, `defocus_strong` | tap to focus on something closer than the screen (your hand, a pen), or lock focus (long press) on a near object, then aim at the screen | 4 each |
-| | `shake_mild`, `shake_strong` | dim room, move the phone while you press the shutter | 4 each = 16 |
+| A Zhuohan | `angle0`, `angle15`, `angle30`, `angle45` | turn the phone sideways around the screen (horizontal angle), same distance | 4 each = 16 |
+| B Yibo | `defocus-mild`, `defocus-strong` | tap to focus on something closer than the screen (your hand, a pen), or lock focus (long press) on a near object, then aim at the screen | 4 each |
+| | `shake-mild`, `shake-strong` | dim room, move the phone while you press the shutter | 4 each = 16 |
 | C Jiawei | `window`, `lamp`, `ceiling`, `lowbright` | a bright window behind you; a desk lamp shining on the screen; a ceiling light reflected in the screen; screen brightness at the lowest usable level. A glossy screen if anyone has one | 4 each (2 dark, 2 light) = 16 |
 | Everyone | `combo` | about 25 degrees sideways **and** a visible reflection **and** a little hand shake | 4 |
 
 ## 3. Hand them in
 
-Put the photos in folders named `<member>/<condition>/`, for example `C/lamp/IMG_1234.HEIC` or
-`A/angle_30/IMG_0042.HEIC`; the file names can stay as the phone wrote them. The page of each photo is
-found automatically (text and layout matching), so you do not need to note it (if a photo is too blurry to identify, we
-will ask). Add one file `<member>/notes.txt` with: **the page shape used in the viewer (mbp, dell, r16x10 or r3x2;
-the shape decides the ground-truth text)**, phone model, screen model, screen size and resolution,
-matte or glossy, screen brightness. If you used two screens, keep their photos in separate member
-folders (for example `C-mbp/` and `C-dell/`).
+Rename every photo to `<member>_<shape>_<condition>_<nn>.<ext>`:
+
+- `member`: `A` (Zhuohan), `B` (Yibo) or `C` (Jiawei);
+- `shape`: the page shape chosen in the viewer, `mbp`, `dell`, `r16x10` or `r3x2` (it decides the
+  ground-truth text);
+- `condition`: one of the names in the table above (`angle30`, `shake-strong`, `lamp`, `combo`, ...);
+- `nn`: 01, 02, ... counted within that condition;
+- `ext`: keep the phone's format, `heic` or `jpg`;
+- optional: the page id at the end, `_P08`, if you noted it (pages are also found automatically).
+
+Only letters, digits, `_` and `-`: no spaces, no Chinese characters. Examples: `A_mbp_angle30_03.heic`,
+`B_dell_shake-strong_02.jpg`, `C_mbp_lamp_04_P08.heic`, `A_mbp_combo_01.heic`.
+
+Put your photos in one folder named after you (`A/`, `B/`, `C/`) with a file `notes.txt`: phone model,
+screen model, screen size and resolution, matte or glossy, screen brightness.
 
 Upload the member folder to the team's shared folder (see docs/STATUS.md). The photos cannot be
 regenerated: keep your originals until the report is submitted.
