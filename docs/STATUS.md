@@ -282,7 +282,7 @@ real tuning subset. Report the sim-to-real gap honestly, especially for the lear
   ours adapted to screens, learned), results (simulated and real charts side by side), examples on our
   photos; the combined pipeline (chart + raw → straightened → + light strips); conclusion. A small tracker
   (Perspective · Reflections & light · Blur · All three) at the top of the section slides shows where
-  the talk is. The slides avoid the internal A/B/C and A1/A2 codes (the audience does not know them):
+  the talk is; the bottom corner shows only the page number (no speaker or section footer). The slides avoid the internal A/B/C and A1/A2 codes (the audience does not know them):
   methods are named "classical", "ours", "learned" plus the step (straightening, light correction, deblurring).
   Speakers: Jiawei title, objective, C, conclusion; Zhuohan datasets, A; Yibo B, combined. The
   speaker notes are the talk script, written to name few numbers aloud (feedback on the update talk:
