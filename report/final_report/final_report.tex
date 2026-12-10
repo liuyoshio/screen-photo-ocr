@@ -1,0 +1,886 @@
+% ECE 253 final report. Sections follow the final-report handout.
+% Build: cd report/final_report && latexmk -pdf final_report.tex
+% Figures: figs/ (made by make_figs.py from the result CSVs) and ../final/panels/ (make_panels.py,
+% every example picked by a fixed rule). All numbers come from the CSVs under results/.
+\documentclass{article}
+\usepackage{spconf}
+\usepackage{amsmath,amssymb,graphicx,booktabs,multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}{../final/panels/}{../figs/}}
+
+\newcommand{\memberA}{Zhuohan Zhou}
+\newcommand{\memberB}{Yibo Xu}
+\newcommand{\memberC}{Jiawei Liu}
+\newcommand{\ph}{\textsuperscript{\dag}}   % post hoc marker
+\newcommand{\repo}{\url{https://github.com/liuyoshio/screen-photo-ocr}}
+% method codes: X1 classical as published, X* our screen-adapted version, X2 our network
+\newcommand{\As}{A$^{*}$}\newcommand{\Bs}{B$^{*}$}\newcommand{\Cs}{C$^{*}$}
+
+\title{Enhancement and Recognition of Text in Smartphone Photos of Computer Screens: Perspective,
+Blur and Reflections}
+\name{Jiawei Liu, Yibo Xu, Zhuohan Zhou}
+\address{ECE 253, Digital Image Processing\\ Code and data: \repo}
+
+\begin{document}
+\ninept
+\raggedbottom
+\maketitle
+
+% =========================================================================================
+\begin{abstract}
+We improve optical character recognition (OCR) on smartphone photos of computer screens by
+processing the photo before an unchanged OCR engine. We study three artifacts: perspective
+distortion, blur, and reflections with uneven illumination. For each one we compare a classical
+method made for photos of paper documents, our own version of that method adapted to screens, and
+a small neural network (NN) that we trained, and we chain the three steps into one pipeline. The
+screen-specific changes are a line-and-bezel model for finding the screen, a reflection model that
+subtracts added light before it divides by the backlight, and a polarity-aware text prior for
+deblurring that also handles dark mode. On simulated test photos, our adapted methods lower the
+Tesseract character error rate (CER) from 0.630 to 0.110 for perspective, from 0.231 to 0.062 for
+reflections and from 0.356 to 0.313 for blur, while the unadapted classical methods are worse than
+no processing for blur and reflections. On photos with all three artifacts the pipeline lowers the
+CER from 0.837 to 0.214. On 96 of our own photos of two laptop screens the same pipeline lowers the
+CER from 0.758 to 0.344, and to 0.327 with a network deblurring step that we added after seeing
+the test results. Classical chains and NN chains stay at 0.79 and 0.65. Reflection removal gives the
+largest gain, and deblurring gives the smallest.
+\end{abstract}
+\begin{keywords}
+OCR, perspective correction, blind deblurring, reflection removal, screen photos
+\end{keywords}
+
+% =========================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Taking a photo of a screen is one of the quickest ways to save what is on it: a slide in a
+lecture, an error message on a colleague's computer, or the reading of a lab instrument that cannot
+export its data. If OCR could read such photos, the text could be searched, pasted into notes and
+bug reports, or read aloud to people with poor eyesight. In practice, OCR engines are made for
+clean scans of paper, and they often fail on screen photos (Fig.~\ref{fig:teaser}).
+
+Each artifact damages the OCR output in its own way. When the phone is not parallel to the
+screen, the text lines are tilted and shrink towards the far side, and the bezel, the keyboard and
+the room are read as well. Defocus and hand shake merge thin strokes, so that similar letters (e/c,
+1/l, 0/O) become hard to tell apart. Reflections of lamps and windows add light on top of the
+screen image, and the backlight is not equally bright everywhere, so the contrast of the text
+changes across the page and a global threshold drops whole regions. Wrong characters are often
+worse than missing ones: a wrong digit in an error code or a measurement still looks like normal
+text. On our simulated test photos, Tesseract's CER rises from 0.04--0.08 on clean pages to
+0.23 with reflections, 0.36 with blur and 0.63 with perspective, and 0.84 with all three. On our own
+photos, plain OCR gets 76\% of the characters wrong.
+
+Many preprocessing methods exist for photos of paper. A screen differs from paper in three ways.
+First, a screen emits light, so a reflection is added on top of the image instead of multiplying
+it. Second, a screen has a bezel around it and many rectangles inside it (windows, panels,
+buttons), so ``the largest quadrilateral'' is often not the screen. Third, in dark mode the text is
+bright on a dark background, the opposite of paper, and the black level of the screen is not zero.
+
+We do not change the OCR engine. Instead, we preprocess the photo in three steps: straighten the
+screen (A), even out the light and remove reflections (C), and deblur (B)
+(Fig.~\ref{fig:pipeline}). For each step we compare the classical paper method, our version of it
+adapted to screens, and our NN, first on one artifact at a time and then on photos with all three.
+We test on simulated photos with exact ground truth, on an existing dataset of paper photos, and on
+120 photos that we took of two laptop screens.
+
+In summary: (i) Our screen-adapted classical methods beat the published classical methods for
+all three artifacts, and for perspective and reflections they come close to an oracle that knows
+the true geometry or the clean image. (ii) Our NNs are competitive in simulation, but they transfer
+worse to real photos than the adapted classical methods. (iii) The pipeline of our adapted
+perspective and reflection steps is the best of the 16 pipelines we tested on real photos; blur
+remains the hardest artifact.
+
+\begin{figure}[t]
+  \centering
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular}{cccc}
+    \includegraphics[width=0.243\linewidth]{art_tilt.jpg} &
+    \includegraphics[width=0.243\linewidth]{art_glare.jpg} &
+    \includegraphics[width=0.243\linewidth]{art_lamp.jpg} &
+    \includegraphics[width=0.243\linewidth]{art_blur.jpg} \\[-1pt]
+    \footnotesize (a) & \footnotesize (b) & \footnotesize (c) & \footnotesize (d)
+  \end{tabular}
+  \vspace{-2mm}
+  \caption{The artifacts in our own photos (crops): (a) a tilted MacBook screen, (b) a window
+  reflection, (c) a desk-lamp spot on a dark page, (d) defocus on the gaming laptop.}
+  \label{fig:teaser}
+  \vspace{-3mm}
+\end{figure}
+
+% =========================================================================================
+\section{Literature Review}
+\label{sec:lit}
+
+\subsection{OCR engines}
+Tesseract~\cite{smith2007tesseract,tesseract5} finds text lines with a classical layout analysis
+on a binarized page and reads each line with an LSTM. It is accurate on clean pages but sensitive
+to low and uneven contrast. EasyOCR~\cite{easyocr} uses deep networks for both steps (CRAFT text
+detection~\cite{baek2019craft} and a CRNN recognizer~\cite{shi2017crnn}). We use Tesseract for all
+numbers and EasyOCR as a check on subsets.
+
+\subsection{Perspective distortion}
+\emph{Classical.} A planar page seen at an angle is related to its frontal view by a homography,
+which four point correspondences determine~\cite{hartley2004mvg}. Camera document scanners find
+the page border with an edge detector such as Canny~\cite{canny1986}, trace closed contours, and
+keep the largest convex quadrilateral. Line-based variants fit the four sides with the Hough
+transform or with the line segment detector (LSD)~\cite{vongioi2010lsd}, which needs no gradient
+threshold. Zhang and He~\cite{zhang2007whiteboard} showed how to recover the true aspect ratio of a
+rectangle from its four image corners and an approximate focal length. \emph{Learned.} CNNs
+regress the four corners of a document directly~\cite{javed2017doclocalization}, often as heatmaps
+with a differentiable soft-argmax~\cite{nibali2018dsnt}. DocUNet~\cite{ma2018docunet} and
+DocTr~\cite{feng2021doctr} predict a dense unwarping field for curved pages. Learned detectors
+tolerate clutter but are less precise than a good line fit, and they need training data.
+
+\subsection{Blur}
+\emph{Classical.} With a known blur kernel (point spread function, PSF) $k$, the sharp image can be
+recovered by Wiener filtering~\cite{wiener1949,gonzalez2018dip} or by the iterative
+Richardson--Lucy algorithm~\cite{richardson1972,lucy1974}. Blind methods first estimate $k$. Cannon
+identified defocus and linear motion from zeros in the spectrum (the cepstrum)~\cite{cannon1976}.
+Fergus et al.~\cite{fergus2006shake} estimated camera-shake kernels with natural-image statistics,
+and Levin et al.~\cite{levin2009understanding} showed that a joint MAP estimate of image and
+kernel favors the blurred solution, while estimating the kernel first works. Pan et al.~\cite{pan2014text} designed an
+$L_0$ prior for text images. Real camera shake is a curved random walk rather than a
+line~\cite{boracchi2012motion}. \emph{Learned.} Hradi\v{s} et al.~\cite{hradis2015text} trained a
+CNN that maps blurred text to sharp text. General restoration networks such as
+NAFNet~\cite{chen2022nafnet} reach the state of the art with simple gated blocks. They are fast, but
+they work well mostly on blur similar to their training data.
+
+\subsection{Reflections and uneven illumination}
+\emph{Classical.} Global (Otsu~\cite{otsu1979}) and local (Sauvola~\cite{sauvola2000})
+thresholds binarize the page. CLAHE~\cite{zuiderveld1994clahe} equalizes contrast locally.
+Homomorphic filtering~\cite{oppenheim1968} and Retinex~\cite{jobson1997msr} separate a slowly varying
+illumination from the reflectance in the log domain. For documents, a common method estimates the
+paper background, for example with a morphological closing, and divides the image by it; shadow
+removal methods refine this idea~\cite{bako2016shadow}. All of them assume that light
+\emph{multiplies} a bright page with dark text. \emph{Learned.} Networks remove shadows from
+document photos~\cite{lin2020bedsr,leong2024shdocs}. Reflection separation methods split a photo
+taken through glass into the scene and the reflection~\cite{li2014layer,zhang2018reflection}, but
+they target natural scenes, not text. Work on screen photos mostly removes moir\'e
+patterns~\cite{sun2018moire}.
+
+\subsection{Selected methods}
+\label{sec:selected}
+For each artifact we picked one classical method that is standard for paper (X1) and one learned
+method (X2). We train our own small networks on our simulated photos, because we did not find a
+public dataset of screen photos with text labels. Our screen-adapted versions of the classical
+methods (X$^*$) are described in Section~\ref{sec:approach}.
+
+\textbf{A1, contour detection + homography.} The photo is resized to 500\,px height, smoothed, and
+Canny edges are traced into contours. Each contour is approximated by a polygon, and the largest
+convex quadrilateral is taken as the screen (the full frame if there is none). Its corners
+$\mathbf{c}_k$ and the corners $\mathbf{c}'_k$ of the output rectangle define a homography $H$ with
+$\mathbf{c}'_k \simeq H\mathbf{c}_k$, $k=1,\dots,4$, and each output pixel $\mathbf{p}'$ takes the
+photo's value at $H^{-1}\mathbf{p}'$. \textbf{A2, corner network.} A U-Net~\cite{ronneberger2015unet}
+with 0.95\,M parameters sees the photo at $384\times288$ and outputs one heatmap per corner; each
+corner is the heatmap-weighted mean position (soft-argmax~\cite{nibali2018dsnt}). It is trained with
+an $L_1$ loss on the corners plus a heatmap loss, on 2000 simulated photos.
+
+\textbf{B1, $L_0$ text deblurring~\cite{pan2014text}.} It searches for a sharp image $x$ and a
+kernel $k$ that explain the blurred photo $y$:
+\begin{equation}
+  \min_{x,k}\ \|x\ast k-y\|_2^2+\gamma\|k\|_2^2+\lambda\big(\sigma\|x\|_0+\|\nabla x\|_0\big).
+  \label{eq:l0}
+\end{equation}
+$\|\cdot\|_0$ counts non-zero values. The prior prefers images in which many pixels are exactly zero
+(black strokes) and few pixels are edges. $x$ and $k$ are updated in turn from coarse to fine
+scales, and a final non-blind deconvolution with the estimated $k$ gives the output. We
+re-implemented the authors' code with the published parameters. \textbf{B2, NAFNet.} A three-level
+NAFNet-style U-Net~\cite{chen2022nafnet} (1.7\,M parameters) predicts a residual that is added to
+the blurred page. It is trained on 1140 pairs of blurred and sharp simulated crops with an $L_1$
+loss on pixels and gradients.
+
+\textbf{C1, background division.} A grey-level closing with a structuring element larger than a
+letter removes the dark text and leaves the bright background $\hat L$; the output is $I/\hat L$,
+rescaled. This flattens the page if light multiplies it, as for paper. \textbf{C2,
+reflection-field network.} A U-Net (1.44\,M parameters) looks at the whole page at 1/8 resolution
+and predicts an additive field $\hat A$ and a gain field $G$. They are applied at full resolution in
+linear light (before the camera's gamma curve) as $(I-\hat A)\,G$, so the network changes only
+brightness and contrast and never redraws text. It is trained on 1200 simulated pairs.
+
+% =========================================================================================
+\section{Artifacts and Data Collection}
+\label{sec:artifacts}
+
+\subsection{The artifacts and how they degrade OCR}
+Fig.~\ref{fig:strength} shows the Tesseract CER against the strength of each artifact on our
+simulated test sets (gray dashed lines). Without correction, perspective costs a CER of 0.53--0.78,
+and it is worst at 45$^\circ$, where the text is foreshortened and the bezel and the room are read
+too. For blur and reflections, the photos are first rectified with the true corners, so that only
+one artifact is present. Blur raises the CER from 0.04 on sharp pages to 0.66 for a defocus radius
+of 4.5\,px and to 0.76 for a 17\,px camera shake. Reflections raise it from 0.06 (clean capture) to
+0.16--0.31 as they get stronger, with lamp spots and backlight fall-off the worst. Two effects are specific to screens. In dark mode the
+classical methods themselves fail: the contour detector finds only 10\% of dark screens, and
+background division turns a dark page white so that only the outlines of letters survive. And a
+wrong preprocessing step can be worse than none: a wrong screen detection crops away text, and a
+wrong blur kernel draws every stroke twice.
+
+\subsection{Simulated photos}
+We wrote a simulator (Fig.~\ref{fig:data}, left) that renders screen pages in seven styles
+(document, web page, light and dark code editor, terminal, slides, spreadsheet) with known text.
+It turns each page into a phone photo by modeling the screen's black level and backlight fall-off,
+an added reflection layer (window, desk lamp, ceiling lights, haze with the photographer's
+silhouette), the viewing angle, the bezel and the room, lens blur, defocus or a random-walk camera
+shake, auto exposure, sensor noise, and the phone's processing including sharpening and JPEG. It
+saves the true corners, the true PSF and a clean capture. The test sets have 120 (A), 180 (B), 180
+(C) and 60 (all three) photos, and the training sets have 1200--2000 photos per artifact. Training
+and test pages use different prose and code. All tuning used the training distribution: training
+photos and separate development sets of 120 (A), 72 (C) and 120 (all three) photos. The test sets
+were used only for the reported numbers.
+
+\subsection{Existing dataset: SmartDoc-QA}
+SmartDoc-QA~\cite{nayef2015smartdocqa} contains phone photos of paper documents with their text,
+taken under five lighting conditions and with tilt, motion blur and defocus. We use subsets of the
+150 Samsung photos of documents D1--D10 to check that our screen adaptations do not break the paper
+case that the classical methods were made for.
+
+\subsection{Our own photos}
+\label{sec:capture}
+To show pages with exactly known text, we built a capture kit: 30 pages (P01--P30, test text, all
+seven styles, 12 dark and 18 light) displayed full screen in a browser viewer. Two of us
+photographed all 30 pages twice by hand, with no tripod and no special setup
+(Fig.~\ref{fig:data}, right). \memberA{} used an iPhone 12 Pro Max on a 13-inch MacBook Pro with a
+Touch Bar, and his photos mostly show tilt, window reflections, desk-lamp spots and close-ups.
+\memberB{} used a 48\,MP iPhone on a 16-inch ROG gaming laptop, and his photos are mostly defocused,
+with room light and the keyboard in view. This gives 120 photos. Before running any method we fixed
+the split: P01--P06 (24 photos) are reserved for tuning, and P07--P30 (96 photos, 36 dark and 60
+light pages) are used only for evaluation. We did not tune anything on our photos, so the tuning
+pages are unused. Each photo's page is identified automatically from its text. We did not click the
+screen corners by hand as planned in the proposal, so there is no geometry oracle and no corner
+error for the real photos, only OCR scores.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[height=37mm]{sim_montage.jpg}\hfill
+  \includegraphics[height=37mm]{real_montage.jpg}
+  \vspace{-2mm}
+  \caption{Data. Left: simulated test photos (two each from the perspective, blur, reflection and
+  combined sets). Right: 12 of our 120 photos, six per photographer, evenly spaced in each file
+  list (first six: \memberA, MacBook; last six: \memberB, gaming laptop).}
+  \label{fig:data}
+  \vspace{-2mm}
+\end{figure*}
+
+% =========================================================================================
+\section{Approach}
+\label{sec:approach}
+
+\subsection{Overall approach and evaluation}
+Fig.~\ref{fig:pipeline} shows the system. The photo is first rectified (A), then the light is made
+even and the reflections are removed (C), then the page is deblurred (B), and the result goes to
+Tesseract. We put C before B because a blur kernel is easier to estimate on a page with even
+contrast, and we test the other orders too. Each step has three versions: the classical method
+as published (X1), our screen-adapted version (X$^*$), and our network (X2).
+
+\begin{figure}[t]
+  \centering
+  \tikzset{node distance=1mm and 2.6mm, font=\scriptsize,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=1.5pt},
+      stp/.style={box, minimum width=15.5mm, text width=15mm},
+      sub/.style={align=left, font=\tiny, text width=15.5mm, inner sep=0.5pt},
+      arr/.style={-{Stealth[length=1.4mm]}, thick}}
+  \begin{tikzpicture}
+    \node[box, fill=gray!10] (in) {Phone\\photo};
+    \node[stp, fill=blue!8, right=of in] (a) {\textbf{A}\\straighten};
+    \node[stp, fill=green!8, right=of a] (c) {\textbf{C}\\even out light};
+    \node[stp, fill=orange!10, right=of c] (b) {\textbf{B}\\deblur};
+    \node[box, fill=gray!10, right=of b] (ocr) {Tess-\\eract};
+    \draw[arr] (in)--(a); \draw[arr] (a)--(c); \draw[arr] (c)--(b); \draw[arr] (b)--(ocr);
+    \node[sub, below=of a] {A1 contours\\\textbf{A$^{*}$ lines + bezel}\\A2 corner CNN};
+    \node[sub, below=of c] {C1 division\\\textbf{C$^{*}$ black level}\\C2 field U-Net};
+    \node[sub, below=of b] {B1 $L_0$ (Pan)\\B$^{*}$ polarity $L_0$\\\textbf{B2 NAFNet}\ph};
+  \end{tikzpicture}
+  \vspace{-1mm}
+  \caption{The pipeline. Each step has a classical (X1), a screen-adapted (X$^*$) and a learned
+  (X2) version; bold: the best combination on real photos. \ph{} post hoc (Sec.~\ref{sec:eval}).}
+  \label{fig:pipeline}
+  \vspace{-3mm}
+\end{figure}
+
+\label{sec:eval}
+\textbf{Metrics.} Our main score is the CER: the edit distance between the OCR output and the
+true text, divided by the length of the true text (lower is better). Because the CER also counts
+reading-order changes, which are frequent on spreadsheets, we also report the word F1 (wF1), the
+order-independent F1 score of the words found (higher is better). For perspective we also report
+the detection success rate (mean corner error below 2\% of the screen diagonal), and for blur and
+reflections PSNR/SSIM against the clean capture. \textbf{Statistics.} All comparisons are
+paired (same photos), and we use the Wilcoxon signed-rank test. Tesseract is sensitive: shifting
+the true corners by 0.25\,px changes the oracle CER from 0.082 to 0.111. We therefore do not
+interpret differences of 0.01--0.03 without a test. \textbf{Protocol.} All parameters were tuned
+on training or development photos, and every rule for choosing a method was fixed before the test
+run. Choices that were informed by test results are marked \ph{} (post hoc) and are always reported
+next to the protocol-clean method, never instead of it.
+
+\subsection{Perspective: lines and a bezel model (\As)}
+\label{sec:A}
+The contour method assumes that the largest closed outline is the page. On screens this fails in
+three ways, and we change the detection step while keeping the homography. (1) \emph{Dark mode.} The
+edge between a dark editor and a black bezel is a step of 15--20 grey levels, far below Canny's
+threshold. We compute edges on the logarithm of linear luminance, a contrast-ratio measure, and
+detect segments with LSD~\cite{vongioi2010lsd}, which has no gradient threshold. CIELAB chroma
+channels are added for coloured content next to a grey bezel. (2) \emph{Many rectangles.} The bezel
+gives two nested, parallel boundaries, and the content gives many more (title bars, panels,
+highlighted words). We merge segments into long lines and build every quadrilateral from two of the
+12 strongest near-horizontal and two near-vertical lines. Each hypothesis is scored by its edge
+support, by the sign consistency of the inside/outside contrast, and by a \emph{bezel model}: the
+ring just outside the screen is one material, so it must be uniform along every side and the same
+on all four sides. The weights were set by random search on 420 training photos. (3)
+\emph{Accuracy and shape.} Corners are intersections of fitted lines, so rounded or cropped corners
+do not matter. Each side is refined at full resolution from 48 edge profiles with a robust line
+fit, and the true aspect ratio is computed from the homography with Zhang and He's
+method~\cite{zhang2007whiteboard}, because the mean side lengths underestimate the foreshortened
+side by 10\% at 45$^\circ$.
+
+\subsection{Reflections and illumination: subtract, then divide (\Cs)}
+\label{sec:C}
+In linear light, the camera sees a screen as
+\begin{equation}
+  I(\mathbf{p}) = E(\mathbf{p})\,B(\mathbf{p}) + R(\mathbf{p}),
+  \label{eq:screen}
+\end{equation}
+where $E$ is the page content between the panel's black and white level, $B$ is the smooth
+backlight fall-off and $R\ge 0$ is the light reflected by the glass (lamps, windows, haze). The
+paper model $I=\rho L$ has no $R$: dividing by a background estimate removes $B$, but the reflection
+remains as a loss of contrast, since $(E_tB+R)/(E_bB+R)\to 1$ when $R$ is strong. We therefore
+estimate a local white level $W=e_wB+R$ and a local black level $K=e_bB+R$ and output
+\begin{equation}
+  \hat E = \frac{I-K}{W-K},
+  \label{eq:norm}
+\end{equation}
+where the subtraction removes $R$ and the division removes $B$. The rest of the method makes these
+envelopes reliable on screens. The image is linearized first, because (\ref{eq:screen}) only holds
+before the sRGB curve. The page polarity is decided once per page from the skew of the local
+grey-level distribution near text (the background is the majority level); this agrees with the
+true polarity on all 252 test and development photos. On light pages the background is the upper
+envelope (a closing), and on dark pages it is the lower envelope (an opening with a kernel just
+wider than a stroke, which removes the bright text but follows the broad reflections). All kernel
+sizes are multiples of the text line pitch, which is estimated from the autocorrelation of a
+text-energy profile. Because the camera focuses on the screen, reflections are blurred, while screen
+content has sharp dark bands such as title bars; a slope limit on the envelope keeps such bands from
+being treated as illumination. Clipped highlights are excluded from the estimates and filled with
+the local background, and the shot noise left by a subtracted reflection is cored. The output used
+in the pipeline (\Cs) stretches the black level to 0 and the white level to 255.
+Fig.~\ref{fig:fields} shows the intermediate fields on a dark page with a window reflection.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth,trim=0 0 0 40,clip]{glare_fields.png}
+  \vspace{-6mm}
+  \caption{\Cs{} on a simulated dark code page with a window reflection: the background envelope
+  follows the reflection, the dynamic range $D=W-K$ follows the backlight, the polarity map says
+  ``dark mode'' everywhere, and the output is close to the clean reference.}
+  \label{fig:fields}
+  \vspace{-3mm}
+\end{figure}
+
+\subsection{Blur: a polarity-aware text prior (\Bs)}
+\label{sec:B}
+The intensity term $\sigma\|x\|_0$ in (\ref{eq:l0}) assumes that one tone of the page is exactly
+zero, as for black text on white paper. In a screen photo neither tone is zero: a white page is
+metered to mid-grey, and in dark mode the background is raised by the LCD black level. We estimate
+the background level and the polarity of the page blindly. Dark pages are deblurred in linear light
+with the background subtracted, so that the background becomes the exact zero of the prior; this
+raises the correlation of the estimated kernel with the true PSF from 0.835 to 0.921 on dark test
+pages. For the final non-blind step we replace the published TV deconvolution by the $L_0$
+intensity and gradient prior in a background-referenced, contrast-normalized domain
+$x'=s(x-\text{bg})/c$ ($s=\pm1$ by polarity), which suits two-tone rendered glyphs. Clipped pixels
+get zero weight in the kernel estimate, and a gate returns the input unchanged when the estimated
+kernel is small (radius of gyration below 2.5\,px), to protect sharp and mildly blurred pages. To separate
+the effect of these changes from simple re-tuning, we also built a control that only re-tunes the
+published method's weights on the same training photos. Fig.~\ref{fig:kernels} compares the
+estimated kernels.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{blur_kernels.png}
+  \vspace{-6mm}
+  \caption{True and estimated blur kernels on simulated test pages, with their correlation (NCC) to
+  the true PSF. The cepstrum (row 2) finds disks but turns every shake into a disk. B1 (row 3) and
+  \Bs{} (row 4) agree on light pages; on dark pages (\texttt{code\_dark}, \texttt{terminal}) the
+  polarity handling of \Bs{} recovers the kernel much better.}
+  \label{fig:kernels}
+  \vspace{-3mm}
+\end{figure}
+
+\subsection{Combining the steps}
+\label{sec:combo}
+Chaining is not free. In the full chain \As$\to$\Cs$\to$\Bs, the stretched output of \Cs{} has a
+white page at 255, and the clipped-pixel handling of \Bs{} then ignores most of the page, estimates
+a wrong kernel and doubles every stroke. Before any combined test run we therefore added two
+hand-offs, \Bs{} before \Cs{} and the photo-like (re-exposed) output of \Cs{} before \Bs, and we fixed
+the rule that the pipeline with the lowest development CER is the one we report. All pipelines are
+blind: the screen is found by the detector, never from the ground truth.
+
+% -----------------------------------------------------------------------------------------
+\subsection{Simulation results}
+\label{sec:simres}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3.2pt}
+  \caption{Single artifacts, simulated test sets (Tesseract). CER (lower is better) over all
+  photos, on dark pages and on light pages without spreadsheets; wF1 (higher is better). B and C
+  photos are rectified with the true corners. Oracle: true corners (A), the true PSF with our final
+  $L_0$ step (B, not an upper bound), the clean capture (C).}
+  \label{tab:single}
+  \vspace{2pt}
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    & & \multicolumn{3}{c}{CER} & & \\ \cmidrule(lr){3-5}
+    & method & all & dark & light & wF1 & time \\
+    \midrule
+    \multirow{5}{*}{\rotatebox{90}{\scriptsize A, $n$=120}}
+     & none                  & 0.630 & 0.553 & 0.618 & 0.386 & -- \\
+     & A1 contours           & 0.430 & 0.672 & 0.116 & 0.610 & 0.02\,s \\
+     & \As{} lines + bezel   & \textbf{0.110} & 0.075 & \textbf{0.025} & \textbf{0.886} & 0.87\,s \\
+     & A2 corner CNN         & 0.151 & \textbf{0.061} & 0.079 & 0.857 & 0.12\,s \\
+     & oracle corners        & 0.082 & 0.073 & 0.024 & 0.896 & -- \\
+    \midrule
+    \multirow{5}{*}{\rotatebox{90}{\scriptsize B, $n$=180}}
+     & none                  & 0.356 & 0.430 & 0.245 & 0.535 & -- \\
+     & B1 $L_0$ (Pan)        & 0.401 & 0.336 & 0.356 & 0.427 & 11\,s \\
+     & \Bs{} polarity $L_0$  & 0.313 & \textbf{0.260} & 0.259 & 0.512 & 7.9\,s \\
+     & B2 NAFNet             & \textbf{0.305} & 0.326 & \textbf{0.222} & \textbf{0.558} & 1.4\,s$^\S$ \\
+     & true PSF + $L_0$      & 0.178 & 0.219 & 0.082 & 0.709 & -- \\
+    \midrule
+    \multirow{5}{*}{\rotatebox{90}{\scriptsize C, $n$=180}}
+     & none                  & 0.231 & 0.262 & 0.141 & 0.795 & -- \\
+     & C1 division           & 0.370 & 0.726 & 0.021 & 0.649 & 0.15\,s \\
+     & \Cs{} black level     & \textbf{0.062} & \textbf{0.060} & \textbf{0.017} & \textbf{0.922} & 0.83\,s \\
+     & C2 field U-Net        & 0.135 & 0.181 & 0.033 & 0.847 & 0.47\,s \\
+     & clean capture         & 0.056 & 0.058 & 0.012 & 0.920 & -- \\
+    \bottomrule
+  \end{tabular}\\[1pt]
+  {\scriptsize Dark pages: 49 / 51 / 60 photos (A / B / C); light without sheets: 55 / 101 / 89.
+  Time per page on one CPU core of a shared machine; $^\S$on the M1 GPU.}
+  \vspace{-3mm}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_strength.pdf}
+  \vspace{-6mm}
+  \caption{Tesseract CER against artifact strength on the simulated test sets (each point: 20--30
+  photos for A and B, 36 for C). Blue: our screen-adapted classical methods; orange: the classical
+  methods as published; green: our networks.}
+  \label{fig:strength}
+  \vspace{-3mm}
+\end{figure*}
+
+Table~\ref{tab:single} and Fig.~\ref{fig:strength} give the single-artifact results.
+
+\textbf{Perspective.} The contour detector finds the screen in 46\% of the test photos and in only
+10\% of the dark ones: it locks onto a bright sub-rectangle such as a selected word or a title bar,
+and on dark pages it is worse than no correction (CER 0.672 vs.\ 0.553). Our detector finds the
+screen in 99\% of the photos (98\% dark), with a median corner error of 0.06\% of the diagonal. Its CER (0.110) is not significantly different from the oracle corners (0.082,
+$p=0.15$), and it is better than the contour method on all 120 photos in corner error. It follows
+the oracle at every tilt (Fig.~\ref{fig:strength}). The CNN always finds the screen (100\%), but it
+is five times less precise (median 0.31\%). On dark pages this does not matter, but on light pages a
+thin sliver of bezel left in the crop makes Tesseract's page segmentation fail (light CER 0.079 vs.\
+0.025). An ablation with re-tuned weights shows that the bezel model is the most important change
+(success 73\%$\to$99\%), while the sub-pixel refinement and the metric aspect improve the geometry
+but not the OCR.
+
+\textbf{Reflections and illumination.} Background division is excellent on light pages (CER
+0.021, close to the clean capture's 0.012) but destroys dark pages (0.726), because it assumes a
+white page and turns the dark background white (Fig.~\ref{fig:cexample}b). Our method is as good as
+division on light pages ($p=0.80$ for the version that keeps the page's exposure) and good on dark
+pages too (0.060, better than division on all 60). Over all photos it reaches 0.062, almost the
+clean capture's 0.056, and it stays flat as the reflections get stronger
+(Fig.~\ref{fig:strength}). Ablations on a 60-photo subset confirm the model: without the additive term
+(the paper model inside our method) the dark-page CER rises from 0.098 to 0.316 ($p=0.008$), while on light pages
+the additive term only adds PSNR. Homomorphic filtering, which we did not adapt, is the best
+unadapted method (0.137). The network C2 is good on light pages (0.033) but not on dark ones
+(0.181): it learned to remove haze with a text-dependent gain instead of a subtraction, which
+leaves bright halos around the text.
+
+\textbf{Blur.} Both published classical methods make OCR worse than no processing (Pan $L_0$:
+0.401; cepstral PSF + Wiener: 0.462). Our adapted $L_0$ method (0.313) is better than the published
+one ($p<10^{-4}$) and than the re-tuning control (0.374, $p=3\cdot10^{-4}$), so the gain is not only
+better parameters. The gain over no processing, however, is small and not robust (0.356$\to$0.313,
+$p=0.18$ after correcting for multiple comparisons), and it comes entirely from dark pages
+(0.430$\to$0.260); on light pages and in word F1 it does not help. It is the best blind method on
+heavy shake (17\,px: 0.755$\to$0.439). The network reaches a similar mean (0.305), is the best blind
+method on mild blur, and helps little on heavy blur. Even with the true PSF the CER stays at 0.18
+overall and above 0.3 at a 4.5\,px defocus.
+
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{All three artifacts at once, simulated (Tesseract). The headline pipeline was chosen by
+  the development CER with a rule fixed before the test run.}
+  \label{tab:combo}
+  \vspace{2pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{dev, $n$=120} & \multicolumn{2}{c}{test, $n$=60} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    pipeline & CER & wF1 & CER & wF1 \\
+    \midrule
+    none                                & 0.807 & 0.177 & 0.837 & 0.163 \\
+    A1 only (contours)                  & 0.744 & 0.235 & 0.786 & 0.196 \\
+    \As{} only                          & 0.512 & 0.449 & 0.472 & 0.473 \\
+    A2 only (corner CNN)                & 0.508 & 0.462 & 0.494 & 0.479 \\
+    classical A1$\to$C1$\to$B1          & 0.653 & 0.264 & 0.680 & 0.210 \\
+    learned A2$\to$C2$\to$B2            & 0.528 & 0.389 & 0.636 & 0.320 \\
+    \As$\to$\Cs$\to$\Bs                 & 0.819 & 0.048 & 0.766 & 0.074 \\
+    \As$\to$\Bs$\to$\Cs                 & 0.403 & 0.440 & 0.338 & 0.484 \\
+    \As$\to$\Cs(re-exposed)$\to$\Bs     & 0.278 & 0.567 & 0.230 & 0.628 \\
+    \As$\to$\Bs{} (no C)                & 0.537 & 0.366 & 0.484 & 0.412 \\
+    \textbf{\As$\to$\Cs} (no B)         & \textbf{0.218} & 0.628 & \textbf{0.214} & 0.625 \\
+    \As$\to$\Cs$\to$B2\ph               & 0.213 & 0.655 & 0.219 & 0.651 \\
+    clean capture                       & 0.084 & 0.892 & 0.062 & 0.911 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-3mm}
+\end{table}
+
+\textbf{All three artifacts.} Table~\ref{tab:combo} shows the combined photos. The development
+rule picked \As$\to$\Cs, which lowers the test CER from 0.837 to 0.214 (59 of 60 photos better),
+far below the classical chain (0.680) and the learned chain (0.636), both $p<10^{-8}$. The
+reflection step carries most of the gain: \As{} alone gives 0.472, about the same as rectifying with
+the true corners (0.473). Deblurring did not help in any order. Feeding the stretched output of
+\Cs{} to \Bs{} fails (0.766), as described in Section~\ref{sec:combo}; the re-exposed hand-off
+(0.230) is as good as no deblurring ($p=0.52$). The learned chain is worse than its own geometry
+step (0.494$\to$0.636), because C2 and B2, trained on one artifact each, do not transfer to photos
+with all three.
+
+% -----------------------------------------------------------------------------------------
+\subsection{Results on our own photos}
+\label{sec:realres}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Our 96 evaluation photos (P07--P30), Tesseract. Every pipeline is blind and was fixed
+  before these photos were scored, except the last row (\ph{} post hoc).}
+  \label{tab:real}
+  \vspace{2pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & \multicolumn{4}{c}{CER} & \\ \cmidrule(lr){2-5}
+    pipeline & all & dark & light & median & wF1 \\
+    \midrule
+    none                          & 0.758 & 0.772 & 0.750 & 0.898 & 0.264 \\
+    A1 only (contours)            & 0.844 & 0.973 & 0.767 & 1.000 & 0.182 \\
+    \As{} only                    & 0.563 & 0.478 & 0.615 & 0.697 & 0.463 \\
+    A2 only (corner CNN)          & 0.619 & 0.588 & 0.637 & 0.730 & 0.432 \\
+    classical A1$\to$C1$\to$B1    & 0.792 & 0.961 & 0.690 & 0.894 & 0.135 \\
+    learned A2$\to$C2$\to$B2      & 0.652 & 0.534 & 0.723 & 0.741 & 0.317 \\
+    \midrule
+    \As$\to$C1 division           & 0.469 & 0.717 & \textbf{0.321} & 0.509 & 0.461 \\
+    \As$\to$\Cs                   & 0.344 & 0.307 & 0.366 & 0.212 & \textbf{0.636} \\
+    \As$\to$C2                    & 0.560 & 0.459 & 0.620 & 0.749 & 0.426 \\
+    \As$\to$B1 $L_0$              & 0.668 & 0.682 & 0.660 & 0.792 & 0.245 \\
+    \As$\to$\Bs                   & 0.529 & 0.480 & 0.559 & 0.633 & 0.407 \\
+    \As$\to$B2                    & 0.547 & 0.431 & 0.616 & 0.610 & 0.477 \\
+    \midrule
+    \As$\to$\Cs$\to$\Bs           & 0.721 & 0.878 & 0.627 & 0.793 & 0.167 \\
+    \As$\to$\Bs$\to$\Cs           & 0.442 & 0.402 & 0.467 & 0.405 & 0.453 \\
+    \As$\to$\Cs(re-exp.)$\to$\Bs  & 0.382 & 0.410 & 0.366 & 0.310 & 0.486 \\
+    \As$\to$\Cs$\to$B2\ph         & \textbf{0.327} & \textbf{0.302} & 0.342 & \textbf{0.182} & 0.633 \\
+    \bottomrule
+  \end{tabular}\\[1pt]
+  {\scriptsize 36 dark and 60 light pages. The middle block applies one enhancement step after
+  our detector, so each step can be compared on real photos with the same geometry.}
+  \vspace{-3mm}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_real.pdf}
+  \vspace{-6mm}
+  \caption{Tesseract CER of the main pipelines on our 96 evaluation photos, all and per
+  photographer. \memberB's photos are mostly defocused; \memberA's mostly show tilt and
+  reflections.}
+  \label{fig:real}
+  \vspace{-3mm}
+\end{figure}
+
+Table~\ref{tab:real} and Fig.~\ref{fig:real} give the results on our photos.
+
+\textbf{Combined.} The pipeline chosen in simulation, \As$\to$\Cs, is also the best protocol-clean
+pipeline on real photos: CER 0.758$\to$0.344 and wF1 0.264$\to$0.636, with 85 of 96 photos better
+than no correction ($p\approx10^{-15}$). The classical chain (0.792) is no better than doing
+nothing, and the learned chain reaches 0.652; ours is better than both on 83 of 96 photos
+($p<10^{-13}$). Fig.~\ref{fig:combo} shows the steps on two photos picked by a fixed rule (the
+median gain over all 96 photos, and over the 36 dark pages). After we saw these results, we also tried the network B2
+as the last step, with three hand-offs chosen on the simulated development set. \As$\to$\Cs$\to$B2
+lowers the real CER slightly, from 0.344 to 0.327 ($p=0.01$), the lowest of the 16 pipelines, and
+improves 83 of 96 photos over no correction. Because this step was added after seeing test
+results, we report it as exploratory: its gain is small, on our photos it appears in the CER but not
+in wF1 (0.636 vs.\ 0.633), and on the simulated test set the reverse holds.
+
+\begin{figure}[t]
+  \centering
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular}{cc}
+    \includegraphics[width=0.49\linewidth]{detect_A1.jpg} &
+    \includegraphics[width=0.49\linewidth]{detect_A2.jpg} \\[-1pt]
+    {\scriptsize (a) A1 0.75, \As{} 0.77, A2 \textbf{0.29}} & {\scriptsize (b) A1 0.06, \As{} \textbf{0.04}, A2 0.08} \\
+    \includegraphics[width=0.49\linewidth]{detect_A3.jpg} &
+    \includegraphics[width=0.49\linewidth]{detect_A4.jpg} \\[-1pt]
+    {\scriptsize (c) A1 0.95, \As{} \textbf{0.68}, A2 0.81} & {\scriptsize (d) A1 1.00, \As{} \textbf{0.25}, A2 0.30}
+  \end{tabular}
+  \vspace{-2mm}
+  \caption{Screens found on our photos by A1 (orange), \As{} (blue) and A2 (grey), with each
+  method's CER. The photos are at the 20/40/60/80th percentile of the gain of \As{} over A1. In (d)
+  the contour method takes the Touch Bar for the screen.}
+  \label{fig:aexample}
+  \vspace{-3mm}
+\end{figure}
+
+\textbf{Perspective.} Our detector is the best on real photos too (0.563, vs.\ 0.619 for the CNN,
+$p=0.01$). The contour method is worse than no correction (0.844): it often locks onto a smaller
+rectangle such as the Touch Bar or the page area inside a window (Fig.~\ref{fig:aexample}d). The CNN
+gives more exact corners on some photos, such as the spreadsheet in Fig.~\ref{fig:aexample}a, which
+suggests combining the two detectors.
+
+\textbf{Reflections and illumination.} After our detector, \Cs{} gives the largest single gain of
+the pipeline (0.563$\to$0.344, 71 of 96 photos better, $p=10^{-10}$), and it beats division
+($p=5.5\cdot10^{-4}$) and the network ($p=4\cdot10^{-10}$). The split by polarity reproduces the
+simulation: on dark pages division is worse than no C step and ours is better on 35 of 36 photos
+(Fig.~\ref{fig:cexample}); on light pages division is slightly better than ours (0.321 vs.\ 0.366,
+$p=0.02$). The network trained on simulated photos does not change real photos on average (0.560
+vs.\ 0.563).
+
+\begin{figure}[t]
+  \centering
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular}{cc}
+    \includegraphics[width=0.49\linewidth]{strip_C_full_0.jpg} &
+    \includegraphics[width=0.49\linewidth]{strip_C_full_1.jpg} \\[-1pt]
+    {\scriptsize (a) straightened only, CER 0.08} & {\scriptsize (b) + C1 division, 0.40} \\
+    \includegraphics[width=0.49\linewidth]{strip_C_full_2.jpg} &
+    \includegraphics[width=0.49\linewidth]{strip_C_full_3.jpg} \\[-1pt]
+    {\scriptsize (c) + \Cs{} black level, 0.05} & {\scriptsize (d) + C2 network, \textbf{0.03}}
+  \end{tabular}
+  \vspace{-2mm}
+  \caption{A dark slide under a desk lamp (the dark-page photo with the median gain of \Cs{} over C1).
+  Division assumes a white page and leaves only letter outlines; \Cs{} removes the orange glow. On this
+  photo the network reads slightly better.}
+  \label{fig:cexample}
+  \vspace{-3mm}
+\end{figure}
+
+\textbf{Blur.} No deblurring method helps significantly after our detector, not even on
+\memberB's defocused photos (\Bs: 0.672$\to$0.625, $p=0.065$). \Bs{} (0.529) and B2 (0.547) are on
+par ($p=0.85$; each wins on about half of the photos), while the published $L_0$ method makes the
+photos worse (0.668, $p=0.0035$). Fig.~\ref{fig:bexample} shows a typical case: the top lines get
+sharper and the lower ones do not. On a tilted photo the far side of the screen is farther from the
+focal plane, so the defocus changes across the page, while every method we tried fits one kernel
+per image. We think this is the main reason, but we have not verified it.
+
+\begin{figure}[t]
+  \centering
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular}{cc}
+    \includegraphics[width=0.49\linewidth]{strip_B_0.jpg} &
+    \includegraphics[width=0.49\linewidth]{strip_B_1.jpg} \\[-1pt]
+    {\scriptsize (a) straightened only, CER 0.76} & {\scriptsize (b) + B1 $L_0$ (Pan), 0.82} \\
+    \includegraphics[width=0.49\linewidth]{strip_B_2.jpg} &
+    \includegraphics[width=0.49\linewidth]{strip_B_3.jpg} \\[-1pt]
+    {\scriptsize (c) + \Bs{} polarity $L_0$, 0.80} & {\scriptsize (d) + B2 NAFNet, \textbf{0.66}}
+  \end{tabular}
+  \vspace{-2mm}
+  \caption{A defocused code page by \memberB{} (median gain of \Bs{} over B1 among his blurred but
+  partly readable photos). \Bs{} sharpens the first lines, but one kernel cannot fit the whole
+  page; B1 adds noise and ringing. The network handles the uneven blur best here.}
+  \label{fig:bexample}
+  \vspace{-3mm}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular}{cccc}
+    \includegraphics[height=24mm]{strip_combo_0.jpg} &
+    \includegraphics[height=24mm]{strip_combo_1.jpg} &
+    \includegraphics[height=24mm]{strip_combo_2.jpg} &
+    \includegraphics[height=24mm]{strip_combo_3.jpg} \\[-1pt]
+    {\scriptsize photo, CER 0.40} & {\scriptsize \As, 0.08} & {\scriptsize \As$\to$\Cs, 0.025} & {\scriptsize \As$\to$\Cs$\to$B2\ph, 0.025} \\
+    \includegraphics[height=24mm]{strip_combo_dark_0.jpg} &
+    \includegraphics[height=24mm]{strip_combo_dark_1.jpg} &
+    \includegraphics[height=24mm]{strip_combo_dark_2.jpg} &
+    \includegraphics[height=24mm]{strip_combo_dark_3.jpg} \\[-1pt]
+    {\scriptsize photo, CER 0.57} & {\scriptsize \As, 0.19} & {\scriptsize \As$\to$\Cs, 0.12} & {\scriptsize \As$\to$\Cs$\to$B2\ph, 0.10}
+  \end{tabular}
+  \vspace{-2mm}
+  \caption{The pipeline on two of our photos: the photos with the median gain of \As$\to$\Cs{} over no
+  correction among all 96 photos (top, a light page) and among the 36 dark pages (bottom). Top: straightening does most of the work and \Cs{} turns the grey
+  page white. Bottom: \Cs{} removes the orange lamp glow around the code.}
+  \label{fig:combo}
+  \vspace{-3mm}
+\end{figure*}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{SmartDoc-QA (phone photos of paper documents), Tesseract CER.}
+  \label{tab:smartdoc}
+  \vspace{2pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & A: 40 tilted, lit & B: 60 blurred & C: 50 lit, frontal \\
+    \midrule
+    none           & 0.509 & 0.828 & 0.229 \\
+    X1 classical   & 0.283 & 0.688 & \textbf{0.083} \\
+    X$^*$ adapted  & \textbf{0.281} & \textbf{0.687} & 0.160 \\
+    X2 network     & 0.300 & 0.757 & 0.167\ph \\
+    \bottomrule
+  \end{tabular}\\[1pt]
+  {\scriptsize \ph{} For C this row is a later version of C2, redesigned after inspecting a test image.}
+  \vspace{-3mm}
+\end{table}
+
+\textbf{Existing dataset (paper).} Table~\ref{tab:smartdoc} shows SmartDoc-QA. Here, the screen adaptations neither help nor hurt
+perspective (CER 0.283 for contours vs.\ 0.281 for ours on 40 tilted and lit photos, $p=0.90$),
+because a sheet on a desk has one strong outline and no dark mode. For blur, the published and the
+adapted $L_0$ method both lower the CER of the 60 blurred photos from 0.828 to about 0.69. For
+lighting, background division is clearly the best on paper (0.229$\to$0.083), and our screen
+method is worse (0.160, $p=0.004$), as the physics predicts: on paper the room light multiplies the
+page, and there is no added reflection to subtract.
+
+% -----------------------------------------------------------------------------------------
+\subsection{Discussion}
+\label{sec:discussion}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Ablations: one change at a time, simulated test photos. A: all 120 photos; where a change
+  affects the score weights, they were re-tuned on training photos. C: a stratified 60-photo subset; PSNR$_\text{aff}$
+  is the PSNR after a per-image gain and offset fit to the clean capture.}
+  \label{tab:ablation}
+  \vspace{2pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \As{} variant & success & CER & median corner err. \\
+    \midrule
+    full method                        & 99.2\% & 0.110 & 0.059\% \\
+    no bezel model                     & 73.3\% & 0.160 & 0.846\% \\
+    grey levels instead of log         & 95.8\% & 0.102 & 0.047\% \\
+    no chroma channels                 & 97.5\% & 0.114 & 0.059\% \\
+    no sub-pixel refinement            & 99.2\% & 0.097 & 0.067\% \\
+    \midrule
+    \Cs{} variant & CER & CER dark & PSNR$_\text{aff}$ [dB] \\
+    \midrule
+    full method (photo-like output)    & 0.071 & 0.098 & 33.40 \\
+    no additive term (paper model)     & 0.140 & 0.316 & 32.53 \\
+    no backlight term                  & 0.071 & 0.104 & 33.62 \\
+    sRGB instead of linear light       & 0.061 & 0.114 & 32.96 \\
+    no slope limit on the envelope     & 0.129 & 0.098 & 30.26 \\
+    no noise coring                    & 0.120 & 0.212 & 31.84 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-3mm}
+\end{table}
+
+\textbf{What the adaptations buy.} The largest gains come from modeling what is physically different
+about screens rather than from new machinery (Table~\ref{tab:ablation}). The bezel model is what
+makes the screen detector work (success 73\%$\to$99\%); log luminance and chroma add little once the
+bezel model is there, and the refinement improves the corners but not the OCR, which is already at
+the oracle's level. For reflections, the additive term is what fixes dark pages (CER 0.316$\to$0.098),
+while the slope limit and the noise coring mainly improve image quality (3.1 and 1.6\,dB
+PSNR$_\text{aff}$) and the backlight term changes little on this subset. Several parts are
+therefore not needed for OCR; removing them does not change the CER significantly. Where the paper assumption holds, the classical methods remain as good:
+division on light pages and on paper, and contours on paper. A practical system could first decide
+whether the photo shows a screen and whether the page is dark, which our polarity test already does
+reliably.
+
+\textbf{Classical vs.\ learned.} Our networks are small and were trained for 15--20 minutes on
+simulated photos. In simulation they are competitive: the corner CNN is the most robust detector and
+the NAFNet is the best blind deblurring method on average. On real photos they lose more than the
+adapted classical methods. The corner CNN leaves slivers of bezel, the reflection network learned a
+gain instead of a subtraction, and chaining the three networks is worse than their geometry step
+alone. The adapted classical methods are slower (about 1\,s for A and C, 8\,s for B per page on one
+CPU core), but they need no training data and fail in ways we can explain.
+
+\textbf{Simulation vs.\ real.} The rankings carry over from simulation to our photos: our
+\As{} and \Cs{} beat the classical and learned versions, and deblurring adds little. The gains shrink,
+though (combined: $-74\%$ in simulation, $-55\%$ on real photos), because our photos are harder.
+\memberB's defocused photos start at a CER of 0.85, and the remaining errors after our pipeline are
+mostly blur. One difference is that on real light pages division is slightly better than ours,
+while in simulation the two are equal.
+
+\textbf{Failure cases.} Our detector failed on one of the 120 simulated photos: a near-black
+terminal next to a near-black bezel at 45$^\circ$, where the outer outline of the monitor wins
+(the OCR is still acceptable, CER 0.08). Most of the contour method's 65 failures are rectangles
+inside the screen (46) or the whole monitor face (12). The remaining errors of \Cs{} are mostly
+reading-order changes on spreadsheets and terminals, where the same words are read in a different
+place (even the clean capture has a CER of 0.18 on spreadsheets), and a few character errors on
+small fonts under ceiling lights. The worst blur failures are wrong kernels: a sharp spreadsheet
+gets a 5\,px kernel and its CER rises from 0.01 to 0.83 (the published method fails the same way),
+and on four dark code pages, ignoring the clipped bright text removes the strongest edges, so the
+kernel estimate collapses.
+
+\textbf{Why blur is hard.} Deblurring is the only step without a clear real-photo gain. In the
+single-artifact study the gain is limited to dark pages; in the pipeline the hand-off between C and B
+matters; and on real photos the blur varies across the page. Even with the true PSF, heavy defocus
+keeps a CER above 0.3. Wrong kernels are costly: the published $L_0$ method raises the CER of
+sharp pages from 0.04 to 0.21, which is why our version leaves mild blur alone (0.09).
+
+\textbf{Limitations.} Our photos come from two phones, two matte laptop screens and two
+photographers, and the photographer is confounded with the device and the main artifact. The
+reflection-specific photos that \memberC{} planned were not taken, so strong glossy reflections
+are covered only in simulation. Without hand-marked corners we cannot measure detection accuracy
+on real photos. We used Tesseract only on the real photos; on simulated reflections EasyOCR loses only
+0.013 CER to glare, so the gains of preprocessing are largest for an engine that binarizes the page.
+Finally, Tesseract's sensitivity to tiny changes makes differences below about 0.03 unreliable,
+which is why we rely on paired tests and word F1.
+
+% =========================================================================================
+\section{Summary and Future Work}
+\label{sec:summary}
+
+We built and evaluated a three-step preprocessing pipeline for OCR of screen photos. For each
+artifact, adapting a classical paper method to the physics of screens beat both the published
+method and a small network: the CER fell from 0.630 to 0.110 for perspective, from 0.231 to 0.062
+for reflections and from 0.356 to 0.313 for blur in simulation. On photos with all three artifacts
+the pipeline lowered the CER from 0.837 to 0.214 in simulation and from 0.758 to 0.344 on our own
+photos (0.327 with an exploratory network deblurring step), where classical and learned chains stay
+at 0.79 and 0.65.
+
+Future work, in the order we expect to help most: (1) spatially varying deblurring, with one kernel
+per region of the page or deblurring before rectification, since blur is now the main source of
+errors; (2) a hybrid detector that uses the CNN to choose among the line hypotheses, which was the
+most robust detector on our simulated combined photos; (3) training the networks on more realistic
+data, for example simulated photos with all three artifacts and real photo pairs of the same page,
+and with a subtractive output for reflections; (4) a screen/paper and light/dark switch that falls
+back to division where it is better; (5) more photographers, phones, glossy screens and external
+monitors, with hand-marked corners.
+
+% =========================================================================================
+\section{Team Member Contributions}
+\label{sec:contrib}
+
+\begin{center}\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}p{0.2\linewidth}p{0.62\linewidth}r@{}}
+    \toprule
+    member & main work & share \\
+    \midrule
+    \memberA & perspective (A1, \As, A2 corner CNN, ablations, SmartDoc-QA); 60 real photos & 33.3\% \\
+    \memberB & blur (B1, \Bs, B2 NAFNet, kernel analysis, SmartDoc-QA); 60 real photos & 33.3\% \\
+    \memberC & reflections and illumination (C1, \Cs, C2 network, ablations, SmartDoc-QA); combined
+    pipelines and real-photo evaluation & 33.3\% \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+\vspace{-2mm}
+\noindent The simulator, the evaluation code, the capture kit, the proposal, the presentation and
+this report were shared work.
+
+% =========================================================================================
+\section{GitHub}
+\label{sec:github}
+All code, the trained models, the per-photo result tables behind every number in this report and
+the instructions to regenerate the simulated data are at \repo. The README lists the commands for
+each study, and each study folder (\texttt{results/\{persp,blur,glare,combo,real\}}) has a
+\texttt{NOTES.md} with the full tables, ablations and statistical tests. Our real photos are shared
+separately because of their size.
+
+\bibliographystyle{IEEEbib}
+\bibliography{refs}
+
+\end{document}

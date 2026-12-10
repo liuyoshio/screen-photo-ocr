@@ -2,6 +2,9 @@
 
 Last reviewed: 2026-12-07. This summary describes the code, models, and results present in this
 checkout. Course submission status has not been checked.
+Updated 2026-12-09 (Jiawei): merged in the December 6 work that was not yet pushed at that review:
+the post-hoc NN-deblurring hand-offs (`*B2*`, marked †), the re-synced final deck, and the CSV
+rows behind the presentation's 0.33.
 
 ## Team and repository
 
@@ -22,11 +25,12 @@ See [SETUP.md](SETUP.md) for the full environment and data-generation instructio
 | Core implementation | Rendering, simulation, dataset loading, OCR, metrics, and evaluation utilities are implemented | `screenocr/` |
 | Individual studies | Classical, screen-adapted, and neural methods have saved synthetic and SmartDoc-QA evaluations | `results/persp/`, `results/blur/`, `results/glare/` |
 | Capture kit | Viewer, protocol, and 30 capture pages for each of four screen shapes are included | `capture_kit/` |
-| Real-photo evaluation | Saved results cover 120 capture-set photos and 15 comparison pipelines | `results/real/pipeline.csv` |
-| Combined experiments | Development/test evaluations include step-removal comparisons, A→B→C order, and the lighting-to-deblur handoff variant | `experiments/run_pipeline.py`, `results/combo/` |
+| Real-photo evaluation | Saved results cover 120 capture-set photos and 16 comparison pipelines (one post hoc, †) | `results/real/pipeline.csv` |
+| Combined experiments | Development/test evaluations include step-removal comparisons, A→B→C order, the lighting-to-deblur handoff variant, and three post-hoc hand-offs to neural deblurring (`*B2*`, †) | `experiments/run_pipeline.py`, `results/combo/` |
 | Trained models | Perspective, lighting, and deblurring weights are included; evaluation does not require retraining | `models/` |
 | Proposal | LaTeX source and the compiled proposal are present | `report/proposal/` |
-| Presentation materials | Earlier slide sources, speaker script, and panels are present; the newer supplied PDF needs synchronization as described below | `report/final/` |
+| Final report | First full draft (2026-12-09): ICASSP template, 9 pages incl. references, every handout section | `report/final_report/` |
+| Presentation materials | Final deck source (synced with the Google Slides deck on Dec 6), speaker script, panels, and a PPTX export | `report/final/` |
 | README | Running instructions, datasets, structure, and a mixed-pipeline example have been updated | `README.md` |
 
 `experiments/run_pipeline.py real` and `combo` provide the real-photo and combined-study runners.
@@ -59,9 +63,10 @@ of a 150-photo Samsung subset covering documents D1-D10; not every study uses al
   iPhone with a ROG 16-inch laptop. Only these two capture setups are represented.
 - Real-photo reference text is known; screen corners have not been manually annotated.
 
-The complete `results/real/pipeline.csv` has 1,833 rows: 120 capture-set photos × 15 pipelines,
-plus three earlier spot-check photos × 11 pipelines. The 96-photo evaluation subset has
-1,440 rows, with no duplicate photo/pipeline pairs or missing CER values. No error records are
+The complete `results/real/pipeline.csv` has 1,953 rows: 120 capture-set photos × 16 pipelines,
+plus three earlier spot-check photos × 11 pipelines (the post-hoc `ours_CB2` was run on the
+capture set only). The 96-photo evaluation subset has 1,536 rows, with no duplicate
+photo/pipeline pairs or missing CER values. No error records are
 present. The saved unreadability rule excludes none of the 120 capture-set photos.
 
 The datasets under `data/` are excluded from version control. This checkout currently has no `data/`
@@ -107,16 +112,27 @@ Detailed comparisons, extra variants, paired tests, and limitations are in the r
 | `ours_noB` (A→C) | **0.218** | **0.214** |
 | `ours_BthenC` (A→B→C) | 0.403 | 0.338 |
 | `ours_Cre` (A→re-exposed C→B) | 0.278 | 0.230 |
+| `ours_CB2` † (A→C→neural B) | 0.213 | 0.219 |
+| `ours_CreB2` † (A→re-exposed C→neural B) | 0.215 | - |
+| `ours_B2thenC` † (A→neural B→C) | 0.251 | - |
 
 Sources: `results/combo/pipeline_dev.csv` and `pipeline_test.csv`. The saved files contain
-11 blind comparison pipelines plus two references (`gt_corners`, `clean`): 1,560 development
-rows and 780 test rows. They predate the four additional single-step comparisons now present in
+11 blind comparison pipelines plus two references (`gt_corners`, `clean`), and the three
+post-hoc `*B2*` pipelines: 1,920 development rows and 840 test rows (only the selected
+`ours_CB2` was run on test). They predate the four additional single-step comparisons now present in
 the runner. A fresh run with the current code therefore has more pipeline rows.
 
 The recorded development-set rule selected `ours_noB` overall and `ours_Cre` among the full
 three-step classical/adapted chains. The saved comparisons do not establish a benefit from
 adding the adapted classical deblurring step to A→C. Deblurring before rectification was not
 implemented or evaluated.
+
+† **Post hoc (2026-12-06, Jiawei):** the neural-deblurring hand-offs were added after the test
+results above were known. `ours_CB2` was picked among the three on the development set. Against
+A→C it is a small gain on one metric per data set: real CER 0.344 → 0.327 (paired p = 0.01),
+synthetic word F1 0.625 → 0.651 (p = 7e-5); the other metric is unchanged. It is reported next
+to `ours_noB`, not in place of it. Details: `results/combo/NOTES.md`. `run_pipeline.py` gained the
+`*B2*` pipelines and `combo --only` (merges rows into the CSV instead of overwriting it).
 
 ### Real photos: evaluation pages only
 
@@ -140,9 +156,12 @@ excluded from this table.
 | `A_C2` | Our A→neural lighting correction | 0.560 |
 | `A_B1` | Our A→classical Pan L0 | 0.668 |
 | `A_B2` | Our A→neural deblurring | 0.547 |
+| `ours_CB2` † | Our A→our C→neural deblurring | 0.327 |
 
 Source: `results/real/pipeline.csv`, filtered by the capture-page JSON IDs.
-Among these saved comparisons, A→C has the lowest mean CER and raises word F1 from 0.264 to 0.636.
+Among the protocol-clean comparisons, A→C has the lowest mean CER and raises word F1 from 0.264
+to 0.636. The post-hoc `ours_CB2` † is the lowest of all 16 (CER 0.327, word F1 0.633; 83 of
+96 photos better than `none`); this is the pipeline on the final slides.
 Our adapted deblurring (`ours_noC`) and neural deblurring (`A_B2`) directly after our A have lower
 mean CER than A alone, but the corresponding paired differences are not significant in the
 existing analysis.
@@ -162,29 +181,47 @@ checkpoints.
 
 ## Presentation synchronization and remaining work
 
-The supplied 16-page `ECE 253 Final Presentation - new.pdf` is newer than the presentation
-sources and results currently stored in this checkout. Two differences still need resolution:
+The final deck exists in three synced copies (as of 2026-12-06 night):
 
-1. **Mixed pipeline on slide 14.** The slide uses `screen_adapted → screen_adapted_full →
-   ai_deblur → Tesseract` and reports CER about 0.33. README now includes a direct Python example
-   for that combination, but `run_pipeline.py` has no named mixed-pipeline option and the saved
-   CSVs contain no corresponding per-photo results. The value 0.33 is a presentation claim,
-   not a result verified by the current CSVs. Save the matching evaluation and record how this
-   pipeline was selected before using that value as a reproducible repository result.
-2. **Capture-count text on slide 4.** Its description says three members × 40 pages and four
+- **Google Slides** (Jiawei's Drive, shared by hand): the original team deck, and
+  "ECE 253 Final Presentation - new", exported from the Claude deck below. Their speaker notes are
+  identical; the notes are the talk script.
+- **Claude Slides artifact** "ECE 253 Final Presentation" (private to Jiawei). Its source is
+  `report/final/deck/project/` (slide HTML + `deck.css`; asset ids in `report/final/deck/blobs.txt`;
+  `export_render.py` renders it, `export_pptx.py` builds `report/final/final_presentation.pptx`).
+  Its `<aside>` notes for slides 7, 13 and 16 are older than the Google Slides notes.
+- Method names on all slides: "Classical" / "Our classic method" / "Our NN method".
+
+Resolved since the 2026-12-07 review:
+
+1. **Mixed pipeline on slide 14.** `screen_adapted → screen_adapted_full → ai_deblur` is the
+   named pipeline `ours_CB2` in `run_pipeline.py`, and its per-photo rows are in
+   `results/real/pipeline.csv` and `results/combo/pipeline_{dev,test}.csv`. The slide numbers
+   0.76 / 0.56 / 0.34 / 0.33 are `none` / `ours_A` / `ours_noB` / `ours_CB2` on the 96 evaluation
+   photos. The pipeline is post hoc (†, see above); the slides no longer show the † mark, but the
+   slide 14-15 speaker notes say the deblurring step was added after seeing test results. Keep the
+   † in NOTES.md files and the final report.
+2. Slides 12 and 13 no longer contradict each other: on the 96 real photos our classic deblurring
+   (`ours_noC`, 0.529) and our NN deblurring (`A_B2`, 0.547) are on par (paired p = 0.85); slide 13
+   is presented as a single-photo case study.
+
+Still open:
+
+1. **Capture-count text on slide 4.** Its description says three members × 40 pages and four
    shots per raw picture, while also referring to 30 pages and 96 evaluation photos. The saved
-   capture-set records and dataset notes support two members × 30 pages × two shots. Reconcile
-   the slide text with the actual collection before the final materials are synchronized.
-
-The older HTML deck and speaker script in `report/final/` do not yet include the new mixed
-pipeline. Updating those files and the results notes should follow the resolved, reproducible
-version rather than copying the new slide's number without its supporting CSV.
+   capture-set records and dataset notes support two members × 30 pages × two shots.
+2. Slide 12's NN deblur bar says 0.31; `results/blur/ai_deblur.csv` gives 0.305 (rounds to 0.30).
 
 Remaining work:
 
-- Assemble the final report. This checkout contains the proposal and presentation materials,
-  but no separate final-report source or compiled final-report PDF.
-- Reconcile the newer presentation with the stored results as described above.
+- Final report (due Dec 11): first full draft in `report/final_report/` (`final_report.tex`,
+  built `final_report.pdf`; `latexmk -pdf final_report.tex` in that folder). Plots come from
+  `make_figs.py` (CSVs only); the photo examples are the rule-picked panels of
+  `report/final/make_panels.py`. Method codes: X1 classical as published, X* screen-adapted,
+  X2 network; † marks `ours_CB2` and the SmartDoc C2 row (v2). Contribution split: 33.3%
+  each (confirmed by Jiawei, Dec 9). Open: teammates should check their sections (A: perspective,
+  B: blur).
+- Fix the two open slide items above if the deck is reused (slide 4 counts, slide 12 rounding).
 - If adapting methods to real data, use only P01-P06 and document the choices; keep P07-P30
   for evaluation. The reserved tuning subset should not be described as a completed tuning run.
 - Optional extensions: manual corner annotation, additional capture devices/conditions, and
