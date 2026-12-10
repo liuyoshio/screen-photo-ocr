@@ -74,7 +74,8 @@ python tools/fetch_smartdoc_subset.py data/smartdoc_qa  # SmartDoc-QA subset (CC
 | All three, simulated | `python experiments/run_pipeline.py combo --split test` | `results/combo/` |
 | Our photos | `python experiments/run_pipeline.py real data/real/Zhuohan/*.HEIC data/real/Yibo/*.jpg --screen mbp`, then `summary` | `results/real/` |
 
-Each runner lists its other sub-commands (SmartDoc-QA, ablations, figures) at the top of its file.
+Each runner lists its other sub-commands (SmartDoc-QA, ablations, figures) at the top of its file;
+[experiments/README.md](experiments/README.md) says what every script is for.
 The training, development and test splits are generated separately, and all tuning used only the
 training and development data. Our 120 phone photos are not in the repository because of their
 size; the pages shown on screen and their reference text are in `capture_kit/pages/mbp/`.
@@ -88,7 +89,7 @@ screenocr/            library code
   methods/            perspective.py (A), illumination.py (C), deblur.py (B)
   render.py, simulate.py, datasets.py   page rendering, camera simulator, data sets
   ocr.py, metrics.py, evalkit.py        OCR wrappers, CER / word F1 / PSNR, evaluation
-experiments/          study runners (run_*.py), network training (train_*.py), tuning scripts
+experiments/          study runners, network training and tuning scripts (see experiments/README.md)
 models/               trained networks (corner CNN, NAFNet deblurring, reflection U-Nets)
 capture_kit/          pages shown on screen for our photos, with reference text and viewer
 tools/                SmartDoc-QA downloader
