@@ -2,21 +2,26 @@
 <div class="nav"><p>Perspective</p><p>Reflections &amp; light</p><p>Blur</p><p class="on">All three</p></div>
 <div class="head in" style="--i:0">
 <p class="eyebrow">ALL THREE TOGETHER · ON OUR PHOTOS</p>
-<h2 class="title">Straighten, then even out the light</h2>
+<h2 class="title">Straighten, even out the light, then sharpen</h2>
 </div>
-<div class="sgrid in" style="--i:1">
-<p class="lbl"></p><p class="h3">Our photo</p><p class="h3">Straightened</p><p class="lbl-b" style="font-size:32px; font-family:'Space Grotesk', Arial, sans-serif">+ light correction</p>
-<div class="rowlab"><p class="h3">Light page</p><p class="small">CER 0.40 → 0.08 → 0.03</p><p class="lbl">Straightening does most; the light step turns the grey page white.</p></div>
-<img src="/_blob/ddf7d43edd12e05a4d11acb7fb92fc73" alt="Our photo of a light text page on the gaming laptop, seen from above" style="width:333px">
-<img src="/_blob/cf6ad9978b22a24acf93ff580d7bda4c" alt="The page after straightening: flat, with a grey cast" style="width:385px">
-<img src="/_blob/47aca54c09ecb6e6a4621ec4d36bf48a" alt="After the light correction: white background, dark text" style="width:385px">
-<div class="rowlab"><p class="h3">Dark page, lamp</p><p class="small">CER 0.57 → 0.19 → 0.12</p><p class="lbl">The light step removes the lamp glow around the text.</p></div>
-<img src="/_blob/59ae7859c54f7c6d0c4c56061556a58c" alt="Our photo of a dark code page with a bright lamp reflection at the bottom" style="width:333px">
-<img src="/_blob/9fe9e9208ab2f044374c39d09ee04e3f" alt="After straightening: the code is straight, the orange lamp glow remains" style="width:385px">
-<img src="/_blob/4f36085a188bc17e4b80a2178672438a" alt="After the light correction: black background, the glow is gone, white text" style="width:385px">
+<div class="xrow in" style="--i:1">
+<div class="xhead"><p class="h3">Light page</p><p class="small">Straightening does most; the light step turns the grey page white. NN deblurring makes the letters crisper.</p></div>
+<div class="ximgs">
+<div class="xcell"><img src="/_blob/ddf7d43edd12e05a4d11acb7fb92fc73" alt="Our photo of a light text page on the gaming laptop, seen from above" style="width:304px"><p class="lbl">Our photo · CER 0.40</p></div>
+<div class="xcell"><img src="/_blob/cf6ad9978b22a24acf93ff580d7bda4c" alt="The page after straightening: flat, with a grey cast" style="width:351px"><p class="lbl">Straightened · 0.08</p></div>
+<div class="xcell"><img src="/_blob/47aca54c09ecb6e6a4621ec4d36bf48a" alt="After the light correction: white background, dark text" style="width:351px"><p class="lbl-b">+ light fixed · 0.03</p></div>
+<div class="xcell"><img class="last" src="/_blob/1e70e9a9c47502c35cc0db21cc5b4eaf" alt="After NN deblurring: the same page with crisper letters" style="width:351px"><p class="lbl-nn">+ NN deblur · 0.03</p></div>
 </div>
-<p class="note in" style="--i:2">Photos picked by rule: the median gain of our pipeline over no correction, among all photos (top) and among dark pages (bottom).</p>
-
+</div>
+<div class="xrow in" style="--i:2">
+<div class="xhead"><p class="h3">Dark page, lamp</p><p class="small">The light step removes the lamp glow around the text (0.19 → 0.12); NN deblurring then brings CER to 0.10.</p></div>
+<div class="ximgs">
+<div class="xcell"><img src="/_blob/59ae7859c54f7c6d0c4c56061556a58c" alt="Our photo of a dark code page with a bright lamp reflection at the bottom" style="width:304px"><p class="lbl">Our photo · CER 0.57</p></div>
+<div class="xcell"><img src="/_blob/9fe9e9208ab2f044374c39d09ee04e3f" alt="After straightening: the code is straight, the orange lamp glow remains" style="width:351px"><p class="lbl">Straightened · 0.19</p></div>
+<div class="xcell"><img src="/_blob/4f36085a188bc17e4b80a2178672438a" alt="After the light correction: black background, the glow is gone, white text" style="width:351px"><p class="lbl-b">+ light fixed · 0.12</p></div>
+<div class="xcell"><img class="last" src="/_blob/af86c215ec29df037b1b758e8c84e7fc" alt="After NN deblurring: the same dark page with sharper white text" style="width:351px"><p class="lbl-nn">+ NN deblur · 0.10</p></div>
+</div>
+</div>
 <p class="foot-r"></p>
-<aside>[Yibo, 0:15] Two typical photos, picked by a fixed rule. [Point to the top row.] On a light page, straightening does most of the work. [Point to the bottom row.] On a dark page with a desk lamp, our light correction removes the orange glow, and the code stands out.</aside>
+<aside>[Yibo, 0:20] Here are two typical photos, picked by a fixed rule. [Point to the top row.] On a light page, straightening takes CER from 0.40 to 0.08, light correction to 0.03, and it stays at 0.03 after NN deblurring, with visibly crisper letters. [Point to the bottom row.] On a dark page under a desk lamp, straightening gives 0.19, light correction removes the orange glow and reaches 0.12, and NN deblurring brings it down to 0.10. As on the last slide, the deblurring step was added after we saw the test results. Jiawei will wrap up.</aside>
 </section>

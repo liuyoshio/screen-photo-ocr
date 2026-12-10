@@ -5,21 +5,18 @@
 <h2 class="title">A dark slide under a desk lamp</h2>
 </div>
 <div class="pics in" style="--i:1">
-<div class="g2">
-<div class="cell"><img src="/_blob/4130359ef68b6b9eeb130c5e6c2e2720" alt="Crop of a dark blue slide after straightening: white bullet text on a hazy blue background"><p class="lbl">No light step · CER 0.08</p></div>
-<div class="cell"><img src="/_blob/d5015d466c764da7acc9f68deae17136" alt="The same crop after division: white background, the letters turned into thin hollow outlines"><p class="lbl">Classical division · CER 0.40</p></div>
-<div class="cell"><img class="ours" src="/_blob/4be7678bcc47f818b15d4f1b65d2f9c9" alt="The same crop after our correction: black background, crisp white text"><p class="lbl-b">Ours · CER 0.05</p></div>
-<div class="cell"><img src="/_blob/1362a3ff7244a07022263b0c67514f56" alt="The same crop after the U-Net: blue background kept, text slightly sharper"><p class="lbl">Learned U-Net · CER 0.03</p></div>
+<div class="g2 gC">
+<div class="cell"><img src="/_blob/5e5767bfd18d9f34ed1476b11eb5f83b" alt="The whole dark blue slide after straightening: white bullet text, with an orange lamp glow across the lower part"><p class="lbl">Straightened only · CER 0.08</p></div>
+<div class="cell"><img src="/_blob/8e19f6c1741b770d1157490a0629145e" alt="The same page after division: white background, the letters turned into thin hollow outlines"><p class="lbl">Classical · CER 0.40</p></div>
+<div class="cell"><img class="ours" src="/_blob/245485cae894fdc8f05d2b204df7b6f8" alt="The same page after our classic method: black background, the lamp glow gone, crisp white text"><p class="lbl-b">Our classic method · CER 0.05</p></div>
+<div class="cell"><img src="/_blob/e7e1e05a5cd1b7cbf5d124c713c2f5b3" alt="The same page after our NN method: blue background kept, text slightly sharper"><p class="lbl-nn">Our NN method · CER 0.03</p></div>
 </div>
 <div class="side">
-<p class="h3">Division assumes a white page</p>
-<p class="small">On a dark page it turns the background white and leaves only the outlines of the letters.</p>
-<p class="h3">Ours checks the page first</p>
-<p class="small">Dark page: it flattens the background to black and keeps the text white.</p>
-<p class="note">Picked by rule: the dark-page photo with the median gain of ours over division. On this photo the U-Net reads slightly better than ours.</p>
+<div class="blk"><p class="h3">Classical assumes a white page</p><p class="small">On a dark page it turns the background white and leaves only the outlines of the letters.</p></div>
+<div class="blk"><p class="h3">Our classic method checks first</p><p class="small">Dark page: it flattens the background to black and keeps the text white.</p></div>
+<p class="note">Picked by rule: the dark-page photo with the median gain of our classic method over classical. On this photo our NN method reads slightly better.</p>
 </div>
 </div>
-
 <p class="foot-r"></p>
-<aside>[Jiawei, 0:15] A typical dark page. [Point to the top right.] Division assumes a white page, so only the outlines of the letters survive. [Point to the bottom left.] Ours sees the page is dark, removes the glow, and keeps the text clean.</aside>
+<aside>[Jiawei, 0:15] Here's a typical dark page. Division assumes the page is white, so only the outlines of the letters survive. [Point to the bottom left.] Our classic method notices the page is dark, removes the glow, and the text stays clean.</aside>
 </section>

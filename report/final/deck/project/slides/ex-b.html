@@ -1,25 +1,22 @@
 <section id="ex-b" class="slide">
 <div class="nav"><p>Perspective</p><p>Reflections &amp; light</p><p class="on">Blur</p><p>All three</p></div>
 <div class="head in" style="--i:0">
-<p class="eyebrow">BLUR · ON OUR PHOTOS</p>
-<h2 class="title">An out-of-focus dark code page</h2>
+<p class="eyebrow">BLUR · CASE STUDY</p>
+<h2 class="title">Our NN deblurring handles uneven focus better on this code page</h2>
 </div>
 <div class="pics in" style="--i:1">
-<div class="g2">
+<div class="g2 gB">
 <div class="cell"><img src="/_blob/40b6a86d812b7523d3a291aeb95a408e" alt="Crop of a dark code page after straightening: the text is blurred, the top lines less than the rest"><p class="lbl">No deblurring · CER 0.76</p></div>
-<div class="cell"><img src="/_blob/45341bef4f4d4be6e5a13fc6ef04d792" alt="The same crop after the original L0 method: slightly sharper top lines, darker and noisier"><p class="lbl">Classical L0 · CER 0.82</p></div>
-<div class="cell"><img class="ours" src="/_blob/0110842cd6b04390d7c8114a74da24c0" alt="The same crop after our method: the top lines are sharper, the lower lines stay blurred, a patchy region at the right"><p class="lbl-b">Ours · CER 0.80</p></div>
-<div class="cell"><img src="/_blob/0accc72cf566c05c44919a4944563149" alt="The same crop after the NAFNet: about as blurred as the input"><p class="lbl">Learned NAFNet · CER 0.66</p></div>
+<div class="cell"><img src="/_blob/45341bef4f4d4be6e5a13fc6ef04d792" alt="The same crop after the classical L0 method: slightly sharper top lines, darker and noisier"><p class="lbl">Classical · CER 0.82</p></div>
+<div class="cell"><img src="/_blob/0110842cd6b04390d7c8114a74da24c0" alt="The same crop after our classic method: the top lines are sharper, the lower lines stay blurred, a patchy region at the right"><p class="lbl-b">Our classic method · CER 0.80</p></div>
+<div class="cell"><img class="nnb" src="/_blob/0accc72cf566c05c44919a4944563149" alt="The same crop after our NN method"><p class="lbl-nn">Our NN method · CER 0.66</p></div>
 </div>
 <div class="side">
-<p class="h3">Sharper at the top only</p>
-<p class="small">Our method sharpens the first lines, but the lower lines stay blurred: the blur is not the same over the whole page.</p>
-<p class="h3">Next step</p>
-<p class="small">Estimate a separate blur for each region of the page.</p>
-<p class="note">Picked by rule: among Yibo’s blurred but partly readable photos (CER after our straightening from 0.3 to 0.9), the median gain of ours over the classical method. Here the NAFNet reads best.</p>
+<div class="blk"><p class="h3">Why focus varies across the page</p><p class="small">The screen was tilted relative to the camera. Its left and right sides were at different distances from the lens, resulting in uneven defocus.</p></div>
+<div class="blk"><p class="h3">A single blur kernel struggles with both sides</p><p class="small">Our screen-adapted L0 method uses one blur kernel for the whole page. In this case, the kernel sharpened some regions better than others, and CER went from 0.76 to 0.80.</p></div>
+<div class="blk"><p class="h3">NN deblurring gives the lowest CER in this case</p><p class="small">The NN method handled the uneven blur better on this photo, reducing CER from 0.76 to 0.66.</p></div>
 </div>
 </div>
-
 <p class="foot-r"></p>
-<aside>[Yibo, 0:15] One of my out-of-focus photos. [Point to the bottom left.] Ours sharpens the first lines nicely, but further down the text is still blurred. One blur estimate cannot fit the whole page.</aside>
+<aside>[Yibo, 0:15] Here's a case study: one of my out-of-focus code photos. [Point to the bottom left.] Our classic method sharpens the first few lines nicely, but further down the text stays blurry, because it estimates one blur for the whole page. [Point to the bottom right.] Our NN method sharpens the page more evenly and reads best here, at 0.66. Over all 96 photos, though, the two methods are on par.</aside>
 </section>

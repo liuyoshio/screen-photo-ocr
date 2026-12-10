@@ -5,18 +5,17 @@
 <h2 class="title">Contours lock onto small boxes; lines follow the screen edge</h2>
 </div>
 <div class="legend in" style="--i:1">
-<div class="key"><x-shape kind="rect" class="sw" style="background:#D9731F"></x-shape><p class="lbl" style="color:#172131">Classical outline</p></div>
-<div class="key"><x-shape kind="rect" class="sw" style="background:#2F6FDE"></x-shape><p class="lbl" style="color:#172131">Ours: lines</p></div>
-<div class="key"><x-shape kind="rect" class="sw" style="background:#969696"></x-shape><p class="lbl" style="color:#172131">Learned CNN</p></div>
+<div class="key"><x-shape kind="rect" class="sw" style="background:#D9731F"></x-shape><p class="lbl" style="color:#172131">Classical</p></div>
+<div class="key"><x-shape kind="rect" class="sw" style="background:#2F6FDE"></x-shape><p class="lbl" style="color:#172131">Our classic method</p></div>
+<div class="key"><x-shape kind="rect" class="sw" style="background:#969696"></x-shape><p class="lbl" style="color:#172131">Our NN method</p></div>
 </div>
 <div class="quad in" style="--i:2">
-<div class="qcell"><img class="qimg" src="/_blob/8baecd94f4d3bb3efe3bdd9e89de1ba4" alt="Spreadsheet page: all three outlines close to the screen; the CNN corners are the most exact"><p class="lbl">Spreadsheet: the CNN reads best</p><p class="lbl">CER classical 0.75 · <b>ours 0.77</b> · CNN 0.29</p></div>
-<div class="qcell"><img class="qimg" src="/_blob/cb117fb34c27cf059ec607a9a6f9359f" alt="Light code page on the gaming laptop: all three outlines fit the screen"><p class="lbl">Clear light page: all three work</p><p class="lbl">CER classical 0.06 · <b>ours 0.04</b> · CNN 0.08</p></div>
-<div class="qcell"><img class="qimg" src="/_blob/5223a16a71cf267d1f6c21b8cb5a1a4d" alt="Light document page on the gaming laptop: our outline fits the screen, A1 takes only the page area"><p class="lbl">Blurry light page: ours fits best</p><p class="lbl">CER classical 0.95 · <b>ours 0.68</b> · CNN 0.81</p></div>
-<div class="qcell"><img class="qimg" src="/_blob/23673d9d5f812ca12f95e52ce6bbc67c" alt="Dark terminal on the MacBook: A1 outlines the Touch Bar, ours and the CNN outline the screen"><p class="lbl">Classical picks the Touch Bar</p><p class="lbl">CER classical 1.00 · <b>ours 0.25</b> · CNN 0.30</p></div>
+<div class="qcell"><img class="qimg" src="/_blob/8baecd94f4d3bb3efe3bdd9e89de1ba4" alt="Spreadsheet page: all three outlines close to the screen; the NN corners are the most exact"><p class="qh">Spreadsheet: our NN wins</p><p class="qnum">classical 0.75 · our classic 0.77 · <b>our NN 0.29</b></p></div>
+<div class="qcell"><img class="qimg" src="/_blob/cb117fb34c27cf059ec607a9a6f9359f" alt="Light code page on the gaming laptop: all three outlines fit the screen"><p class="qh">Clear light page: all three work</p><p class="qnum">classical 0.06 · <b>our classic 0.04</b> · our NN 0.08</p></div>
+<div class="qcell"><img class="qimg" src="/_blob/5223a16a71cf267d1f6c21b8cb5a1a4d" alt="Light document page on the gaming laptop: our classic outline fits the screen, the classical one takes only the page area"><p class="qh">Blurry page: our classic wins</p><p class="qnum">classical 0.95 · <b>our classic 0.68</b> · our NN 0.81</p></div>
+<div class="qcell"><img class="qimg" src="/_blob/23673d9d5f812ca12f95e52ce6bbc67c" alt="Dark terminal on the MacBook: the classical method outlines the Touch Bar, our classic and NN methods outline the screen"><p class="qh">Classical picks the Touch Bar</p><p class="qnum">classical 1.00 · <b>our classic 0.25</b> · our NN 0.30</p></div>
 </div>
-<p class="note in" style="--i:3">Photos picked by rule, not by eye: the 20th, 40th, 60th and 80th percentile of the gain of ours over the classical method.</p>
-
+<p class="note in" style="--i:3">Photos picked by rule: the 20th, 40th, 60th and 80th percentile of the gain of our classic method over classical. Numbers: CER per method.</p>
 <p class="foot-r"></p>
-<aside>[Zhuohan, 0:20] Here is what the detectors see: orange is the outline method, blue is ours, grey the network. [Point to the last photo.] The outline method grabs the wrong box, here the Touch Bar. [Point to the first photo.] But here the network finds the corners more exactly, so combining the two is a natural next step.</aside>
+<aside>[Zhuohan, 0:20] Here's what each detector finds: orange is the classical method, blue is our classic method, and grey is our NN method. [Point to the last photo.] In most cases, our classic method performs better obviously. Here the classical method grabs the wrong box, which including the Touch Bar. [Point to the first photo.] But here our NN method gets the corners more precisely, so combining the two would be a natural next step.</aside>
 </section>

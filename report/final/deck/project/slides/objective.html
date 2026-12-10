@@ -3,7 +3,7 @@
 <p class="eyebrow">OBJECTIVE AND ARTIFACTS</p>
 <h2 class="title">Clean the photo first, then let a standard OCR read it</h2>
 </div>
-<div class="arts arts3 in" style="--i:1">
+<div class="arts in" style="--i:1">
 <div class="art"><img class="art-img" src="/_blob/48f02f9cbfafefb4355b307e23eec512" alt="Our photo of a slide page taken from the side, so the text lines slant"><p class="art-k"><b>Perspective</b>: the screen is tilted</p></div>
 <div class="art"><img class="art-img" src="/_blob/04ce0836adcde875108e0228f37bab49" alt="Our photo of a dark code page with a window reflected over the text"><p class="art-k"><b>Reflections &amp; light</b>: a window on the glass</p></div>
 <div class="art"><img class="art-img" src="/_blob/85ed76bc03adef34a7ca4300b2bcad76" alt="A close crop of our photo of a dark code page, out of focus"><p class="art-k"><b>Blur</b>: out of focus or hand shake</p></div>
@@ -26,7 +26,6 @@
 <div class="card"><p class="h3">Word F1</p><p class="small">How many of the true words OCR finds, in any order. Higher is better.</p></div>
 <div class="card"><p class="h3">Three methods per artifact</p><p class="small">A classical method, our screen-adapted version of it, and a neural network.</p></div>
 </div>
-
 <p class="foot-r"></p>
-<aside>[Jiawei, 0:45] We all take photos of screens: a slide in class, an error message, a friend's code. OCR, the program that turns pictures into text, is built for clean scans, and screen photos break it in three ways. [Point to the photos.] The screen is tilted, the glass reflects the room, and the photo is blurry. Our idea: keep the OCR as it is and fix the photo first, in three steps. For each step we compare a classical method, our version adapted to screens, and a neural network, and we count wrong characters. After the data, we go through the steps in this order.</aside>
+<aside>[Jiawei] There are lots of time where we might want to takes photos of a screen and copy the text later. For example, a slide in class, an error message or your friend's code. But OCR, the software that turns pictures into text, was built for clean scans, and the screen photos can break it in three ways. First, the screen is tilted. Second, there can be reflections on the screen. And the third, the photo itself is blurry. We aim to fix those artifacts and our idea is to leave the OCR alone and clean up the photo first, one problem at a time. For each step we compare a classical method, our classic method adapted to screens, and our NN method, and we count how many characters come out wrong. We mainly use 2 metrics here. CER, which measures the character error rate, lower is better. And we we also measures the word F1, which tells how many of the true words OCR finds, higher is better.</aside>
 </section>

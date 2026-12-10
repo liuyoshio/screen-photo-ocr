@@ -5,30 +5,29 @@
 <h2 class="title">Finding screen edges by lines beats finding them by contours</h2>
 </div>
 <div class="dual in" style="--i:1">
-<div class="chart">
+<div class="panel">
 <p class="chart-h">Simulated · 120 photos</p>
-<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:284px"></div><p class="val">0.63</p></div></div>
-<div class="row"><p class="lab">Classical outline</p><div class="track"><div class="bar" style="width:194px"></div><p class="val">0.43</p></div></div>
-<div class="row"><p class="lab-blue">Ours: lines</p><div class="track"><div class="bar ours" style="width:50px"></div><p class="val-blue">0.11</p></div></div>
-<div class="row"><p class="lab">Learned CNN</p><div class="track"><div class="bar" style="width:68px"></div><p class="val">0.15</p></div></div>
-<div class="row"><p class="lab">True corners</p><div class="track"><div class="bar ref" style="width:37px"></div><p class="val">0.08 best case</p></div></div>
+<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar none" style="width:277px"></div><p class="val">0.63</p></div></div>
+<div class="row"><p class="lab">Classical</p><div class="track"><div class="bar" style="width:189px"></div><p class="val">0.43</p></div></div>
+<div class="row"><p class="lab-blue">Our classic method</p><div class="track"><div class="bar ours" style="width:48px"></div><p class="val-blue">0.11</p></div></div>
+<div class="row"><p class="lab-nn">Our NN method</p><div class="track"><div class="bar nn" style="width:66px"></div><p class="val-nn">0.15</p></div></div>
+<div class="row"><p class="lab">True corners</p><div class="track"><div class="bar ref" style="width:35px"></div><p class="val">0.08 best case</p></div></div>
 </div>
-<div class="chart">
+<div class="panel">
 <p class="chart-h">Our photos · 96 photos</p>
-<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:340px"></div><p class="val">0.76</p></div></div>
-<div class="row"><p class="lab">Classical outline</p><div class="track"><div class="bar" style="width:379px"></div><p class="val">0.84</p></div></div>
-<div class="row"><p class="lab-blue">Ours: lines</p><div class="track"><div class="bar ours" style="width:252px"></div><p class="val-blue">0.56</p></div></div>
-<div class="row"><p class="lab">Learned CNN</p><div class="track"><div class="bar" style="width:277px"></div><p class="val">0.62</p></div></div>
+<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar none" style="width:334px"></div><p class="val">0.76</p></div></div>
+<div class="row"><p class="lab">Classical</p><div class="track"><div class="bar" style="width:370px"></div><p class="val">0.84</p></div></div>
+<div class="row"><p class="lab-blue">Our classic method</p><div class="track"><div class="bar ours" style="width:246px"></div><p class="val-blue">0.56</p></div></div>
+<div class="row"><p class="lab-nn">Our NN method</p><div class="track"><div class="bar nn" style="width:273px"></div><p class="val-nn">0.62</p></div></div>
 <div class="row"><p class="lab">True corners</p><div class="track"><p class="val">not marked</p></div></div>
 </div>
 </div>
 <p class="cap in" style="--i:2">Character error rate (CER) after Tesseract: wrong characters per character, lower is better. Same photos through every method.</p>
 <div class="cards in" style="--i:3">
-<div class="card"><p class="h3">Simulated</p><p class="small">Ours finds the screen in 99% of photos, contours in 46%. Ours and the CNN: no significant difference.</p></div>
-<div class="card"><p class="h3">Real</p><p class="small">Ours is best (vs. CNN: p = 0.01, paired Wilcoxon). Contours read worse than no correction.</p></div>
-<div class="card"><p class="h3">Why real errors stay high</p><p class="small">Straightening alone leaves the blur and reflections. The next steps work on these.</p></div>
+<div class="card"><p class="h3">Simulated</p><p class="small">Our classic method finds the screen in 99% of photos, classical in 46%. Our classic method vs. our NN method: no significant difference.</p></div>
+<div class="card"><p class="h3">Real</p><p class="small">Our classic method is best (vs. our NN method: p = 0.01, paired Wilcoxon).</p></div>
+<div class="card g"><p class="h3">Why real errors stay high</p><p class="small">Straightening alone leaves the blur and reflections. The next steps work on these.</p></div>
 </div>
-
 <p class="foot-r"></p>
-<aside>[Zhuohan, 0:25] Shorter bars are better. [Point to the left chart.] In simulation, the outline method finds the screen less than half the time. Ours comes close to perfect corners, and the network is about as good. [Point to the right chart.] On our photos, the outline method is worse than doing nothing, and ours is the best. The bars stay long because blur and reflections are still there.</aside>
+<aside>[Zhuohan, 0:25] Here, shorter bars mean fewer errors. [Point to the left chart.] In simulation, the classical method finds the screen less than half the time. Our classic method gets close to the perfect corners, and our NN method is about as good. [Point to the right chart.] On our own photos, the classical method is actually worse than doing nothing, and our classic method comes out on top. The bars are still long, though, because the blur and reflections are still there.</aside>
 </section>

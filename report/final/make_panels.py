@@ -6,11 +6,14 @@
 
 Panels (each example photo is picked by a fixed rule, written next to it, never by eye):
   real_montage.jpg   12 of our photos, 6 per member, evenly spaced through each member's sorted file list
-  strip_combo[_dark]_<0-2>.jpg   raw photo -> our A -> our A + C: the readable evaluation photo whose CER
-                     gain (none - ours_noB) is the median over all readable evaluation photos (_dark: dark pages)
+  strip_combo[_dark]_<0-3>.jpg   raw photo -> our A -> our A + C -> our A + C + NAFNet (ours_CB2, † post hoc):
+                     the readable evaluation photo whose CER gain (none - ours_noB) is the median over all readable
+                     evaluation photos (_dark: dark pages)
   strip_<B|C>_<0-3>.jpg  one crop per method after our A (none, original classical, ours, learned): the median photo by the gain of our method over
                      the original classical one (B: Yibo's photos that are blurred but partly readable after
                      our A, 0.3 <= CER(ours_A) < 0.9, gain A_B1 - ours_noC; C: dark pages, gain A_C1 - ours_noB)
+  strip_C_full_<0-3>.jpg  the same C photo and methods, whole straightened page instead of a crop (`stripC` makes
+                     only these and strip_C_<0-3>)
   sim_montage.jpg    simulated test photos: the first two of each test set (persp, blur, glare, combo)
   cover.jpg, art_<tilt|glare|lamp|blur>.jpg   illustrations only (no numbers on them), picked by eye from the
                      contact sheets: Zhuohan P14_1 (window reflection), P18_2 (tilt), P30_1 (lamp spot), Yibo p20_01 (blur)
@@ -152,21 +155,24 @@ def do_montage():
 
 
 def do_combo(t, name='strip_combo', h=420):
-    """raw -> our A -> our A + C on the photo of t whose gain (none - ours_noB) is the median; one image per stage."""
+    """raw -> our A -> our A + C -> + NAFNet († post hoc) on the photo of t whose gain (none - ours_noB) is the
+    median; one image per stage."""
     ph, g = median_pick(t, t['none'] - t['ours_noB'])
-    print(name + ':', ph, {k: round(t.loc[ph, k], 3) for k in ('none', 'ours_A', 'ours_noB')}, f'(median of {len(g)})')
+    print(name + ':', ph, {k: round(t.loc[ph, k], 3) for k in ('none', 'ours_A', 'ours_noB', 'ours_CB2')}, f'(median of {len(g)})')
     raw = load_small(os.path.join(ROOT, ph), 1200)
-    imgs = [fit(raw, 2 * h, h), fit(stage(ph, 'ours_A'), 2 * h, h), fit(stage(ph, 'ours_noB'), 2 * h, h)]
+    imgs = [fit(raw, 2 * h, h)] + [fit(stage(ph, p), 2 * h, h) for p in ('ours_A', 'ours_noB', 'ours_CB2')]
     for k, im in enumerate(imgs):
         save(f'{name}_{k}.jpg', im)
     return ph
 
 
-def do_method_strip(t, name, sub, base, ours, pipes):
+def do_method_strip(t, name, sub, base, ours, pipes, full=False):
     ph, g = median_pick(sub, sub[base] - sub[ours])
     print(f'{name} strip:', ph, {k: round(t.loc[ph, k], 3) for k in pipes}, f'(median of {len(g)})')
     for k, p in enumerate(pipes):  # one full-resolution crop per method (880 x 500 of the 1920-px page)
         save(f'strip_{name}_{k}.jpg', crop_text(stage(ph, p)))
+        if full:  # the whole straightened page, so uneven light across the page is visible
+            save(f'strip_{name}_full_{k}.jpg', fit(stage(ph, p), 1200, 900))
     return ph
 
 
@@ -206,7 +212,10 @@ if __name__ == '__main__':
         do_combo(t[t['polarity'] == 'dark'], 'strip_combo_dark')
         do_detect(t)
         do_method_strip(t, 'B', t[(t['member'] == 'Yibo') & t['ours_A'].between(0.3, 0.9, inclusive='left')], 'A_B1', 'ours_noC', ['ours_A', 'A_B1', 'ours_noC', 'A_B2'])
-        do_method_strip(t, 'C', t[t['polarity'] == 'dark'], 'A_C1', 'ours_noB', ['ours_A', 'A_C1', 'ours_noB', 'A_C2'])
+        do_method_strip(t, 'C', t[t['polarity'] == 'dark'], 'A_C1', 'ours_noB', ['ours_A', 'A_C1', 'ours_noB', 'A_C2'], full=True)
+    if cmd == 'stripC':  # only the C strips (crops and full pages)
+        t = real_table()
+        do_method_strip(t, 'C', t[t['polarity'] == 'dark'], 'A_C1', 'ours_noB', ['ours_A', 'A_C1', 'ours_noB', 'A_C2'], full=True)
     if cmd == 'preview':  # every photo of one member, small, to look at
         import glob
         m = sys.argv[2]

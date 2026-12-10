@@ -127,3 +127,33 @@ no advantage for our C over division. In the classical chain Pan L0 damages the 
 - Simulated photos only, apart from 3 real ones; the new capture set (capture_kit) is being shot.
 - Tesseract noise and reading-order flips on sheet/terminal pages; wF1 is reported next to CER.
 - The spatially varying blur explanation is a hypothesis.
+
+## † Post hoc: NAFNet as the deblurring step (2026-12-06, Jiawei)
+**Why post hoc.** Added after the blur study's TEST results showed the small NAFNet (`ai_deblur`) at least
+as good as our L0 method (`text_l0_adapted`) and the only blind method with a significant gain on both page
+polarities. Report it next to the protocol-clean headline (`ours_noB`), never in place of it.
+
+**Pipelines** (`experiments/run_pipeline.py`): our A and our C with NAFNet (`B2`) in the three hand-offs used
+for our L0 method: `ours_CB2` (A → C → B2), `ours_CreB2` (A → C re-exposed → B2), `ours_B2thenC` (A → B2 → C).
+**Rule fixed before the dev run:** report the one with the lowest mean dev CER on test and on our photos.
+Run with `run_pipeline.py combo --split dev --only ours_CB2 ours_CreB2 ours_B2thenC`, then
+`combo --split test --only ours_CB2` and `real data/real/Zhuohan/* data/real/Yibo/* --screen mbp --only ours_CB2`
+(logs `logs/pipeline_{dev,test,real}_B2.log`; rows merged into the existing CSVs, earlier rows unchanged).
+
+Dev (120 photos): `ours_CB2` 0.213 CER / 0.655 wF1, `ours_CreB2` 0.215 / 0.658, `ours_B2thenC` 0.251 / 0.609
+(for reference `ours_noB` 0.218 / 0.628, `ours_Cre` 0.278 / 0.567). Dev picks **`ours_CB2`**.
+
+| comparison (paired Wilcoxon) | simulated test (60) CER | wF1 | our photos (96 readable eval.) CER | wF1 |
+|---|---|---|---|---|
+| ours_noB → ours_CB2 † | 0.214 → 0.219, 37 better / 18 worse, p = 0.04 | 0.625 → **0.651**, p = 7e-5 | 0.344 → **0.327**, 54 / 35, p = 0.01 | 0.636 → 0.633, p = 0.75 |
+| ours_Cre → ours_CB2 † | 0.230 → 0.219, p = 0.26 | 0.628 → 0.651, p = 0.30 | 0.382 → 0.327, p = 0.14 | |
+
+- **Small gain, one metric per data set:** on our photos the CER drops (p = 0.01, uncorrected), on the
+  simulated test set the word F1 rises (p = 7e-5); the other metric does not move. On the simulated set
+  the mean CER is slightly higher although more photos improve (a few large losses).
+- Of the deblurring steps tried inside the pipeline, NAFNet is the only one that adds anything; our L0
+  method adds nothing (`ours_noB` vs `ours_Cre`: p = 0.5 simulated, 0.7 real). NAFNet vs our L0 inside the
+  pipeline is not significant (p = 0.26 / 0.14).
+- Subsets of our photos (uncorrected, ours_noB → ours_CB2 CER): dark 0.307 → 0.302 (p = 0.07), light
+  0.366 → 0.342 (p = 0.07), Yibo's (blurry) 0.470 → 0.456 (p = 0.04), Zhuohan's 0.218 → 0.198 (p = 0.22).
+- Slides (Google Slides copy, slide 14) show it as "Ours + NAFNet †".

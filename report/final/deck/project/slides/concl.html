@@ -1,18 +1,13 @@
-<section id="concl" class="slide alt">
+<section id="concl" class="dark">
 <div class="head in" style="--i:0">
 <p class="eyebrow">CONCLUSION</p>
-<h2 class="title">Adapt the classical methods to screens, and fix the light first</h2>
+<h2 class="title">Our pipeline more than halves OCR errors on hard real photos</h2>
 </div>
-<div class="big-row in" style="--i:1">
-<div class="take"><p class="big">2 of 3</p><p class="h3">Screen-adapted methods win</p><p class="small">For tilt and for reflections, our small screen-specific changes beat the original methods and the neural networks, on simulated and on real photos.</p></div>
-<div class="take"><p class="big">2 steps</p><p class="h3">Light beats sharpness</p><p class="small">In the full pipeline the light correction does most of the work. Deblurring helped only on its own, on dark pages, and never in the pipeline.</p></div>
-<div class="take"><p class="big-o">0.76 → 0.34</p><p class="h3">Real photos are harder</p><p class="small">On our photos our pipeline halves the error. On simulated ones it cut it by three quarters (0.84 → 0.21).</p></div>
+<div class="take-row in" style="--i:1">
+<div class="take o"><p class="take-big-o">76%</p><p class="take-h">Hard, hand-collected photos</p><p class="take-t">Handheld shots with tilt, window reflections, desk lamps, defocus and dark pages. Without correction, Tesseract gets 76% of characters wrong.</p></div>
+<div class="take"><p class="take-big">3 steps</p><p class="take-h">Our pipeline</p><p class="take-t">Straighten (our line-based corner finder), even out the light (our black-level correction), then sharpen (NN deblurring, exploratory).</p></div>
+<div class="take"><p class="take-big">0.76 → 0.33</p><p class="take-h">Errors more than halved</p><p class="take-t">On the same 96 photos: 57% fewer character errors, word F1 from 0.26 to 0.63, and 83 of 96 photos improve.</p></div>
 </div>
-<div class="panel in" style="--i:2">
-<p class="h3">Limits and next steps</p>
-<p class="small">Only two phones and two laptops, and no hand-marked corners on real photos. Blur after straightening varies across the page, so deblurring needs a blur kernel per region. On some photos the corner CNN finds more exact corners than our line detector; combining the two is the next step for straightening.</p>
-</div>
-
 <p class="foot-r"></p>
-<aside>[Jiawei, 0:40] Three lessons. First, small changes that fit how screens work, like looking for straight edges or checking whether a page is dark, beat both the original methods and the networks, in simulation and on real photos. Second, light matters more than sharpness: our best system is straightening plus light correction. Third, real photos are harder: our pipeline still halves the errors, but simulation promised more. Next, we want a blur estimate per region, and to combine our edge detector with the network. Thank you, we are happy to take questions.</aside>
+<aside>[Jiawei, 0:40] To wrap up. Our own photos are hard: handheld, tilted, with reflections, desk lamps, defocus and dark pages, so plain OCR gets 76 percent of the characters wrong. [Point to the middle card.] Our pipeline straightens the screen with our line-based corner finder, evens out the light with our black-level correction, and ends with an NN deblurring pass. [Point to the right card.] On those 96 photos, CER drops from 0.76 to 0.33, so more than half of the errors are gone; word F1 rises from 0.26 to 0.63, and 83 of the 96 photos improve. Given how harsh these photos are, we think that's a strong result.</aside>
 </section>

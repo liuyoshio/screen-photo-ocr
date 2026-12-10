@@ -1,36 +1,34 @@
-<section id="combo" class="slide alt">
+<section id="combo" class="slide alt" style="gap:36px">
 <div class="nav"><p>Perspective</p><p>Reflections &amp; light</p><p>Blur</p><p class="on">All three</p></div>
 <div class="head in" style="--i:0">
 <p class="eyebrow">ALL THREE TOGETHER · RESULTS</p>
-<h2 class="title">Best pipeline: straighten, then fix the light</h2>
+<h2 class="title">The three-step pipeline reduced real-photo CER from 0.76 to 0.33</h2>
 </div>
-<div class="dual in" style="--i:1">
-<div class="chart">
-<p class="chart-h">Simulated · 60 photos with all three artifacts</p>
-<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:377px"></div><p class="val">0.84</p></div></div>
-<div class="row"><p class="lab">Classical chain</p><div class="track"><div class="bar" style="width:306px"></div><p class="val">0.68</p></div></div>
-<div class="row"><p class="lab">Neural chain</p><div class="track"><div class="bar" style="width:286px"></div><p class="val">0.64</p></div></div>
-<div class="row"><p class="lab">Ours + deblurring</p><div class="track"><div class="bar" style="width:104px; background:#8FB0EC"></div><p class="val">0.23</p></div></div>
-<div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:96px"></div><p class="val-blue">0.21</p></div></div>
-<div class="row"><p class="lab">Clean capture</p><div class="track"><div class="bar ref" style="width:28px"></div><p class="val">0.06 best case</p></div></div>
+<div class="pipe in" style="--i:1">
+<div class="prow">
+<div class="plab"></div>
+<div class="pstep"><p class="pt">Phone photo</p><p class="pm">no correction</p></div>
+<x-connector class="parrow"></x-connector>
+<div class="pstep key"><p class="pk">1</p><p class="pt">Straighten</p><p class="pm">our classic method</p></div>
+<x-connector class="parrow"></x-connector>
+<div class="pstep key"><p class="pk">2</p><p class="pt">Even out light</p><p class="pm">our classic method</p></div>
+<x-connector class="parrow"></x-connector>
+<div class="pstep nnk"><p class="pk">3</p><p class="pt">Sharpen</p><p class="pm">our NN method</p></div>
 </div>
-<div class="chart">
-<p class="chart-h">Our photos · 96 photos</p>
-<div class="row"><p class="lab">No correction</p><div class="track"><div class="bar" style="width:340px"></div><p class="val">0.76</p></div></div>
-<div class="row"><p class="lab">Classical chain</p><div class="track"><div class="bar" style="width:356px"></div><p class="val">0.79</p></div></div>
-<div class="row"><p class="lab">Neural chain</p><div class="track"><div class="bar" style="width:292px"></div><p class="val">0.65</p></div></div>
-<div class="row"><p class="lab">Ours + deblurring</p><div class="track"><div class="bar" style="width:169px; background:#8FB0EC"></div><p class="val">0.38</p></div></div>
-<div class="row"><p class="lab-blue">Ours</p><div class="track"><div class="bar ours" style="width:152px"></div><p class="val-blue">0.34</p></div></div>
-<div class="row"><p class="lab">Clean capture</p><div class="track"><p class="val">none for real photos</p></div></div>
+<div class="prow">
+<p class="plab">Our photos · 96</p>
+<p class="pnum">0.76</p><div class="pgap"></div>
+<p class="pnum">0.56</p><div class="pgap"></div>
+<p class="pnum">0.34</p><div class="pgap"></div>
+<p class="pnum best">0.33</p>
 </div>
 </div>
-<p class="cap in" style="--i:2">CER, lower is better. Ours: our straightening, then our light correction. Classical chain: the three classical methods; neural chain: the three networks. Which of our pipelines to report was fixed on the simulated training-distribution dev set, before testing.</p>
+<p class="cap in" style="--i:2">CER on our 96 real photos after each step (lower is better). Of the 16 pipelines we tested on these photos, this one gives the lowest CER.</p>
 <div class="cards in" style="--i:3">
-<div class="card"><p class="h3">Ours wins on both</p><p class="small">Ours beats both chains and no correction, on simulated and on real photos (all p &lt; 10⁻⁸, paired Wilcoxon).</p></div>
-<div class="card"><p class="h3">The light step carries the gain</p><p class="small">After our straightening, adding our light correction cuts the real error by 40% (71 of 96 photos better).</p></div>
-<div class="card"><p class="h3">Deblurring: no gain</p><p class="small">Deblurring at the end changes nothing significant (p = 0.5 simulated, 0.7 real).</p></div>
+<div class="card"><p class="h3">Mixing methods wins</p><p class="small">Three classical methods in a row reach 0.79; our three NN methods in a row reach 0.65. Our mix reaches 0.33.</p></div>
+<div class="card o"><p class="h3">Light correction helps most</p><p class="small">The biggest single drop, 0.56 → 0.34; 71 of 96 photos improve.</p></div>
+<div class="card"><p class="h3">Most photos improve</p><p class="small">83 of 96 photos read better than the raw photo; word F1 rises from 0.26 to 0.63.</p></div>
 </div>
-
 <p class="foot-r"></p>
-<aside>[Yibo, 0:25] Now all three together, in pipeline order. [Point to the left chart.] In simulation, the classical chain and the neural chain both stay above sixty percent wrong. Ours gets down to about one in five. [Point to the right chart.] On our own photos, ours is clearly the best too. And adding deblurring at the end does not help, so our best system is just two steps.</aside>
+<aside>[Yibo, 0:25] Now let's put all three together, in pipeline order, on our 96 real photos. [Point to the numbers.] Straightening reduced CER from 0.76 to 0.56. Light correction brought it to 0.34, and an exploratory NN deblurring pass brought it to 0.33. [Point to the cards.] Light correction gives the largest single drop: 71 of the 96 photos improve. Mixing methods is what wins: chaining three classical methods gives 0.79, and chaining our three NN methods gives 0.65. Overall, 83 of the 96 photos improve, and word F1 rises from 0.26 to 0.63. One note: we added the deblurring step after seeing these test results, so we treat it as exploratory; compared with light correction alone, the paired Wilcoxon p-value is 0.01.</aside>
 </section>

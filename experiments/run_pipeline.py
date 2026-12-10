@@ -23,7 +23,15 @@ Pipelines (methods as on the slides: 1 = original classical, "ours" = modified f
   ours_Cre          ours with C's re-exposed output handed to B (hand-off variant, see below)
   A_C1 / A_C2       our A, then only background division / only the U-Net (one artifact at a time;
   A_B1 / A_B2       our A, then only Pan L0 / only NAFNet          ours_noB / ours_noC are "ours")
-All methods are the protocol-clean ones of docs/STATUS.md; no post-hoc (†) variant is used.
+  ours_CB2 / ours_CreB2 / ours_B2thenC   † post hoc (Dec 6): our A and our C with NAFNet as the deblurring
+                    step, in the three hand-offs of ours / ours_Cre / ours_BthenC. Added after the blur and
+                    real-photo TEST results showed NAFNet at least as good as our L0 method; the variant
+                    reported is the one with the lowest mean CER on the combo DEV set.
+All other methods are the protocol-clean ones of docs/STATUS.md.
+
+    python experiments/run_pipeline.py combo --split dev --only ours_CB2 ours_CreB2 ours_B2thenC
+--only runs just those pipelines (no gt_corners / clean references) and merges the rows into the split's
+CSV, replacing rows of the same photo and pipeline.
 """
 import argparse
 import re
@@ -63,6 +71,10 @@ PIPELINES = {
     'A_C2': ('screen_adapted', [('C2', G.ai_deglare_v1)]),
     'A_B1': ('screen_adapted', [('B1', B.text_l0)]),
     'A_B2': ('screen_adapted', [('B2', B.ai_deblur)]),
+    # † post hoc (see the docstring): NAFNet as the deblurring step after our A and our C
+    'ours_CB2': ('screen_adapted', [('C', G.screen_adapted_full), ('B2', B.ai_deblur)]),
+    'ours_CreB2': ('screen_adapted', [('Cre', G.screen_adapted), ('B2', B.ai_deblur)]),
+    'ours_B2thenC': ('screen_adapted', [('B2', B.ai_deblur), ('C', G.screen_adapted_full)]),
 }
 OUT_CSV = os.path.join(ROOT, 'results', 'real', 'pipeline.csv')
 WORK = os.path.join(ROOT, 'scratch', 'pipeline')
@@ -125,7 +137,7 @@ def run_combo_one(args):
     """All pipelines on one simulated combo photo (blind: detector corners and detector aspect, as
     evalkit.rectify_from), plus two references: the photo rectified with the true corners
     (`gt_corners`) and the clean capture (`clean`, oracle_ref)."""
-    sid, split = args
+    sid, split, only = args
     import torch
     torch.set_num_threads(2)
     from screenocr import datasets as D, evalkit as E
@@ -140,6 +152,8 @@ def run_combo_one(args):
         rows.append(base | {'pipeline': name, 'cer': s['cer'], 'wer': s['wer'], 'wf1': s['wf1'], 'time': dt})
 
     for name, spec in PIPELINES.items():
+        if only and name not in only:
+            continue
         t0 = time.time()
         try:
             if spec is None:
@@ -158,8 +172,9 @@ def run_combo_one(args):
             rows.append(base | {'pipeline': name, 'error': repr(e)})
             continue
         add(name, img, time.time() - t0)
-    add('gt_corners', D.oracle_rectified(rec), 0.0)
-    add('clean', rec['ref'] if 'ref' in rec else D.load(sid, split)['ref'], 0.0)
+    if not only:
+        add('gt_corners', D.oracle_rectified(rec), 0.0)
+        add('clean', rec['ref'] if 'ref' in rec else D.load(sid, split)['ref'], 0.0)
     return rows
 
 
@@ -168,7 +183,8 @@ SUMMARY_PAIRS = [('none', 'ours_A'), ('A1', 'ours_A'), ('A2', 'ours_A'), ('none'
                  ('ours_A', 'A_C1'), ('ours_A', 'ours_noB'), ('ours_A', 'A_C2'), ('A_C1', 'ours_noB'), ('A_C2', 'ours_noB'),
                  ('ours_A', 'A_B1'), ('ours_A', 'ours_noC'), ('ours_A', 'A_B2'), ('A_B1', 'ours_noC'), ('A_B2', 'ours_noC'),
                  ('classical', 'ours_noB'), ('learned', 'ours_noB'), ('none', 'ours_noB'),
-                 ('ours_noB', 'ours_Cre'), ('ours_noB', 'ours'), ('ours_noB', 'ours_BthenC'), ('classical', 'learned')]
+                 ('ours_noB', 'ours_Cre'), ('ours_noB', 'ours'), ('ours_noB', 'ours_BthenC'), ('classical', 'learned'),
+                 ('ours_noB', 'ours_CB2'), ('ours_Cre', 'ours_CB2')]  # last two: † post hoc
 # the same tests on subsets of the readable evaluation-page photos: (label, column, value, pairs)
 SUBSET_PAIRS = [('dark pages', 'polarity', 'dark', [('A_C1', 'ours_noB'), ('A_C2', 'ours_noB'), ('ours_A', 'A_C1'),
                                                     ('ours_A', 'ours_noC'), ('ours_A', 'A_B2')]),
@@ -258,6 +274,7 @@ def main():
     c.add_argument('--split', default='test', choices=['test', 'dev'])
     c.add_argument('--n', type=int, help='only the first N photos (a quick check; writes a __n<N> file)')
     c.add_argument('--workers', type=int, default=3)
+    c.add_argument('--only', nargs='+', choices=list(PIPELINES), help='run only these pipelines and merge the rows into the CSV')
     a = ap.parse_args()
     if a.cmd == 'summary':
         return summary()
@@ -267,14 +284,19 @@ def main():
         ids = D.list_ids('combo', a.split)[:a.n]
         rows = []
         with Pool(a.workers) as pool:
-            for i, rs in enumerate(pool.imap_unordered(run_combo_one, [(s, a.split) for s in ids]), 1):
+            for i, rs in enumerate(pool.imap_unordered(run_combo_one, [(s, a.split, a.only) for s in ids]), 1):
                 rows += rs
                 r0 = {x['pipeline']: x.get('cer') for x in rs}
                 print(f'[{i}/{len(ids)}] {rs[0]["id"]}: ' + '  '.join(f'{k} {v:.2f}' for k, v in r0.items()
                                                                     if v is not None), flush=True)
         out = os.path.join(ROOT, 'results', 'combo', f'pipeline_{a.split}' + (f'__n{a.n}' if a.n else '') + '.csv')
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        df = pd.DataFrame(rows).sort_values(['id', 'pipeline'])
+        df = pd.DataFrame(rows)
+        if a.only and os.path.exists(out):  # merge: replace earlier rows of the same photo + pipeline
+            old = pd.read_csv(out, float_precision='round_trip')
+            old = old[~old.set_index(['id', 'pipeline']).index.isin(df.set_index(['id', 'pipeline']).index)]
+            df = pd.concat([old, df], ignore_index=True)
+        df = df.sort_values(['id', 'pipeline'])
         df.to_csv(out, index=False)
         print(f'\nwrote {os.path.relpath(out, ROOT)}')
         print(df.groupby('pipeline')[['cer', 'wf1']].mean().round(3).sort_values('cer').to_string())

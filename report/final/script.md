@@ -24,64 +24,64 @@ edit the notes in the deck, then re-run. Text in [brackets] is a stage direction
 
 ## 1. Enhancement and Recognition of Text in Smartphone Photos of Computer Screens (Jiawei, 0:20)
 
-Hi everyone, we are Zhuohan, Yibo and Jiawei. The photo behind me is one we took for this project: a code page, with a window reflected right across it. Can a computer read the text in a photo like this? That is our project.
+Hi everyone! I'm Jiawei, and this is Zhuohan and Yibo. The photo behind me is one we took for this project: a page of code, with a window reflected right across it. So, can a computer read the text in a photo like this?
 
 ## 2. Clean the photo first, then let a standard OCR read it (Jiawei, 0:45)
 
-We all take photos of screens: a slide in class, an error message, a friend's code. OCR, the program that turns pictures into text, is built for clean scans, and screen photos break it in three ways. [Point to the photos.] The screen is tilted, the glass reflects the room, and the photo is blurry. Our idea: keep the OCR as it is and fix the photo first, in three steps. For each step we compare a classical method, our version adapted to screens, and a neural network, and we count wrong characters. After the data, we go through the steps in this order.
+We've all taken a photo of a screen: a slide in class, an error message, a friend's code. But OCR, the software that turns pictures into text, was built for clean scans, and screen photos break it in three ways. [Point to the photos.] The screen is tilted, the glass reflects the room, and the photo is blurry. So our idea is: leave the OCR alone and clean up the photo first, one problem at a time. For each step we compare a classical method, our version adapted to screens, and a neural network, and we count how many characters come out wrong. Zhuohan will start with our data.
 
 ## 3. A simulator turns pages with known text into phone photos (Zhuohan, 0:25)
 
-Our first dataset is simulated. A simulator draws real-looking screen pages, from documents to code and spreadsheets, and turns them into phone photos with tilt, blur and reflections. Because we know everything about each photo, we can score every method exactly, and also see how good a perfect correction would be. We tune on training photos and report on a separate test set.
+Thanks, Jiawei. Our first dataset is simulated. The simulator we built draws realistic screen pages, from documents to code to spreadsheets, and turns them into phone photos with tilt, blur and reflections. Since we know exactly what's in every photo, we can score every method precisely, and even see how well a perfect correction would do. We tune everything on training photos and report on a separate test set.
 
 ## 4. We photographed our pages on two real laptops (Zhuohan, 0:30)
 
-Simulation is never quite real, so we also took our own photos. A small viewer shows our pages full screen on a laptop, so we still know the true text. Yibo and I photographed 30 pages twice each, with different iPhones and laptops. Mine have tilt, reflections and a desk lamp; Yibo's are mostly out of focus. We tuned only on the first six pages.
+But simulation is never quite like the real thing, so we also took our own photos. We wrote a small viewer that shows our pages full screen on a laptop, so we still know the true text. Yibo and I each photographed thirty pages, twice, with different iPhones and laptops. My photos have tilt, reflections and a desk lamp, and Yibo's are mostly out of focus. We only used the first six pages for tuning.
 
 ## 5. Find the screen’s four corners, then straighten it (Zhuohan, 0:30)
 
-Step one, perspective. To straighten a screen we need its four corners. The classical method comes from document scanners: find edges, take the biggest four-sided outline. Screens break it. Dark-mode edges are faint, so we look for edges in brightness and color. A screen is full of rectangles, so we look for long straight lines instead, and keep the four with an even bezel around them. The network simply predicts each corner.
+Okay, step one: perspective. To straighten the screen, we need its four corners. The classical way comes from document scanners: you find the edges and take the biggest four-sided outline. But screens break that. In dark mode the edges are really faint, so we look for edges in both brightness and color. And a screen is full of rectangles, so instead we look for long straight lines, and keep the four that leave an even bezel around them. The network just predicts each corner directly.
 
 ## 6. Finding screen edges by lines beats finding them by contours (Zhuohan, 0:25)
 
-Shorter bars are better. [Point to the left chart.] In simulation, the outline method finds the screen less than half the time. Ours comes close to perfect corners, and the network is about as good. [Point to the right chart.] On our photos, the outline method is worse than doing nothing, and ours is the best. The bars stay long because blur and reflections are still there.
+Here, shorter bars mean fewer errors. [Point to the left chart.] In simulation, the outline method finds the screen less than half the time. Ours gets close to the perfect corners, and the network is about as good. [Point to the right chart.] On our own photos, the outline method is actually worse than doing nothing, and ours comes out on top. The bars are still long, though, because the blur and reflections are still there.
 
 ## 7. Contours lock onto small boxes; lines follow the screen edge (Zhuohan, 0:20)
 
-Here is what the detectors see: orange is the outline method, blue is ours, grey the network. [Point to the last photo.] The outline method grabs the wrong box, here the Touch Bar. [Point to the first photo.] But here the network finds the corners more exactly, so combining the two is a natural next step.
+Here's what each detector finds: orange is the outline method, blue is ours, and grey is the network. [Point to the last photo.] Here the outline method grabs the wrong box, the Touch Bar. [Point to the first photo.] But here the network gets the corners more precisely, so combining the two would be a natural next step. Now Jiawei will take over with the light.
 
 ## 8. Reflections add light; dividing alone cannot remove them (Jiawei, 0:35)
 
-Once the screen is straight, the next problem is the light. A screen photo is the page times the backlight, plus the reflection of the room. The classical method, background division, was made for paper: estimate the background and divide by it. That evens out the light, but a reflection is added light, and division cannot remove it. Ours does both: in every small area, subtract the black level, then divide by what is left. And it first checks whether the page is dark or light.
+Thanks. So once the screen is straight, the next problem is the light. A screen photo is basically the page times the backlight, plus the reflection of the room. The classical method, background division, was made for paper: you estimate the background and divide by it. That evens out the light, but a reflection is extra light added on top, and dividing can't remove it. So ours does both: in each small area, we first subtract the black level, then divide by what's left. And before that, it checks whether the page is dark or light.
 
 ## 9. Our light correction keeps dark pages readable; division does not (Jiawei, 0:25)
 
-[Point to the left chart.] In simulation, ours is almost as good as a photo with no reflection. [Point to the right chart.] On our photos it is again the best. It wins on almost every dark page, where division turns the page white. On light pages plain division is still slightly better, just as in simulation. The network does not carry over to real photos.
+[Point to the left chart.] In simulation, ours is almost as good as a photo with no reflection at all. [Point to the right chart.] And on our own photos, it's again the best. It wins on almost every dark page, where division turns the whole page white. On light pages, plain division is still slightly better, same as in simulation. And the network just doesn't carry over to real photos.
 
 ## 10. A dark slide under a desk lamp (Jiawei, 0:15)
 
-A typical dark page. [Point to the top right.] Division assumes a white page, so only the outlines of the letters survive. [Point to the bottom left.] Ours sees the page is dark, removes the glow, and keeps the text clean.
+Here's a typical dark page. [Point to the top right.] Division assumes the page is white, so only the outlines of the letters survive. [Point to the bottom left.] Ours notices the page is dark, removes the glow, and the text stays clean. Yibo, over to you for blur.
 
 ## 11. Guess how the camera smeared the text, then undo it (Yibo, 0:35)
 
-The last step is blur. Deblurring means guessing how the camera smeared the text, shown at the bottom, and then undoing it. The classical method was built for text: it guesses the smear and the sharp text in turns, and expects text to be pure black. On a screen nothing is pure black, so ours first detects light or dark mode and shifts the background to zero. It also ignores clipped pixels and leaves mild blur alone. The network is trained on blurry and sharp pairs.
+Thanks. The last step is blur. Deblurring basically means guessing how the camera smeared the text, that's these shapes at the bottom, and then undoing it. The classical method was designed for text: it takes turns guessing the smear and the sharp text, and it expects text to be pure black. But on a screen, nothing is really pure black. So ours first checks whether the page is in light or dark mode and shifts the background to zero. It also ignores clipped pixels and leaves mild blur alone. The network learns from blurry and sharp pairs.
 
 ## 12. Blur is the hardest artifact: deblurring barely helps (Yibo, 0:25)
 
-[Point to the left chart.] In simulation, ours and the network help only a little. With the true blur the error halves, so the guessing is the hard part. [Point to the right chart.] On our photos nothing helps significantly. The original method even makes it worse; ours avoids that. Our guess why: after straightening, the blur changes across the page, but every method assumes one blur.
+[Point to the left chart.] In simulation, ours and the network help only a little. With the true blur, the error halves, so the guessing is the hard part. [Point to the right chart.] On our photos, nothing helps significantly. The original method even makes it worse; ours avoids that. Our guess: after straightening, the blur changes across the page, but every method assumes just one blur.
 
 ## 13. An out-of-focus dark code page (Yibo, 0:15)
 
-One of my out-of-focus photos. [Point to the bottom left.] Ours sharpens the first lines nicely, but further down the text is still blurred. One blur estimate cannot fit the whole page.
+Here's one of my out-of-focus photos. [Point to the bottom left.] Ours sharpens the first few lines nicely, but further down the text is still blurry. One blur estimate just can't fit the whole page.
 
 ## 14. Best pipeline: straighten, then fix the light (Yibo, 0:25)
 
-Now all three together, in pipeline order. [Point to the left chart.] In simulation, the classical chain and the neural chain both stay above sixty percent wrong. Ours gets down to about one in five. [Point to the right chart.] On our own photos, ours is clearly the best too. And adding deblurring at the end does not help, so our best system is just two steps.
+Now let's put all three together, in pipeline order. [Point to the left chart.] In simulation, the classical chain and the neural chain both still get over sixty percent of the characters wrong. Ours brings that down to about one in five. [Point to the right chart.] On our own photos, ours is clearly the best too. And adding deblurring at the end doesn't help, so our best system is really just two steps.
 
 ## 15. Straighten, then even out the light (Yibo, 0:15)
 
-Two typical photos, picked by a fixed rule. [Point to the top row.] On a light page, straightening does most of the work. [Point to the bottom row.] On a dark page with a desk lamp, our light correction removes the orange glow, and the code stands out.
+Here are two typical photos, picked by a fixed rule. [Point to the top row.] On a light page, straightening does most of the work. [Point to the bottom row.] On a dark page under a desk lamp, our light correction removes the orange glow, and the code really stands out. Jiawei will wrap up.
 
 ## 16. Adapt the classical methods to screens, and fix the light first (Jiawei, 0:40)
 
-Three lessons. First, small changes that fit how screens work, like looking for straight edges or checking whether a page is dark, beat both the original methods and the networks, in simulation and on real photos. Second, light matters more than sharpness: our best system is straightening plus light correction. Third, real photos are harder: our pipeline still halves the errors, but simulation promised more. Next, we want a blur estimate per region, and to combine our edge detector with the network. Thank you, we are happy to take questions.
+So, three takeaways. First, small changes that fit how screens work, like looking for straight edges or checking whether a page is dark, beat both the original methods and the networks, in simulation and on real photos. Second, light matters more than sharpness: our best system is just straightening plus light correction. Third, real photos are harder: our pipeline still cuts the errors in half, but simulation promised more. Next, we'd like to estimate blur region by region, and combine our edge detector with the network. That's it, thank you! We're happy to take questions.

@@ -6,22 +6,21 @@
 </div>
 <div class="cols" style="gap:48px">
 <div class="col in" style="--i:1; width:640px">
-<img class="pic" src="/_blob/8590f0bea4190056043187c6425067de" alt="Simulated photo of a dark code editor at 30 degrees; the contour method outlines one word, our method outlines the whole screen" style="width:640px; height:480px">
-<p class="cap">Simulated dark editor at 30°. Orange: the classical method picks one word. Blue: ours finds the screen.</p>
+<img class="pic" src="/_blob/8590f0bea4190056043187c6425067de" alt="Simulated photo of a dark code editor at 30 degrees; the classical method outlines one word, our classic method outlines the whole screen" style="width:640px; height:480px">
+<p class="cap">Simulated dark editor at 30°. Orange: the classical method picks one word. Blue: our classic method finds the screen.</p>
 </div>
 <div class="col in" style="--i:2; flex:1">
 <p class="why">A tilted photo skews every line and includes the room around the screen. A wrong outline cuts the text off.</p>
 <div class="methods">
 <div class="method"><p class="tag">Classical</p><p class="mtext">The document-scanner recipe: find edges, take the largest four-sided outline, warp it flat.</p></div>
-<div class="method ours" style="flex-direction:column; gap:6px"><p class="tag-blue" style="width:auto">Ours · the classical method, adapted to screens</p>
+<div class="method ours"><p class="tag-blue">Our classic method · changed for screens</p>
 <p class="mtext"><b>Faint dark-mode edges</b> → edges on log brightness and color</p>
 <p class="mtext"><b>Screens are full of rectangles</b> → look for long straight lines; the four with an even bezel around them win</p>
 <p class="mtext"><b>Small corner errors</b> → sub-pixel corners and the true aspect ratio</p></div>
-<div class="method"><p class="tag">Learned</p><p class="mtext">A small network predicts where each corner is, trained on 2,000 simulated photos.</p></div>
+<div class="method nn"><p class="tag-nn">Our NN method</p><p class="mtext">A small network predicts where each corner is, trained on 2,000 simulated photos.</p></div>
 </div>
 </div>
 </div>
-
 <p class="foot-r"></p>
-<aside>[Zhuohan, 0:30] Step one, perspective. To straighten a screen we need its four corners. The classical method comes from document scanners: find edges, take the biggest four-sided outline. Screens break it. Dark-mode edges are faint, so we look for edges in brightness and color. A screen is full of rectangles, so we look for long straight lines instead, and keep the four with an even bezel around them. The network simply predicts each corner.</aside>
+<aside>[Zhuohan, 0:30] Okay, step one: perspective. To straighten the screen, we need its four corners. The classical way comes from document scanners: you find the edges and take the biggest four-sided outline. But screens break that. In dark mode the edges are really faint, so we look for edges in both brightness and color. And a screen is full of rectangles, so instead we look for long straight lines, and keep the four that leave an even bezel around them. Our NN method just predicts each corner directly.</aside>
 </section>

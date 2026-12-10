@@ -28,3 +28,9 @@ d5015d466c764da7acc9f68deae17136 report/final/panels/strip_C_1.jpg
 e9fe23270107a7425f1d382a052406e1 report/final/panels/method_C.jpg
 8c25d30df37c2b729292975b3effa3ed report/final/panels/method_B_shake.jpg
 2bd20bafe5a9aa0e01dca7bf544b7c9e report/final/panels/method_B_kernels.jpg
+5e5767bfd18d9f34ed1476b11eb5f83b report/final/panels/strip_C_full_0.jpg
+8e19f6c1741b770d1157490a0629145e report/final/panels/strip_C_full_1.jpg
+245485cae894fdc8f05d2b204df7b6f8 report/final/panels/strip_C_full_2.jpg
+e7e1e05a5cd1b7cbf5d124c713c2f5b3 report/final/panels/strip_C_full_3.jpg
+1e70e9a9c47502c35cc0db21cc5b4eaf report/final/panels/strip_combo_3.jpg
+af86c215ec29df037b1b758e8c84e7fc report/final/panels/strip_combo_dark_3.jpg
